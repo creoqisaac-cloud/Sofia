@@ -647,9 +647,10 @@ export async function ordenJarvis(env, store, texto, ahora = new Date(), { conIA
   if (!o) return { tipo: "no-entendi", respuesta: `No te entendí 🙈. Esto es lo que puedo hacer:\n\n${AYUDA_JARVIS}` };
   const leads = (await store.get("leads:index")) ?? {};
   const index = (await store.get("inbox:index")) ?? {};
-  // Primero en los prospectos; si no, en los chats que Sofía leyó del historial (todavía sin ficha).
-  const quien = (x) => buscarCliente(x, leads) ?? buscarCliente(x, Object.fromEntries(Object.entries(index)
-    .filter(([k, c]) => k.startsWith("wa:") && !leads[k] && c?.name).map(([k, c]) => [k, { nombre: c.name, at: c.lastAt }])));
+  // En los prospectos y en los chats que Sofía leyó del historial (todavía sin ficha), juntos: «Ana Salinas» con
+  // nombre completo le gana a una «Ana …» que sí es prospecto.
+  const quien = (x) => buscarCliente(x, { ...Object.fromEntries(Object.entries(index)
+    .filter(([k, c]) => k.startsWith("wa:") && !leads[k] && c?.name).map(([k, c]) => [k, { nombre: c.name, at: c.lastAt }])), ...leads });
   const fichaParaMario = (clave) => (leads[clave] ??= leadMinimo(clave, index[clave], ahora));
   switch (o.accion) {
     case "ayuda": return { tipo: "ayuda", respuesta: AYUDA_JARVIS };

@@ -16,6 +16,8 @@ const nombreDe = (c, clave) => c?.name || c?.nombreCliente || c?.nombre || `…$
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 const soloClientes = (ls) => ls.filter((p) => !p.personal && p.tipo !== "otro"); // amigos, familia y proveedores no son clientes
 const fotoUrl = (fotoId) => (fotoId ? `${serverBase()}/media/${fotoId}` : undefined);
+/** replaceChildren sin que se vea «null»: h() se salta los vacíos, el DOM no. */
+const poner = (el, ...hijos) => el.replaceChildren(...hijos.flat(Infinity).filter((c) => c !== null && c !== undefined && c !== false));
 
 // ───────── Piezas comunes ─────────
 
@@ -51,13 +53,13 @@ function cajaRevivir() {
     const tope = h("select", { class: "m-input" }, [30, 60, 100].map((n) => h("option", { value: n, selected: Number(e.tope) === n }, `${n} por día`)));
     const lista = h("div", { class: "m-list", hidden: true }, r.muestra.map((d) => h("div", { class: "m-row" },
       h("span", { class: "m-grow" }, `${d.nombre || "Sin nombre"} ·…${d.final}`), h("span", { class: "m-dim m-small" }, `${d.modelo || "auto"} · hace ${d.dias} d${d.esperaba ? " · te esperaba" : ""}`))));
-    caja.replaceChildren(
+    poner(caja, 
       h("h2", {}, "🔁 Revivir clientes para sacar citas"),
       h("p", {}, e.activa
         ? `🟢 Trabajando: hoy van ${e.hoy} de ${e.tope}. ${e.enHorario ? "Uno por minuto." : "Sigue mañana a las 10 am."}${e.ultimo ? ` Último: ${e.ultimo.nombre || "cliente"}.` : ""}`
         : `${r.total} clientes que dejaron de contestar (sin cita, sin trámite, ni amigos).`),
       r.ejemplo ? h("p", { class: "m-dim m-small" }, `Así les escribe (cambia nombre, auto y horarios): «${r.ejemplo}»`) : null,
-      h("p", { class: "m-dim m-small" }, "Antes de cada mensaje la IA lee el chat y se salta a quien no sea cliente. Si contesta un horario, Sofía aparta la cita y te avisa."),
+      h("p", { class: "m-dim m-small" }, "Antes de cada mensaje Sofía revisa el chat y se salta a quien no sea cliente. Si contesta un horario, Sofía aparta la cita y te avisa."),
       h("button", { class: "m-btn small", onclick: () => { lista.hidden = !lista.hidden; } }, `Ver a quién (${r.muestra.length}${r.total > r.muestra.length ? ` de ${r.total}` : ""})`), lista,
       e.activa
         ? h("button", { class: "m-btn", onclick: async () => { await revivir("parar"); toast("Detenido"); pintar(); } }, "⏸ Parar")
@@ -94,7 +96,7 @@ function cajaDifusion() {
     const enMarcha = actual && ["enviando", "parada"].includes(actual.estado);
     const hacer = (accion, aviso) => async () => { try { await difusion(accion); if (aviso) toast(aviso); pintar(); } catch (e) { toast(e.message); } };
     const faltan = enMarcha ? actual.total - actual.enviados - actual.fallidos - (actual.saltados ?? 0) : 0;
-    caja.replaceChildren(
+    poner(caja, 
       h("h2", {}, "📣 Difusión"),
       enMarcha
         ? h("div", { class: "m-stack" },
@@ -245,7 +247,7 @@ export function renderHoyMario(root) {
       const citasHoy = citas.filter((c) => new Date(c.id) >= hoy && new Date(c.id) < new Date(hoy.getTime() + 2 * 864e5));
       const calientes = prospectos.filter((p) => p.calor === "caliente");
       const ia = st.agente?.ventas?.ia;
-      datos.replaceChildren(
+      poner(datos, 
         !ia?.motor ? card(h("p", {}, "🧠 Sofía está contestando sin IA."), h("button", { class: "m-btn", onclick: () => go("/sofia") }, "Activar IA")) : null,
         card(
           h("div", { class: "m-stat" }, h("b", {}, String(pend.length)), h("span", {}, pend.length === 1 ? "chat esperando respuesta" : "chats esperando respuesta")),
@@ -300,10 +302,10 @@ const filaResultado = (f) => h("button", { class: "m-row", onclick: () => go(`/c
 // Modo Jarvis: cualquier cosa (recordatorios, notas, «qué onda con Ana», «apágate»…) y, sin IA, lo que sabe de los chats:
 // «interesados en CR-V», «clientes de octubre», «¿a quién le hablo hoy?». Los envíos a varios abren la hoja de difusión.
 function cajaOrden() {
-  const t = h("textarea", { class: "m-input", rows: 2, placeholder: "Pregúntale o pídele lo que sea… (ej. «interesados en CR-V», «¿a quién le hablo hoy?»)" });
+  const t = h("textarea", { class: "m-input", rows: 2, placeholder: "Pregúntale o pídele algo… (ej. «interesados en CR-V»)" });
   const ejemplos = ["¿A quién le hablo hoy?", "Interesados en CR-V", "Clientes de octubre", "Calientes que pidieron crédito", "Los que no me contestan", "Mándales a los de HR-V: …", "Recuérdame marcarle a … mañana a las 10", "¿Qué onda con …?", "Citas mañana"];
   const estado = h("p", { class: "m-dim m-small" });
-  const contexto = h("div", { class: "m-chips" });
+  const contexto = h("div", { class: "m-chips", style: "scroll-margin-top:72px" });
   const respuesta = h("div", { class: "m-stack" });
   const lista = h("div", { class: "m-list" });
   // «📚 Sofía conoce 1,240 chats · 812 clientes» (o cuánto lleva leyendo)
@@ -340,9 +342,9 @@ function cajaOrden() {
     const res = r.resultado ?? {};
     if (!res.total) { respuesta.replaceChildren(texto(r.respuesta)); return; }
     const c = res.cuentas ?? {};
-    const refinar = [["caliente", "🔥", "solo los calientes"], ["tibio", "🌤️", "solo los tibios"], ["frio", "❄️", "solo los fríos"]]
-      .filter(([k]) => c[k] && c[k] < res.total).map(([k, icono, frase]) => h("button", { class: "m-chip", onclick: () => pedir(`y de esos ${frase}`) }, `${icono} ${c[k]}`));
-    if (c.teEspera && c.teEspera < res.total) refinar.push(h("button", { class: "m-chip", onclick: () => pedir("y de esos los que me esperan respuesta") }, `⏳ ${c.teEspera} te esperan`));
+    const refinar = [["caliente", "🔥", "calientes", "caliente"], ["tibio", "🌤️", "tibios", "tibio"], ["frio", "❄️", "fríos", "frío"]]
+      .filter(([k]) => c[k] && c[k] < res.total).map(([k, icono, varios, uno]) => h("button", { class: "m-chip", onclick: () => pedir(`y de esos solo los ${varios}`) }, `${icono} ${c[k]} ${c[k] === 1 ? uno : varios}`));
+    if (c.teEspera && c.teEspera < res.total) refinar.push(h("button", { class: "m-chip", onclick: () => pedir("y de esos los que me esperan respuesta") }, `⏳ ${c.teEspera} te ${c.teEspera === 1 ? "espera" : "esperan"}`));
     const filas = h("div", { class: "m-list" }, (res.filas ?? []).slice(0, 6).map(filaResultado));
     const verTodos = res.total > 6 ? h("button", { class: "m-btn small", onclick: async (ev) => {
       ev.currentTarget.disabled = true;
@@ -353,7 +355,7 @@ function cajaOrden() {
         ev.currentTarget.remove();
       } catch (e) { toast(e.message); ev.currentTarget.disabled = false; }
     } }, `Ver los ${numero(res.total)}`) : null;
-    respuesta.replaceChildren(
+    poner(respuesta, 
       h("b", {}, `🔎 ${r.descripcion.charAt(0).toUpperCase()}${r.descripcion.slice(1)}: ${numero(res.total)}`),
       refinar.length ? h("div", { class: "m-chips" }, refinar) : null,
       filas, verTodos,
@@ -363,7 +365,7 @@ function cajaOrden() {
   const pintarOportunidades = (r) => {
     const filas = r.resultado?.filas ?? [];
     if (!filas.length) { respuesta.replaceChildren(texto(r.respuesta)); return; }
-    respuesta.replaceChildren(
+    poner(respuesta, 
       h("b", {}, `🎯 A quién hablarle hoy (${filas.length})`),
       h("div", { class: "m-list" }, filas.map(filaResultado)),
       botonDifusion({ claves: filas.map((f) => f.clave) }, `los ${filas.length} de «¿a quién le hablo hoy?»`));
@@ -383,12 +385,14 @@ function cajaOrden() {
       else if (r.tipo === "oportunidades") { recordar(r.resultado?.filas?.length ? `los ${r.resultado.filas.length} de hoy` : ""); pintarOportunidades(r); }
       else {
         if (r.tipo === "consulta") recordar(""); // «olvídalo»
-        respuesta.replaceChildren(texto(r.respuesta));
+        poner(respuesta, texto(r.respuesta), r.clave ? h("button", { class: "m-btn small", onclick: () => go(`/chat/${encodeURIComponent(r.clave)}`) }, "💬 Abrir su chat") : null);
       }
       if (r.tipo === "difusion" || r.tipo === "estado") repintarDifusion?.();
       if (r.tipo === "lectura") pintarEstado();
       if (r.tipo !== "pregunta") t.value = "";
       pintarLista();
+      // Que se vea el principio de la respuesta (al tocar «solo los calientes» abajo, la lista cambia de tamaño).
+      requestAnimationFrame(() => { const y = contexto.getBoundingClientRect().top; if (y < 64 || y > innerHeight * 0.7) contexto.scrollIntoView({ block: "start", behavior: "smooth" }); });
     } catch (e) { toast(e.message, 5000); } finally { boton.disabled = false; }
   };
   const pintarLista = async () => {
@@ -415,9 +419,9 @@ function cajaOrden() {
     h("h2", {}, "Dile a Sofía"),
     estado,
     h("div", { class: "m-orden" }, t, boton),
+    h("div", { class: "m-chips" }, ejemplos.map(ejemplo)),
     contexto,
     respuesta,
-    h("div", { class: "m-chips" }, ejemplos.map(ejemplo)),
     h("p", { class: "m-dim m-small" }, "Pregúntale por tus clientes, pídele recordatorios o notas, o que les escriba a varios (siempre ves la lista antes). También desde tu chat «Tú» empezando con «sofia». Te aviso cuando un cliente pida algo que yo no puedo dar (reembolso, valuación, factura, su crédito…)."),
     lista);
 }

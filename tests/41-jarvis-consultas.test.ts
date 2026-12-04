@@ -111,6 +111,23 @@ describe("jarvis · consultas sin IA", () => {
     await ordenJarvis(env, store, "anota que Iván quiere la City", AHORA);
     expect((await store.get("leads:index"))["wa:5218188888888"].notas[0].texto).toBe("Iván quiere la City");
   });
+
+  it("«qué onda con Ana Salinas»: el nombre completo de un chat leído le gana a otra Ana que sí es prospecto", async () => {
+    const store = memStore();
+    const { env } = conWhatsApp();
+    await sembrar(store);
+    const index = await store.get("inbox:index");
+    index["wa:5218100000001"] = { channel: "wa", id: "5218100000001", name: "Ana Salinas", lastAt: "2026-11-20T17:00:00Z", lastText: "¿Tienen la City en gris?", lastDir: "in", count: 1, primerAt: "2026-11-20T17:00:00Z" };
+    await store.put("inbox:index", index);
+    await store.put("inbox:c:wa:5218100000001", [{ id: "s-1", dir: "in", type: "text", text: "¿Tienen la City en gris?", at: "2026-11-20T17:00:00Z" }]);
+    await store.put("leads:index", { ...(await store.get("leads:index")), "wa:5218111111111": { canal: "wa", id: "5218111111111", nombre: "Ana López", at: "2026-11-29T17:00:00Z" } });
+    const salinas = await ordenJarvis(env, store, "¿qué onda con Ana Salinas?", AHORA);
+    expect(salinas).toMatchObject({ tipo: "cliente", clave: "wa:5218100000001" });
+    expect(salinas.respuesta).not.toContain("con ese nombre");
+    const ana = await ordenJarvis(env, store, "qué onda con Ana", AHORA); // solo «Ana»: la más reciente, y avisa que hay 2
+    expect(ana.clave).toBe("wa:5218111111111");
+    expect(ana.respuesta).toContain("Hay 2 con ese nombre");
+  });
 });
 
 describe("difusión desde lo que Sofía leyó", () => {
