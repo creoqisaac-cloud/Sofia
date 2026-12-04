@@ -277,7 +277,7 @@ describe("vendedora · IA opcional", () => {
     const lic = promptIA({ cfg: { ...cfg, asesor: "Lic. Mario Abarca" } }).system;
     expect(lic).toContain("Eres asesor comercial de Honda en Monterrey.");
     expect(lic).toContain("eres un asistente digital de ventas");
-    expect(promptIA({ cfg: CFG }).system).not.toContain("Pedro");
+    expect(promptIA({ cfg: CFG }).system).toContain("No menciones nombres propios del asesor en tus respuestas.");
     const historial = [{ dir: "in", text: "precio civic" }, { dir: "out", text: "¿Cuánto darías de enganche?" }, { dir: "in", text: "como 120 mil" }];
     const menu: Resultado = decidir({ cfg, inventario: [], conv: {}, msg: { texto: "como 120 mil", enHorario: true }, ahora: new Date(T0) });
     const bien = aplicarIA(menu, { respuesta: "Con 20% ($119,980) a 60 meses te queda en $10,980 al mes; con tus 120 mil andas ahí. ¿Te la presenta el Lic. Mario Abarca mañana a las 10?" }, { cfg, historial, ahora: new Date(T0) });
