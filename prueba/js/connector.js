@@ -51,6 +51,8 @@ export const revivir = (accion = "ver", extra = {}) => call("/api/revivir", { me
 export const etiquetarTodo = (extra = {}) => call("/api/whatsapp/etiquetar-todo", { method: "POST", body: extra });
 export const difusion = (accion = "estado", extra = {}) => call("/api/difusion", { method: "POST", body: { accion, ...extra } });
 export const jarvis = (texto) => call("/api/jarvis", { method: "POST", body: { texto } });
+/** Lo que Sofía leyó de los chats: estado · leer (todo el WhatsApp, sin contestar) · consultar { consulta, max } · oportunidades. */
+export const lectura = (accion = "estado", extra = {}) => call("/api/lectura", { method: "POST", body: { accion, ...extra } });
 export const recordatorios = () => call("/api/jarvis/recordatorios").then((r) => r.recordatorios ?? []);
 export const recordatorioHecho = (id) => call("/api/jarvis/recordatorio", { method: "POST", body: { id, hecho: true } });
 export const labelConversation = (clave, etiquetas) => call("/api/whatsapp/etiquetar", { method: "POST", body: { clave, etiquetas } });

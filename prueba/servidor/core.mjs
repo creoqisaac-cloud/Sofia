@@ -2254,7 +2254,7 @@ export async function handle(req, envBase, store, opciones = {}) {
         const mensaje = String(body.mensaje ?? "").trim().slice(0, 1500);
         if (accion === "ver") {
           return json({ ok: true, total: lista.length,
-            lista: lista.slice(0, DIFUSION_MAX).map(({ clave, nombre, modelo, calor, mes, dias, motivo }) => ({ clave, nombre, modelo, calor, mes, final: clave.slice(-4), ...(aud ? { id: clave.slice(3), dias, motivo } : {}) })),
+            lista: lista.slice(0, DIFUSION_MAX).map(({ clave, nombre, modelo, calor, mes, dias, motivo, situacion }) => ({ clave, nombre, modelo, calor, mes, final: clave.slice(-4), ...(aud ? { id: clave.slice(3), dias, motivo, situacion } : {}) })),
             ejemplo: mensaje && lista[0] ? mensajePara(mensaje, lista[0]) : "", actual: resumenDifusion(actual),
             ...(aud ? { descripcion: aud.descripcion, excluidos: aud.excluidos, tope: topeDifusion(lista), enHorario: horaDeEscribir(cfg, ahora) } : {}) });
         }

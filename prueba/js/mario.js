@@ -7,7 +7,7 @@ import { serverBase } from "./store.js";
 import {
   connectorReady, refreshStatus, lastStatus, inbox, conversation, syncPendingChats, replyToPending, sendMessage,
   listLeads, updateLead, getAgenda, salesInventory, saveInventory, uploadCarPhoto, getConnection, saveConnection,
-  testCloudflareAI, testLocalAI, getAgentConfig, setAgentConfig, revivir, etiquetarTodo, jarvis, recordatorios, recordatorioHecho, difusion,
+  testCloudflareAI, testLocalAI, getAgentConfig, setAgentConfig, revivir, etiquetarTodo, jarvis, recordatorios, recordatorioHecho, difusion, lectura,
 } from "./connector.js";
 import { interpretarOrden, mensajePara, modeloEn, MODELOS } from "./ordenes.js";
 
@@ -83,89 +83,139 @@ function cajaRevivir() {
 // ───────── DIFUSIÓN (Mario elige a quién y qué; el servidor manda uno por uno) ─────────
 
 const MESES_UI = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+// Neutral y con salida: a quien ya no le interesa le cuesta una palabra pedir que no le escriban.
+const MENSAJE_DIFUSION = "¡Hola {nombre}! ¿Sigues buscando {modelo}? Esta semana te puedo armar una corrida a tu medida o apartarte una prueba de manejo. Si ya no te interesa, dime y no te escribo más 🙂";
+let repintarDifusion = null; // la caja de Hoy se repinta cuando Sofía pausa, sigue o cancela la difusión
 
 function cajaDifusion() {
   const caja = card(cargando());
   const pintar = async () => {
     const { actual, historial } = await difusion("estado");
     const enMarcha = actual && ["enviando", "parada"].includes(actual.estado);
+    const hacer = (accion, aviso) => async () => { try { await difusion(accion); if (aviso) toast(aviso); pintar(); } catch (e) { toast(e.message); } };
+    const faltan = enMarcha ? actual.total - actual.enviados - actual.fallidos - (actual.saltados ?? 0) : 0;
     caja.replaceChildren(
       h("h2", {}, "📣 Difusión"),
       enMarcha
-        ? h("div", {},
-          h("p", {}, `${actual.estado === "enviando" ? "🟢 Enviando" : "⏸ Parada"}: ${actual.enviados} de ${actual.total}${actual.fallidos ? ` · ${actual.fallidos} fallaron` : ""}. Hoy van ${actual.hoy} (tope ${actual.tope}).`),
+        ? h("div", { class: "m-stack" },
+          h("p", {}, `${actual.estado === "enviando" ? "🟢 Enviando" : "⏸ En pausa"}: ${actual.enviados} de ${actual.total}${actual.fallidos ? ` · ${actual.fallidos} fallaron` : ""}${actual.saltados ? ` · ${actual.saltados} saltados` : ""}. Hoy van ${actual.hoy} (máximo ${actual.tope} al día).`),
+          actual.descripcion ? h("p", { class: "m-dim m-small" }, `Para: ${actual.descripcion}`) : null,
           h("p", { class: "m-dim m-small" }, `«${actual.mensaje.slice(0, 140)}${actual.mensaje.length > 140 ? "…" : ""}»`),
-          h("p", { class: "m-dim m-small" }, "3 por minuto, de 10 am a 7 pm, aunque cierres la app."),
-          h("button", { class: "m-btn", onclick: async () => { try { await difusion(actual.estado === "enviando" ? "parar" : "seguir"); pintar(); } catch (e) { toast(e.message); } } }, actual.estado === "enviando" ? "⏸ Parar" : "▶ Seguir"))
-        : h("div", {},
-          h("p", { class: "m-dim m-small" }, "Elige a quiénes (mes, modelo, fríos…), escribe el mensaje, revisa la lista y confirma. Sofía los manda uno por uno, con el nombre de cada quien."),
-          h("button", { class: "m-btn primary", onclick: () => abrirDifusion(pintar) }, "📣 Nueva difusión")),
-      historial?.length ? h("p", { class: "m-dim m-small" }, `Últimas: ${historial.slice(0, 3).map((x) => `${fmtWhen(x.creada)} → ${x.enviados}`).join(" · ")}`) : null);
+          h("p", { class: "m-dim m-small" }, "3 por minuto, de 10 am a 7 pm, aunque cierres la app. Se salta a quien te acaba de escribir."),
+          actual.estado === "enviando"
+            ? h("button", { class: "m-btn", onclick: hacer("parar") }, "⏸ Pausar")
+            : h("div", { class: "m-row-btns" },
+              h("button", { class: "m-btn", onclick: hacer("seguir") }, "▶ Seguir"),
+              h("button", { class: "m-btn danger", onclick: async () => {
+                if (await confirmBox("¿Cancelo la difusión?", `Ya no le llega a ${faltan === 1 ? "el que falta" : `los ${faltan} que faltan`}. Lo enviado se queda enviado.`, "Sí, cancelar")) await hacer("cancelar", "Difusión cancelada")();
+              } }, "✖ Cancelar")))
+        : h("div", { class: "m-stack" },
+          h("p", { class: "m-dim m-small" }, "Pídeselo a Sofía arriba («mándales a los interesados en CR-V: …») o elige aquí a quiénes. Siempre ves la lista y el mensaje antes de mandar."),
+          h("button", { class: "m-btn primary", onclick: () => abrirDifusion({}, pintar) }, "📣 Nueva difusión")),
+      historial?.length ? h("p", { class: "m-dim m-small" }, `Últimas: ${historial.slice(0, 3).map((x) => `${fmtWhen(x.creada)} → ${x.enviados}${x.cancelada ? " (cancelada)" : ""}`).join(" · ")}`) : null);
   };
+  repintarDifusion = () => { if (caja.isConnected) pintar().catch(() => {}); };
   pintar().catch((e) => caja.replaceChildren(h("h2", {}, "📣 Difusión"), h("p", { class: "m-dim" }, e.message)));
   return caja;
 }
 
-function abrirDifusion(alTerminar) {
+/**
+ * Mandar un mensaje a varios: a quiénes (lo que entendió Sofía o lo que Mario elija aquí), el mensaje con {nombre} y
+ * {modelo}, y la lista palomeable con avisos. Nada sale sin que Mario confirme; el servidor manda 3 por minuto.
+ * consulta: los filtros que devolvió Sofía (o null para elegir aquí).
+ */
+function abrirDifusion({ consulta = null, mensaje = "", descripcion = "" } = {}, alTerminar) {
   const capa = h("div", { class: "m-sheet-bg" });
   const hoja = h("div", { class: "m-sheet" });
   const cerrar = () => capa.remove();
   capa.addEventListener("click", (e) => { if (e.target === capa) cerrar(); });
   const sel = (opciones) => h("select", { class: "m-input" }, opciones.map(([v, t]) => h("option", { value: v }, t)));
-  const mes = sel([["", "Todos los meses"], ...MESES_UI.map((m, i) => [String(i + 1), m])]);
+  const mes = sel([["", "Todos los meses"], ...MESES_UI.map((m, i) => [String(i + 1), `Llegaron en ${m.toLowerCase()}`])]);
   const modelo = sel([["", "Todos los modelos"], ...MODELOS.map(([m]) => [m, m])]);
   const calor = sel([["", "Fríos, tibios y calientes"], ["frio", "Solo fríos"], ["tibio", "Solo tibios"], ["caliente", "Solo calientes"]]);
-  const situacion = sel([["", "Todos"], ["no-contestaron", "Los que ya no contestaron"], ["esperan", "Los que esperan respuesta"]]);
+  const situacion = sel([["", "Todos"], ["no-contesta", "Los que ya no contestaron"], ["te-espera", "Los que esperan respuesta"]]);
+  const selects = h("div", { class: "m-stack" }, mes, modelo, calor, situacion);
+  selects.hidden = Boolean(consulta);
+  let q = consulta ?? {};
+  let desc = descripcion;
+  const para = h("p", {});
+  const cambiar = h("button", { class: "m-btn small", onclick: () => { selects.hidden = false; cambiar.hidden = true; } }, "✏️ Cambiar a quiénes");
+  cambiar.hidden = !consulta;
   const msg = h("textarea", { class: "m-input", rows: 4 });
-  msg.value = "¡Hola {nombre}! Soy Mario de Honda Valle Oriente. ¿Sigues buscando {modelo}? Esta semana tengo promociones que te pueden acomodar. ¿Te paso la corrida o te aparto una prueba de manejo?";
-  const cuenta = h("p", {}, "Buscando…");
-  const ejemplo = h("p", { class: "m-bubble out", style: "white-space:pre-wrap" });
+  msg.value = mensaje || MENSAJE_DIFUSION;
+  const ejemplo = h("p", { class: "m-bubble out" });
+  const cuenta = h("p", { class: "m-dim m-small", style: "white-space:pre-line" }, "Buscando…");
   const lista = h("div", { class: "m-list m-scroll" });
   const boton = h("button", { class: "m-btn primary" }, "…");
   let datos = { lista: [] };
   const elegidos = new Set();
-  const filtros = () => ({ mes: mes.value || undefined, modelo: modelo.value || undefined, calor: calor.value || undefined, situacion: situacion.value || undefined });
-  const contar = () => { boton.textContent = elegidos.size ? `Mandar a ${elegidos.size}` : "Elige al menos uno"; boton.disabled = !elegidos.size; };
+  // Lo que se elige aquí también es una consulta (la misma que entiende Sofía).
+  const consultaDeSelects = () => {
+    const x = {};
+    if (modelo.value) x.modelos = [modelo.value];
+    if (mes.value) {
+      const m = Number(mes.value), hoy = new Date();
+      const y = m <= hoy.getMonth() + 1 ? hoy.getFullYear() : hoy.getFullYear() - 1; // el último que ya pasó
+      Object.assign(x, { fechas: [{ desde: new Date(y, m - 1, 1).toISOString(), hasta: new Date(y, m, 1).toISOString(), mes: m, anio: y, meses: [{ mes: m, anio: y }] }], fechaTexto: `en ${MESES_UI[m - 1].toLowerCase()} ${y}`, fechaDe: "llegada" });
+    }
+    if (calor.value) x.calor = [calor.value];
+    if (situacion.value) x.situacion = situacion.value;
+    return x;
+  };
+  const pintarEjemplo = () => { ejemplo.textContent = mensajePara(msg.value, datos.lista.find((d) => elegidos.has(d.clave)) ?? { nombre: "Ana", modelo: modelo.value || null }); };
+  const contar = () => { boton.textContent = elegidos.size ? `Mandar a ${elegidos.size}` : "Elige al menos uno"; boton.disabled = !elegidos.size; pintarEjemplo(); };
   let turno = 0;
   const buscar = async () => {
     const mio = ++turno;
     cuenta.textContent = "Buscando…";
     try {
-      const r = await difusion("ver", { filtros: filtros(), mensaje: msg.value });
+      const r = await difusion("ver", { consulta: q });
       if (mio !== turno) return;
       datos = r;
+      desc = r.descripcion || desc;
+      para.replaceChildren(h("b", {}, "Para: "), `${desc || "tus clientes"} (${r.total})`);
       elegidos.clear();
-      r.lista.forEach((d) => elegidos.add(d.clave));
-      cuenta.textContent = r.total ? `${r.total} cliente(s) · sin amigos, postventa ni quien pidió que no le escriban${r.total > r.lista.length ? ` (se mandan los primeros ${r.lista.length})` : ""}` : "Nadie con esos filtros.";
-      ejemplo.textContent = r.ejemplo || "";
-      ejemplo.style.display = r.ejemplo ? "" : "none";
+      // Quien te está esperando respuesta va sin palomear: a ese mejor contéstale tú.
+      for (const d of r.lista) if (d.situacion !== "te-espera") elegidos.add(d.clave);
+      const esperan = r.lista.length - elegidos.size;
+      const x = r.excluidos ?? {};
+      const fuera = [x.recientes && `${x.recientes} ya recibieron una difusión hace menos de 3 días`, x.noEscribir && `${x.noEscribir} pidieron no recibir mensajes`, x.personal && `${x.personal} personales`, x.viejos && `${x.viejos} llevan más de un año sin hablar`].filter(Boolean);
+      cuenta.textContent = [
+        r.total ? `${r.total} cliente(s)${r.total > r.lista.length ? ` (se mandan los primeros ${r.lista.length})` : ""}. Sin amigos, negocios, postventa ni quien pidió que no le escriban.` : "Nadie con eso.",
+        esperan ? `⏳ ${esperan} sin palomear: te están esperando respuesta.` : "",
+        fuera.length ? `No van: ${fuera.join(" · ")}.` : "",
+        r.total ? `Máximo ${r.tope ?? 200} al día · 3 por minuto · de 10 am a 7 pm.` : "",
+      ].filter(Boolean).join("\n");
       lista.replaceChildren(...r.lista.map((d) => {
-        const cb = h("input", { type: "checkbox", checked: true, onchange: () => { cb.checked ? elegidos.add(d.clave) : elegidos.delete(d.clave); contar(); } });
-        return h("label", { class: "m-row" }, cb, h("div", { class: "m-grow" }, h("b", {}, d.nombre || `…${d.final}`), h("span", { class: "m-dim m-small" }, [d.modelo, d.calor, d.mes && MESES_UI[d.mes - 1]].filter(Boolean).join(" · "))));
+        const cb = h("input", { type: "checkbox", onchange: () => { cb.checked ? elegidos.add(d.clave) : elegidos.delete(d.clave); contar(); } });
+        cb.checked = elegidos.has(d.clave);
+        return h("label", { class: "m-row" }, cb, h("div", { class: "m-grow" },
+          h("b", {}, `${CALOR[d.calor]?.[0] ?? ""} ${d.nombre || `…${d.final}`}`),
+          h("span", { class: "m-dim m-small" }, [d.modelo, d.mes, d.motivo].filter(Boolean).join(" · ")),
+          d.situacion === "te-espera" ? h("span", { class: "m-warn m-small" }, "⏳ Te espera respuesta") : null));
       }));
       contar();
     } catch (e) { cuenta.textContent = e.message; }
   };
-  let espera;
-  const despues = () => { clearTimeout(espera); espera = setTimeout(buscar, 400); };
-  [mes, modelo, calor, situacion].forEach((s) => s.addEventListener("change", buscar));
-  msg.addEventListener("input", () => { despues(); });
+  [mes, modelo, calor, situacion].forEach((s) => s.addEventListener("change", () => { q = consultaDeSelects(); desc = ""; buscar(); }));
+  msg.addEventListener("input", pintarEjemplo);
   boton.onclick = async () => {
     if (msg.value.trim().length < 5) return toast("Escribe el mensaje");
-    if (!(await confirmBox("¿Arranco la difusión?", `Sofía le va a escribir a ${elegidos.size} cliente(s) desde el WhatsApp de Mario, 3 por minuto, de 10 am a 7 pm (máximo 200 al día). Puedes pararla cuando quieras desde Hoy.`, "Sí, mandar"))) return;
+    if (!(await confirmBox("¿Arranco la difusión?", `Sofía le va a escribir a ${elegidos.size} cliente(s) desde el WhatsApp de Mario, 3 por minuto, de 10 am a 7 pm (máximo ${datos.tope ?? 200} al día). Puedes pausarla o cancelarla desde Hoy o diciéndole «pausa la difusión».`, "Sí, mandar"))) return;
     boton.disabled = true;
     try {
-      const r = await difusion("iniciar", { filtros: filtros(), mensaje: msg.value.trim(), claves: [...elegidos] });
+      const r = await difusion("iniciar", { consulta: q, mensaje: msg.value.trim(), claves: [...elegidos] });
       toast(r.enHorario ? `📣 Arrancó: ${r.actual.total} en cola` : `📣 Quedó en cola (${r.actual.total}); empieza a las 10 am`, 6000);
       cerrar();
       alTerminar?.();
+      repintarDifusion?.();
     } catch (e) { toast(e.message, 6000); boton.disabled = false; }
   };
-  const chip = (t) => h("button", { class: "m-chip", onclick: () => { msg.setRangeText(t, msg.selectionStart, msg.selectionEnd, "end"); msg.focus(); despues(); } }, t);
+  const chip = (t) => h("button", { class: "m-chip", onclick: () => { msg.setRangeText(t, msg.selectionStart, msg.selectionEnd, "end"); msg.focus(); pintarEjemplo(); } }, t);
   hoja.append(
-    h("div", { class: "m-between" }, h("h2", {}, "📣 Nueva difusión"), h("button", { class: "m-icon", "aria-label": "Cerrar", onclick: cerrar }, "✕")),
-    h("label", { class: "m-label" }, "¿A quiénes?"), mes, modelo, calor, situacion,
-    h("label", { class: "m-label" }, "Mensaje"), msg,
+    h("div", { class: "m-between" }, h("h2", {}, "📣 Mandar un mensaje"), h("button", { class: "m-icon", "aria-label": "Cerrar", onclick: cerrar }, "✕")),
+    para, cambiar, selects,
+    h("label", { class: "m-label" }, "Mensaje ({nombre} y {modelo} se cambian por los de cada quien)"), msg,
     h("div", { class: "m-chips" }, chip("{nombre}"), chip("{modelo}")),
     h("label", { class: "m-label" }, "Así le llega al primero:"), ejemplo,
     cuenta, lista, boton);
@@ -209,7 +259,7 @@ export function renderHoyMario(root) {
           h("div", { class: "m-stat" }, h("b", {}, String(calientes.length)), h("span", {}, "clientes calientes")),
           h("div", { class: "m-row-btns" },
             h("button", { class: "m-btn", onclick: () => go("/cartera") }, "Ver clientes"),
-            h("button", { class: "m-btn", onclick: () => abrirOrden("háblale a los que ya no contestaron") }, "Revivir cartera"))),
+            h("button", { class: "m-btn", onclick: () => abrirDifusion({ consulta: { situacion: "no-contesta" }, descripcion: "ya no contestan" }) }, "Revivir cartera"))),
       );
     } catch (e) { datos.replaceChildren(); falla(datos, e); }
   })();
@@ -240,12 +290,107 @@ function filaChat(clave, c) {
 
 // ───────── «Dile a Sofía…» ─────────
 
-// Modo Jarvis: cualquier cosa (recordatorios, notas, «qué onda con Ana», «apágate»…). Solo los envíos a varios abren la hoja.
+const numero = (n) => Number(n ?? 0).toLocaleString("es-MX");
+const filaResultado = (f) => h("button", { class: "m-row", onclick: () => go(`/chat/${encodeURIComponent(f.clave)}`) },
+  h("div", { class: "m-avatar" }, CALOR[f.calor]?.[0] ?? "👤"),
+  h("div", { class: "m-grow" },
+    h("div", { class: "m-between" }, h("b", {}, f.nombre || `…${f.final}`), h("span", { class: "m-dim m-small" }, [f.modelo, f.mes].filter(Boolean).join(" · "))),
+    h("span", { class: "m-dim m-one" }, f.motivo || f.ultimo || "")));
+
+// Modo Jarvis: cualquier cosa (recordatorios, notas, «qué onda con Ana», «apágate»…) y, sin IA, lo que sabe de los chats:
+// «interesados en CR-V», «clientes de octubre», «¿a quién le hablo hoy?». Los envíos a varios abren la hoja de difusión.
 function cajaOrden() {
-  const t = h("textarea", { class: "m-input", rows: 2, placeholder: "Dile a Sofía lo que sea… (ej. «recuérdame marcarle a Juan mañana a las 10»)" });
-  const ejemplos = ["Recuérdame marcarle a … mañana a las 10", "Anota que … quiere la CR-V blanca", "¿Qué onda con …?", "Citas mañana", "Resumen", "Háblale a los interesados en CR-V", "Apágate"];
-  const respuesta = h("p", { class: "m-bubble out", style: "white-space:pre-wrap;display:none" });
+  const t = h("textarea", { class: "m-input", rows: 2, placeholder: "Pregúntale o pídele lo que sea… (ej. «interesados en CR-V», «¿a quién le hablo hoy?»)" });
+  const ejemplos = ["¿A quién le hablo hoy?", "Interesados en CR-V", "Clientes de octubre", "Calientes que pidieron crédito", "Los que no me contestan", "Mándales a los de HR-V: …", "Recuérdame marcarle a … mañana a las 10", "¿Qué onda con …?", "Citas mañana"];
+  const estado = h("p", { class: "m-dim m-small" });
+  const contexto = h("div", { class: "m-chips" });
+  const respuesta = h("div", { class: "m-stack" });
   const lista = h("div", { class: "m-list" });
+  // «📚 Sofía conoce 1,240 chats · 812 clientes» (o cuánto lleva leyendo)
+  let sondeo = null;
+  const leer = async (ev) => {
+    if (ev?.currentTarget) ev.currentTarget.disabled = true;
+    try { await lectura("leer"); toast("📚 Leyendo tu WhatsApp sin contestarle a nadie…", 5000); } catch (e) { toast(e.message, 6000); }
+    pintarEstado();
+  };
+  const pintarEstado = async () => {
+    clearTimeout(sondeo);
+    try {
+      const { lectura: e } = await lectura("estado");
+      if (e.leyendo) {
+        estado.replaceChildren(`📚 Leyendo tu WhatsApp${e.total ? `: ${numero(e.hechos)} de ${numero(e.total)} chats` : "…"} (sin contestarle a nadie)`);
+        sondeo = setTimeout(() => { if (estado.isConnected) pintarEstado(); }, 4000);
+      } else if (!e.chats) {
+        estado.replaceChildren("📚 Todavía no he leído tus chats. ", h("button", { class: "m-btn small", onclick: leer }, "Leer mis chats"));
+      } else {
+        estado.replaceChildren(`📚 Sofía conoce ${numero(e.chats)} chats · ${numero(e.clientes)} clientes`, e.at ? ` · leídos ${fmtWhen(e.at)}` : "", e.error ? h("span", { class: "m-warn" }, ` · ⚠️ ${e.error}`) : "");
+      }
+    } catch { estado.replaceChildren(); }
+  };
+  // 🔎 lo que Sofía está recordando («y de esos…» se aplica sobre esto) con ✕ para empezar de cero.
+  const recordar = (descripcion) => {
+    contexto.replaceChildren(...(descripcion ? [h("button", { class: "m-chip on", "aria-label": "Olvidar esta búsqueda", onclick: async () => {
+      contexto.replaceChildren(); respuesta.replaceChildren();
+      try { await jarvis("olvídalo"); } catch { /* sin conexión: igual se limpia en 30 min */ }
+    } }, `🔎 ${descripcion}  ✕`)] : []));
+  };
+  const texto = (s) => h("p", { class: "m-bubble out", style: "white-space:pre-wrap" }, s);
+  const botonDifusion = (consulta, descripcion) => h("button", { class: "m-btn primary", onclick: () => abrirDifusion({ consulta, descripcion }) }, "📣 Mandarles un mensaje");
+  const pintarConsulta = (r) => {
+    const res = r.resultado ?? {};
+    if (!res.total) { respuesta.replaceChildren(texto(r.respuesta)); return; }
+    const c = res.cuentas ?? {};
+    const refinar = [["caliente", "🔥", "solo los calientes"], ["tibio", "🌤️", "solo los tibios"], ["frio", "❄️", "solo los fríos"]]
+      .filter(([k]) => c[k] && c[k] < res.total).map(([k, icono, frase]) => h("button", { class: "m-chip", onclick: () => pedir(`y de esos ${frase}`) }, `${icono} ${c[k]}`));
+    if (c.teEspera && c.teEspera < res.total) refinar.push(h("button", { class: "m-chip", onclick: () => pedir("y de esos los que me esperan respuesta") }, `⏳ ${c.teEspera} te esperan`));
+    const filas = h("div", { class: "m-list" }, (res.filas ?? []).slice(0, 6).map(filaResultado));
+    const verTodos = res.total > 6 ? h("button", { class: "m-btn small", onclick: async (ev) => {
+      ev.currentTarget.disabled = true;
+      try {
+        const todas = res.total > (res.filas ?? []).length ? (await lectura("consultar", { consulta: r.consulta, max: 500 })).resultado.filas : res.filas;
+        filas.classList.add("m-scroll");
+        filas.replaceChildren(...todas.map(filaResultado));
+        ev.currentTarget.remove();
+      } catch (e) { toast(e.message); ev.currentTarget.disabled = false; }
+    } }, `Ver los ${numero(res.total)}`) : null;
+    respuesta.replaceChildren(
+      h("b", {}, `🔎 ${r.descripcion.charAt(0).toUpperCase()}${r.descripcion.slice(1)}: ${numero(res.total)}`),
+      refinar.length ? h("div", { class: "m-chips" }, refinar) : null,
+      filas, verTodos,
+      res.sinDatos ? h("p", { class: "m-dim m-small" }, `+${res.sinDatos} chats sin datos de venta. `, h("button", { class: "m-btn small", onclick: () => pedir("y de esos incluye desconocidos") }, "Incluirlos")) : null,
+      botonDifusion(r.consulta, r.descripcion));
+  };
+  const pintarOportunidades = (r) => {
+    const filas = r.resultado?.filas ?? [];
+    if (!filas.length) { respuesta.replaceChildren(texto(r.respuesta)); return; }
+    respuesta.replaceChildren(
+      h("b", {}, `🎯 A quién hablarle hoy (${filas.length})`),
+      h("div", { class: "m-list" }, filas.map(filaResultado)),
+      botonDifusion({ claves: filas.map((f) => f.clave) }, `los ${filas.length} de «¿a quién le hablo hoy?»`));
+  };
+  const pedir = async (frase) => {
+    const orden = String(frase ?? t.value).trim();
+    if (!orden) return;
+    boton.disabled = true;
+    try {
+      const r = await jarvis(orden);
+      if (r.tipo === "masivo") {
+        if (r.consulta) { recordar(r.descripcion); respuesta.replaceChildren(texto(r.respuesta)); t.value = ""; abrirDifusion({ consulta: r.consulta, mensaje: r.mensaje, descripcion: r.descripcion }); }
+        else abrirOrden(orden); // fotos y confirmar citas: como antes
+        return;
+      }
+      if (r.tipo === "consulta" && r.consulta) { recordar(r.descripcion); pintarConsulta(r); }
+      else if (r.tipo === "oportunidades") { recordar(r.resultado?.filas?.length ? `los ${r.resultado.filas.length} de hoy` : ""); pintarOportunidades(r); }
+      else {
+        if (r.tipo === "consulta") recordar(""); // «olvídalo»
+        respuesta.replaceChildren(texto(r.respuesta));
+      }
+      if (r.tipo === "difusion" || r.tipo === "estado") repintarDifusion?.();
+      if (r.tipo === "lectura") pintarEstado();
+      if (r.tipo !== "pregunta") t.value = "";
+      pintarLista();
+    } catch (e) { toast(e.message, 5000); } finally { boton.disabled = false; }
+  };
   const pintarLista = async () => {
     try {
       const rs = await recordatorios();
@@ -254,28 +399,26 @@ function cajaOrden() {
         h("button", { class: "m-btn small", onclick: async () => { try { await recordatorioHecho(r.id); toast("Hecho ✅"); pintarLista(); } catch (e) { toast(e.message); } } }, "✓ Listo")))] : []));
     } catch { lista.replaceChildren(); }
   };
-  const enviar = async (boton) => {
-    const texto = t.value.trim();
-    if (!texto) return;
-    boton.disabled = true;
-    try {
-      const r = await jarvis(texto);
-      if (r.tipo === "masivo") { abrirOrden(texto); return; }
-      respuesta.textContent = r.respuesta;
-      respuesta.style.display = "";
-      if (r.tipo !== "pregunta") t.value = "";
-      pintarLista();
-    } catch (e) { toast(e.message, 5000); } finally { boton.disabled = false; }
-  };
-  const boton = h("button", { class: "m-send", "aria-label": "Enviar orden", onclick: () => enviar(boton) }, "➤");
-  t.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); enviar(boton); } });
+  const boton = h("button", { class: "m-send", "aria-label": "Enviar a Sofía", onclick: () => pedir() }, "➤");
+  t.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); pedir(); } });
   pintarLista();
+  pintarEstado();
+  // Los ejemplos completos se mandan de un toque; los que llevan «…» se dejan escritos con el cursor donde va el nombre.
+  const ejemplo = (e) => h("button", { class: "m-chip", onclick: () => {
+    const i = e.indexOf("…");
+    if (i < 0) return pedir(e);
+    t.value = e.slice(0, i) + e.slice(i + 1);
+    t.focus();
+    t.setSelectionRange(i, i);
+  } }, e);
   return card(
     h("h2", {}, "Dile a Sofía"),
-    h("p", { class: "m-dim m-small" }, "Recordatorios, notas, preguntas de tus clientes o mensajes a varios. También desde tu chat «Tú» de WhatsApp empezando con «sofia». Te aviso por WhatsApp cuando un cliente pida algo que yo no puedo dar (reembolso, valuación, factura, su crédito…)."),
+    estado,
     h("div", { class: "m-orden" }, t, boton),
+    contexto,
     respuesta,
-    h("div", { class: "m-chips" }, ejemplos.map((e) => h("button", { class: "m-chip", onclick: () => { t.value = e.replace(" … ", " ").replace("…", ""); t.focus(); } }, e))),
+    h("div", { class: "m-chips" }, ejemplos.map(ejemplo)),
+    h("p", { class: "m-dim m-small" }, "Pregúntale por tus clientes, pídele recordatorios o notas, o que les escriba a varios (siempre ves la lista antes). También desde tu chat «Tú» empezando con «sofia». Te aviso cuando un cliente pida algo que yo no puedo dar (reembolso, valuación, factura, su crédito…)."),
     lista);
 }
 
