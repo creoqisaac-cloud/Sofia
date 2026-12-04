@@ -728,7 +728,7 @@ describe("conector · vendedora (asistente de ventas de autos)", () => {
     await handle(signed(waMsg("wamid.V1", "Hola, ¿cuánto cuesta la crv?", LUNES_10)), env(), store, { ahora: LUNES_10 });
     const [ficha] = calls.filter((c) => c.path === "/v/111/messages").map((c) => JSON.parse(c.body));
     expect(ficha).toMatchObject({ to: CLIENTA, type: "image", image: { link: `https://conector.test/media/${fotoId}` } });
-    expect(ficha.image.caption).toMatch(/^¡Hola Lucía! 👋 Soy Pedro, de Honda Ejemplo\.\n🚗 \*Honda CR-V Touring 2026\*/);
+    expect(ficha.image.caption).toMatch(/^¡Hola Lucía! 👋\n🚗 \*Honda CR-V Touring 2026\*/);
     expect(ficha.image.caption).toContain("💵 *$689,900* de contado");
     expect(await leadDe(store)).toMatchObject({ interes: "Honda CR-V Touring 2026", autoId: "crv", calor: "tibio", importado: false });
     const msgs = await charla(store);
@@ -764,7 +764,7 @@ describe("conector · vendedora (asistente de ventas de autos)", () => {
     expect(opciones).toContain("¿Cuándo puedes venir a ver la Nissan Versa 2022? Tengo espacio hoy a las 12 pm");
     expect(opciones).toContain("o dime qué día te acomoda.");
     expect(await decir("wamid.L7", "1", 6)).toBe("Listo, quedó hoy a las 12 pm. ¿A nombre de quién?");
-    expect(await decir("wamid.L8", "Lucía Pérez", 7)).toBe("Gracias, Lucía. Al llegar a la agencia pregunta por mí, Pedro, y salgo a recibirte.");
+    expect(await decir("wamid.L8", "Lucía Pérez", 7)).toBe("Gracias, Lucía. Al llegar a la agencia pregunta por tu asesor y con gusto te recibimos.");
     expect(await leadDe(store)).toMatchObject({ autoId: "versa", formaPago: "credito", enganche: 80000, cita: "hoy a las 12 pm", citaConfirmada: true, nombreCliente: "Lucía Pérez", quiereAsesor: true });
     const { citas } = await (await handle(req("/api/agenda?token=clave"), env(), store, { ahora: mas(LUNES_10, 8) })).json();
     expect(citas).toEqual([expect.objectContaining({ id: "2026-10-12T18:00:00.000Z", texto: "hoy a las 12 pm", cliente: CLIENTA, nombre: "Lucía Pérez", interes: "Nissan Versa 2022", estado: "apartada" })]);
@@ -865,7 +865,7 @@ describe("conector · vendedora (asistente de ventas de autos)", () => {
     expect(corridas[0]!.entrada.response_format.type).toBe("json_schema");
     const sistema = corridas[0]!.entrada.messages[0]!;
     expect(sistema.role).toBe("system");
-    expect(sistema.content).toContain("Así escribe Pedro en sus chats");
+    expect(sistema.content).toContain("Usa estos mensajes como referencia de estilo");
     expect(sistema.content).toContain("va, te espero el sábado");
     expect(sistema.content).toContain("Nunca hables de usted");
     expect(waEnvios().at(-1)!.text.body).toBe("va, la Versa está bien para empezar. ¿la quieres a crédito?");
@@ -936,7 +936,7 @@ describe("conector · vendedora (asistente de ventas de autos)", () => {
     const store = memStore();
     await store.put("agente:config", { activo: false, asesor: "", agencia: "", reglas: [], ventas: { activo: true, ia: false } });
     const cfg = (await (await handle(req("/api/agente/config?token=clave"), env(), store)).json()).config;
-    expect(cfg).toMatchObject({ activo: true, asesor: "Mario Abarca", agencia: "Honda", marca: "Honda", ventas: { activo: true, ia: true, horasConAsesor: 0 }, perfil: 5 });
+    expect(cfg).toMatchObject({ activo: true, asesor: "Mario Abarca", agencia: "Honda", marca: "Honda", ventas: { activo: true, ia: true, horasConAsesor: 0 }, perfil: 6 });
     await store.put("agente:config", { ...cfg, ventas: { ...cfg.ventas, ia: false } }); // ya con marca: se respeta lo que elija
     expect((await (await handle(req("/api/agente/config?token=clave"), env(), store)).json()).config.ventas.ia).toBe(false);
     // La de «Mario» (perfil 1, con la presentación «Soy Sofía…») o la de «Lic. Mario Abarca» (perfil 2): pasan a Mario Abarca; otro asesor se respeta.
@@ -944,11 +944,11 @@ describe("conector · vendedora (asistente de ventas de autos)", () => {
     const mario = (await (await handle(req("/api/agente/config?token=clave"), env(), store)).json()).config;
     expect(mario).toMatchObject({ asesor: "Mario Abarca", ventas: { presentacion: "" } });
     await store.put("agente:config", { ...cfg, perfil: 2, asesor: "Lic. Mario Abarca" });
-    expect((await (await handle(req("/api/agente/config?token=clave"), env(), store)).json()).config).toMatchObject({ asesor: "Mario Abarca", perfil: 5 });
+    expect((await (await handle(req("/api/agente/config?token=clave"), env(), store)).json()).config).toMatchObject({ asesor: "Mario Abarca", perfil: 6 });
     await store.put("agente:config", { ...cfg, perfil: undefined, asesor: "Pedro" });
     expect((await (await handle(req("/api/agente/config?token=clave"), env(), store)).json()).config.asesor).toBe("Pedro");
     // Al guardar desde la app ya queda en el perfil nuevo.
-    expect((await (await configurar(store, { agencia: "Honda Valle" })).json()).config).toMatchObject({ perfil: 5, asesor: "Pedro", ventas: { horasConAsesor: 0 } });
+    expect((await (await configurar(store, { agencia: "Honda Valle" })).json()).config).toMatchObject({ perfil: 6, asesor: "Pedro", ventas: { horasConAsesor: 0 } });
   });
 
   it("corridas: se pegan desde la app como texto, se guardan aparte de lo demás y la IA las recibe tal cual", async () => {
@@ -987,7 +987,7 @@ describe("conector · vendedora (asistente de ventas de autos)", () => {
       await handle(signed(waMsg(id, texto, mas(LUNES_10, min))), e, store, { ahora: mas(LUNES_10, min) });
       return { cliente: waEnvios().filter((m) => m.to === CLIENTA).map((m) => m.text.body).join("\n"), asesor: waEnvios().filter((m) => m.to === "528112345678").map((m) => m.text.body) };
     };
-    expect((await decir("wamid.S1", "Buenas, precio del civic", 0)).cliente).toBe("¡Hola Lucía! 👋 Soy Mario Abarca, de Honda.\nClaro, te hago una corrida del Civic. ¿Como cuánto tienes pensado dar de enganche?");
+    expect((await decir("wamid.S1", "Buenas, precio del civic", 0)).cliente).toBe("¡Hola Lucía! 👋\nClaro, te hago una corrida del Civic. ¿Como cuánto tienes pensado dar de enganche?");
     expect((await decir("wamid.S2", "como 80 mil", 1)).cliente).toMatch(/^Va, con 80 mil te armo la corrida\. ¿Cuándo puedes venir a ver el Civic\? Tengo espacio hoy a las 12 pm/);
     const pide = await decir("wamid.S3", "mejor que me marque el asesor", 2);
     expect(pide.cliente).toMatch(/^Claro, dame unos minutos y te marco 📞/);

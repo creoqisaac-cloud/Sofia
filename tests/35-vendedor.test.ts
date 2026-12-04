@@ -40,7 +40,7 @@ describe("vendedora · conversación", () => {
   it("se presenta con el nombre del cliente y muestra el menú", () => {
     const { ultimo, texto } = charla(["Hola, buenas tardes"]);
     expect(ultimo.motivo).toBe("menu");
-    expect(texto).toMatch(/^¡Hola Ana! 👋 Soy Pedro, de Honda Ejemplo\.\n¿Qué auto andas buscando\?/);
+    expect(texto).toMatch(/^¡Hola Ana! 👋\n¿Qué auto andas buscando\?/);
     expect(texto).not.toMatch(/1️⃣|4️⃣/); // sin menús numerados: plática normal
   });
 
@@ -59,7 +59,7 @@ describe("vendedora · conversación", () => {
   it("el primer mensaje que ya nombra el auto recibe saludo + ficha (por apodo o con guion distinto)", () => {
     const crv = charla(["¿Cuánto cuesta la crv?"]);
     expect(crv.ultimo.motivo).toBe("auto");
-    expect(crv.texto).toMatch(/^¡Hola Ana! 👋 Soy Pedro, de Honda Ejemplo\.\n🚗 \*Honda CR-V Touring 2026\*/);
+    expect(crv.texto).toMatch(/^¡Hola Ana! 👋\n🚗 \*Honda CR-V Touring 2026\*/);
     expect(charla(["info de la versita"]).lead).toMatchObject({ autoId: "versa" });
     expect(charla(["tienen la CX-5?"]).ultimo.motivo).not.toBe("auto"); // vendida: no se ofrece
   });
@@ -109,7 +109,7 @@ describe("vendedora · conversación", () => {
 
   it("fuera de horario sigue atendiendo sin decir que la agencia está cerrada", () => {
     const r = charla(["Hola", "4"], { enHorario: false });
-    expect(r.txt(0)).toMatch(/^¡Hola Ana! 👋 Soy Pedro, de Honda Ejemplo\./);
+    expect(r.txt(0)).toMatch(/^¡Hola Ana! 👋/);
     expect(r.txt(0)).not.toMatch(/cerrad[oa]s/i);
     expect(r.texto).not.toMatch(/cerrad[oa]s|en cuanto abramos/i);
   });
@@ -143,7 +143,7 @@ describe("vendedora · conversación", () => {
       decidir({ cfg, inventario: [], conv, msg: { texto, nombre: "Luis", primero, enHorario: true }, ahora: new Date(T0 + i * 60_000), libres });
     const r = di("Hola, ¿qué precio tiene la CR-V?", {}, 0, true);
     expect(r.motivo).toBe("corrida");
-    expect(r.respuestas[0]!.texto).toBe("¡Hola Luis! 👋 Soy Mario Abarca, de Honda.\nClaro, te hago una corrida de la CR-V. ¿Como cuánto tienes pensado dar de enganche?");
+    expect(r.respuestas[0]!.texto).toBe("¡Hola Luis! 👋\nClaro, te hago una corrida de la CR-V. ¿Como cuánto tienes pensado dar de enganche?");
     expect(r.lead).toMatchObject({ interes: "Honda CR-V" });
     const eng = di("como 80 mil", r.conv, 1);
     expect(eng.motivo).toBe("corrida");
@@ -155,7 +155,7 @@ describe("vendedora · conversación", () => {
     expect(apartada.reserva).toMatchObject(libres[1]!);
     expect(apartada.respuestas[0]!.texto).toBe("Listo, quedó el miércoles 11 a las 4 pm. ¿A nombre de quién?");
     const nombre = di("Luis Treviño", apartada.conv, 3);
-    expect(nombre.respuestas[0]!.texto).toBe("Gracias, Luis. Al llegar a la agencia pregunta por mí, Mario Abarca, y salgo a recibirte.");
+    expect(nombre.respuestas[0]!.texto).toBe("Gracias, Luis. Al llegar a la agencia pregunta por tu asesor y con gusto te recibimos.");
     expect(nombre.lead).toMatchObject({ nombreCliente: "Luis Treviño", quiereAsesor: true });
   });
 
@@ -163,7 +163,7 @@ describe("vendedora · conversación", () => {
     const cfg = { ...CFG, asesor: "Mario Abarca" };
     const charlaSin = (m: string[]) => charla(m, { cfg, inventario: [] });
     const hola = charlaSin(["Hola", "me interesa la CR-V"]);
-    expect(hola.txt(0)).toBe("¡Hola Ana! 👋 Soy Mario Abarca, de Honda Ejemplo.\n¿Qué modelo traes en mente?");
+    expect(hola.txt(0)).toBe("¡Hola Ana! 👋\n¿Qué modelo traes en mente?");
     expect(hola.texto).toBe("Claro, te hago una corrida de la CR-V. ¿Como cuánto tienes pensado dar de enganche?");
     const noSabe = charlaSin(["Hola, quiero un crédito para el Civic", "no sé la verdad"]);
     expect(noSabe.txt(0)).toContain("Claro, te hago una corrida del Civic.");
@@ -243,7 +243,7 @@ describe("vendedora · IA opcional", () => {
     expect(system).toContain("Honda CR-V Touring 2026");
     expect(system).not.toContain("CX-5"); // vendido
     expect(system).toContain("Estamos en Av. Ejemplo 123.");
-    expect(system).toContain("Eres Pedro, asesor de ventas de Honda (Honda Ejemplo) en Monterrey.");
+    expect(system).toContain("Eres asesor comercial de Honda (Honda Ejemplo) en Monterrey.");
     expect(system).toContain("ofrécele una corrida y pregúntale como cuánto tiene pensado dar de enganche");
     expect(system).toContain("Inventes cifras (precios, mensualidades");
     expect(system).toContain("Aún no tienes las cifras: no des números.");
@@ -263,21 +263,21 @@ describe("vendedora · IA opcional", () => {
     expect(aplicarIA(menu, { respuesta: "  " }, { antes })).toBe(menu); // vacía: se queda la del menú
   });
 
-  it("habla por Mario Abarca, cierra con «pregunta por Mario Abarca» y usa las corridas como las únicas cifras de crédito", () => {
+  it("responde sin nombrar al asesor y usa las corridas como las únicas cifras de crédito", () => {
     const corridas = "Civic Touring 2026 · precio $599,900\n20% de enganche ($119,980): 48 meses $12,450 · 60 meses $10,980";
     const cfg = { ...CFG, asesor: "Mario Abarca", agencia: "Honda", marca: "Honda", corridas };
     const { system } = promptIA({ cfg, historial: [{ dir: "in", text: "precio civic" }] });
-    expect(system).toContain("Eres Mario Abarca, asesor de ventas de Honda en Monterrey.");
-    expect(system).toContain("di «Mario Abarca», nunca solo «Mario» ni «Mario te dice».");
+    expect(system).toContain("Eres asesor comercial de Honda en Monterrey.");
+    expect(system).toContain("No menciones nombres propios del asesor en tus respuestas.");
     expect(system).toContain("Confirma claramente el día y la hora de la cita.");
-    expect(system).toContain("Al llegar a la agencia pregunta por mí, Mario Abarca, y salgo a recibirte.");
+    expect(system).toContain("al llegar a la agencia pregunta por tu asesor");
     expect(system).toContain("«con gusto te ayudo», «excelente elección», «promoción del mes», «lo siento»");
     expect(system).toContain(`CORRIDAS (las únicas cifras de crédito que puedes dar; tal cual):\n${corridas}`);
     expect(system).not.toContain("Aún no tienes las cifras");
     const lic = promptIA({ cfg: { ...cfg, asesor: "Lic. Mario Abarca" } }).system;
-    expect(lic).toContain("Eres el Lic. Mario Abarca, asesor de ventas de Honda en Monterrey.");
-    expect(lic).toContain("eres el asistente digital que contesta por Mario");
-    expect(promptIA({ cfg: CFG }).system).not.toContain("nunca solo"); // «Pedro» no tiene apellido que cuidar
+    expect(lic).toContain("Eres asesor comercial de Honda en Monterrey.");
+    expect(lic).toContain("eres un asistente digital de ventas");
+    expect(promptIA({ cfg: CFG }).system).not.toContain("Pedro");
     const historial = [{ dir: "in", text: "precio civic" }, { dir: "out", text: "¿Cuánto darías de enganche?" }, { dir: "in", text: "como 120 mil" }];
     const menu: Resultado = decidir({ cfg, inventario: [], conv: {}, msg: { texto: "como 120 mil", enHorario: true }, ahora: new Date(T0) });
     const bien = aplicarIA(menu, { respuesta: "Con 20% ($119,980) a 60 meses te queda en $10,980 al mes; con tus 120 mil andas ahí. ¿Te la presenta el Lic. Mario Abarca mañana a las 10?" }, { cfg, historial, ahora: new Date(T0) });
@@ -536,7 +536,7 @@ describe("vendedora · respuestas a «¿te queda X o Y?»", () => {
     expect(dice("sí", r.conv).reserva?.id).toBe("2026-11-28T17:00:00.000Z");
   });
   it("«¿quién eres?» se presenta como Mario y «no gracias» se despide sin insistir", () => {
-    expect(dice("quién eres?").respuestas[0]!.texto).toMatch(/^Soy Mario Abarca, asesor de Honda 🙂 Platicamos de la CR-V/);
+    expect(dice("quién eres?").respuestas[0]!.texto).toMatch(/^Soy tu asesor comercial de Honda\. Platicamos de la CR-V/);
     expect(dice("no gracias")).toMatchObject({ motivo: "no-gracias", lead: { calor: "frio" } });
   });
 });
