@@ -145,4 +145,39 @@ describe("lectura · leer todo el WhatsApp", () => {
     const sinWa = await handle(post("/api/lectura", { accion: "leer" }), { SOFIA_TOKEN: "clave" }, memStore(), { ahora: AHORA.toISOString() });
     expect(sinWa.status).toBe(409);
   });
+
+  it("si WhatsApp Web ya usa mucha memoria: guarda lo leído y el cursor, avisa y sigue la próxima vez", async () => {
+    const store = memStore();
+    const { env } = conLector();
+    const lote1 = { chats: [{ id: "5218111111111", nombre: "Ana", mensajes: [{ id: "a1", dir: "in", text: "Precio de la CR-V", at: "2026-11-03T17:00:00Z" }] }], cursor: { cola: ["x", "y"] }, faltan: 2, total: 3, hechos: 1, pesado: true };
+    env.WA_WEB.leerHistorial = async () => lote1;
+    const r = await api(env, store, "/api/lectura", { accion: "leer", esperar: true });
+    expect(r.lectura).toMatchObject({ chats: 1, hechos: 1, total: 3, error: null });
+    expect(r.lectura.aviso).toMatch(/Leí 1 de 3 chats; sigo en la próxima lectura/);
+    expect(await store.get("lectura:cursor")).toEqual({ cola: ["x", "y"] });
+  });
+});
+
+describe("con todo el historial leído", () => {
+  it("el buzón con ?dias trae solo lo reciente y las etiquetas automáticas son solo para clientes", async () => {
+    // @ts-expect-error módulo JS sin tipos
+    const { planDeEtiquetas } = await import("../prueba/servidor/core.mjs");
+    const store = memStore();
+    await importarHistorial(store, [
+      { id: "5218111111111", nombre: "Ana", mensajes: [{ id: "a1", dir: "in", text: "Precio de la CR-V", at: "2026-11-20T17:00:00Z" }] },
+      { id: "5218144444444", nombre: "Mamá", mensajes: [{ id: "m1", dir: "in", text: "¿Vienes a comer el domingo?", at: "2026-11-28T17:00:00Z" }] },
+      { id: "5218166666666", nombre: "Pepe", mensajes: [{ id: "p1", dir: "in", text: "jaja sale", at: "2026-11-25T17:00:00Z" }] },
+      { id: "5218177777777", nombre: "Nuevo", mensajes: [{ id: "n1", dir: "in", text: "Hola", at: "2026-11-29T17:00:00Z" }] },
+      { id: "5218199999999", nombre: "Juan", mensajes: [{ id: "j1", dir: "in", text: "¿Precio del City?", at: "2024-01-10T17:00:00Z" }] },
+    ]);
+    await store.put("wa:etiquetas", { "5218144444444": ["Familia"] });
+    // «Nuevo» escribió por primera vez al WhatsApp de ventas (prospecto en vivo, no importado): sí se etiqueta.
+    await store.put("leads:index", { "wa:5218177777777": { canal: "wa", id: "5218177777777", nombre: "Nuevo", at: "2026-11-29T17:00:00Z" } });
+    const plan = await planDeEtiquetas(store, {}, AHORA);
+    expect(plan.map((p: { to: string }) => p.to).sort()).toEqual(["5218111111111", "5218177777777", "5218199999999"]); // sin mamá ni Pepe
+    expect(plan.find((p: { to: string }) => p.to === "5218111111111")).toEqual({ to: "5218111111111", etiquetas: ["Noviembre", "CR-V"] });
+    const buzon = async (q: string) => (await (await handle(new Request(`http://x/api/buzon?token=clave${q}`), { SOFIA_TOKEN: "clave" }, store, { ahora: AHORA.toISOString() })).json()).conversations;
+    expect(Object.keys(await buzon("")).length).toBe(5);
+    expect(Object.keys(await buzon("&dias=30")).sort()).toEqual(["wa:5218111111111", "wa:5218144444444", "wa:5218166666666", "wa:5218177777777"]);
+  });
 });

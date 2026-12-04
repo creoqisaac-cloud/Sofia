@@ -338,7 +338,7 @@ let leyendo = false;
 
 export async function estadoLectura(store) {
   const e = (await store.get("lectura:estado")) ?? {};
-  return { leyendo, chats: e.chats ?? 0, clientes: e.clientes ?? 0, hechos: e.hechos ?? 0, total: e.total ?? 0, mensajes: e.mensajes ?? 0, at: e.at ?? null, error: e.error ?? null, fichasAt: e.fichasAt ?? null, fase: e.fase ?? null };
+  return { leyendo, chats: e.chats ?? 0, clientes: e.clientes ?? 0, hechos: e.hechos ?? 0, total: e.total ?? 0, mensajes: e.mensajes ?? 0, at: e.at ?? null, error: e.error ?? null, aviso: e.aviso ?? null, fichasAt: e.fichasAt ?? null, fase: e.fase ?? null };
 }
 
 /**
@@ -352,7 +352,7 @@ export async function leerWhatsApp(env, store, cfg = {}, { lote = 25, pausaMs = 
   leyendo = true;
   const guardar = async (cambios) => { const e = (await store.get("lectura:estado")) ?? {}; await store.put("lectura:estado", { ...e, ...cambios }); };
   try {
-    await guardar({ inicio: new Date().toISOString(), error: null, hechos: 0, total: 0, mensajes: 0 });
+    await guardar({ inicio: new Date().toISOString(), error: null, aviso: null, hechos: 0, total: 0, mensajes: 0 });
     let hechos = 0, mensajes = 0;
     if (env.WA_WEB.leerHistorial) {
       // Todo el historial, por lotes y con cursor (se retoma aunque la computadora se reinicie).
@@ -362,10 +362,12 @@ export async function leerWhatsApp(env, store, cfg = {}, { lote = 25, pausaMs = 
         const imp = await importarHistorial(store, r.chats ?? []);
         cursor = r.cursor ?? cursor;
         await store.put("lectura:cursor", cursor);
-        hechos += r.revisados ?? (r.chats ?? []).length;
+        hechos = r.hechos ?? hechos + (r.revisados ?? (r.chats ?? []).length);
         mensajes += imp.mensajes;
         await guardar({ hechos, total: r.total ?? hechos, mensajes, fase: "historial" });
         if (!r.faltan) break;
+        // WhatsApp Web ya ocupa mucha memoria: lo leído se queda y la próxima lectura sigue donde se quedó.
+        if (r.pesado) { await guardar({ aviso: `Leí ${numero(hechos)} de ${numero(r.total ?? hechos)} chats; sigo en la próxima lectura para no llenar la memoria.` }); break; }
         if (pausaMs) await new Promise((ok) => setTimeout(ok, pausaMs));
       }
       if (env.WA_WEB.etiquetasPorChat) { const e = await env.WA_WEB.etiquetasPorChat().catch(() => null); if (e) await store.put("wa:etiquetas", e); }
@@ -408,7 +410,7 @@ const numero = (n) => Number(n ?? 0).toLocaleString("es-MX");
 export function textoLectura(e) {
   if (e.leyendo) return `📚 Leyendo tu WhatsApp${e.total ? `: ${numero(e.hechos)} de ${numero(e.total)} chats` : "…"} (sin contestarle a nadie).`;
   if (!e.chats) return "📚 Todavía no he leído tus chats. Dime «lee todos los chats» y lo hago sin contestarle a nadie.";
-  return `📚 Conozco ${numero(e.chats)} chats · ${numero(e.clientes)} clientes${e.at ? ` (última lectura ${haceTexto(e.at)})` : ""}.${e.error ? `\n⚠️ La última lectura falló: ${e.error}` : ""}`;
+  return `📚 Conozco ${numero(e.chats)} chats · ${numero(e.clientes)} clientes${e.at ? ` (última lectura ${haceTexto(e.at)})` : ""}.${e.error ? `\n⚠️ La última lectura falló: ${e.error}` : ""}${e.aviso ? `\n⏸️ ${e.aviso}` : ""}`;
 }
 
 /**

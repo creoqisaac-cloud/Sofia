@@ -1797,24 +1797,26 @@ export const ALIAS_ETIQUETAS = {
   ...Object.fromEntries(MESES_ES.map((m) => [m.toLowerCase(), [m.slice(0, 3).toLowerCase(), `${m.toLowerCase()} 2026`, `leads ${m.toLowerCase()}`, `clientes ${m.toLowerCase()}`]])),
 };
 
-/** [{ to, etiquetas }] para cada chat que no es personal. El mes es el de su primer mensaje (hora de Monterrey). */
+/**
+ * [{ to, etiquetas }] para los prospectos que llegaron en vivo y los chats que Sofía leyó y son de clientes o postventa:
+ * nunca amigos, familia, negocios ni chats sin nada de venta. El mes es el de su primer mensaje (hora de Monterrey).
+ */
 export async function planDeEtiquetas(store, cfg, ahora = new Date()) {
-  const [leads, index, citas] = await Promise.all([store.get("leads:index"), store.get("inbox:index"), store.get("agenda:citas")]);
+  const [leads, citas, todas] = await Promise.all([store.get("leads:index"), store.get("agenda:citas"), fichas(store, cfg)]);
   const conCita = new Set((citas ?? []).filter((x) => x.estado !== "cancelada" && Date.parse(x.id) > ahora.getTime() - 864e5).map((x) => `${x.canal || "wa"}:${x.cliente}`));
   const mesDe = (iso) => { const n = Number(new Intl.DateTimeFormat("en-US", { timeZone: cfg.zonaHoraria || "America/Monterrey", month: "numeric" }).format(new Date(iso))); return MESES_ES[n - 1]; };
   const plan = [];
-  for (const [clave, c] of Object.entries(index ?? {})) {
-    if (!clave.startsWith("wa:")) continue;
+  for (const [clave, f] of todas) {
     const l = leads?.[clave] ?? {};
     if (l.personal || l.tipo === "personal" || l.tipo === "otro") continue;
-    const msgs = (await store.get(`inbox:c:${clave}`)) ?? [];
-    const primero = [l.at, msgs[0]?.at].filter(Boolean).sort()[0];
-    const modelo = modeloEn(l.interes || "") || modeloEn(msgs.filter((m) => m.dir === "in").map((m) => m.text).join(" "));
+    const enVivo = Boolean(leads?.[clave]) && !l.importado; // escribió por primera vez al WhatsApp de ventas
+    if (!enVivo && (!["cliente", "postventa"].includes(f.tipo) || f.negocio)) continue;
+    const postventa = f.tipo === "postventa" || l.postventa || l.tipo === "postventa";
     const etiquetas = [
-      primero && mesDe(primero),
-      modelo,
-      (l.postventa || l.tipo === "postventa") && "Postventa",
-      !l.postventa && l.calor === "caliente" && "Caliente",
+      f.primerAt && mesDe(f.primerAt),
+      f.modelo || modeloEn(l.interes || ""),
+      postventa && "Postventa",
+      !postventa && l.calor === "caliente" && "Caliente",
       conCita.has(clave) && "Cita",
     ].filter(Boolean);
     if (etiquetas.length) plan.push({ to: clave.slice(3), etiquetas });
@@ -2208,7 +2210,15 @@ export async function handle(req, envBase, store, opciones = {}) {
         await store.put("datos:main", { updatedAt, backup: body.backup });
         return json({ ok: true, updatedAt });
       }
-      case "GET /api/buzon": return json({ ok: true, conversations: (await store.get("inbox:index")) ?? {} });
+      case "GET /api/buzon": {
+        // ?dias=30: solo los chats que se movieron en esos días. La app revisa cada 30 s y, con todo el historial leído,
+        // el buzón completo son miles de chats.
+        const conv = (await store.get("inbox:index")) ?? {};
+        const dias = Number(url.searchParams.get("dias"));
+        if (!(dias > 0)) return json({ ok: true, conversations: conv });
+        const desde = new Date(new Date(ahora).getTime() - dias * DIA_MS).toISOString();
+        return json({ ok: true, conversations: Object.fromEntries(Object.entries(conv).filter(([, c]) => String(c?.lastAt ?? "") >= desde)) });
+      }
       case "GET /api/buzon/conversacion": {
         const key = url.searchParams.get("c") ?? "";
         if (!/^(wa|fb):[\w.-]+$/.test(key)) return fail("Conversación inválida");

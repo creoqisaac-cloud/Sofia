@@ -43,7 +43,8 @@ export async function refreshStatus() {
   return st;
 }
 
-export const inbox = async () => (await call("/api/buzon")).conversations;
+/** dias: solo los chats que se movieron en esos días (sin dias, todos: con el historial leído pueden ser miles). */
+export const inbox = async (dias) => (await call("/api/buzon", dias ? { params: { dias } } : {})).conversations;
 export const conversation = async (key) => (await call("/api/buzon/conversacion", { params: { c: key } })).messages;
 export const syncPendingChats = () => call("/api/buzon/sincronizar", { method: "POST", body: {} });
 export const replyToPending = (clave) => call("/api/buzon/responder", { method: "POST", body: { clave } });

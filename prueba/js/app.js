@@ -169,7 +169,7 @@ let lastSeenAt = null;
 async function checkInbox() {
   if (!connectorReady() || document.visibilityState !== "visible") return;
   try {
-    const conv = Object.entries(await inbox());
+    const conv = Object.entries(await inbox(30)); // cada 30 s: solo lo del último mes, no todo el historial
     unread = conv.filter(([k, c]) => k.startsWith("wa:") && c.lastDir === "in" && Date.now() - new Date(c.lastAt) < 30 * 864e5).length;
     const newest = conv.map(([, c]) => c).filter((c) => c.lastDir === "in").sort((a, b) => String(b.lastAt).localeCompare(String(a.lastAt)))[0];
     if (newest && lastSeenAt && newest.lastAt > lastSeenAt && !route().startsWith("/chat/")) {

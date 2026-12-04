@@ -274,6 +274,95 @@ export function vincular(client, recibir, prueba = "", soloMiWhatsApp = false, {
     }
     return { body: { object: "whatsapp_business_account", entry: [{ changes }] }, chats: chats.length, mensajes, fijados };
   }
+
+  // ── Leer TODO el historial sin contestarle a nadie: por tandas y con los chats más nuevos primero ──
+  // cursor (lo guarda el servidor): { v, cola: [chats que faltan en esta pasada] | null, tamano, vistos: { chat: timestamp } }.
+  // Una pasada nueva solo vuelve a leer los chats que cambiaron desde la anterior.
+  const TIPOS_UTILES = new Set(["chat", "ptt", "audio", "image", "video", "document", "sticker", "location", "vcard", "multi_vcard", "buttons_response", "list_response", "template_button_reply"]);
+  const SIN_TEXTO = new Set(["location", "vcard", "multi_vcard"]); // su «body» es una miniatura o una tarjeta con teléfonos
+  const LIMITE_MEMORIA = 1.3e9; // 8 GB de RAM: si WhatsApp Web ya usa esto, la lectura sigue la próxima vez
+  const esChatDePersona = (c) => !c.isGroup && /^\d+@(c\.us|lid)$/.test(c.id?._serialized ?? "");
+  async function memoriaDeLaPagina() {
+    try { return Number((await client.pupPage?.metrics?.())?.JSHeapUsedSize) || 0; } catch { return 0; }
+  }
+  async function leerHistorial({ cursor = {}, lote = 25, porChat = 300, porChatViejo = 60 } = {}) {
+    if (!conectado) throw new Error("WhatsApp está desconectado.");
+    if (soloMiWhatsApp) throw new Error("Leer los chats no está disponible en el modo de prueba personal.");
+    const todos = (await client.getChats()).filter(esChatDePersona);
+    const porId = new Map(todos.map((c) => [c.id._serialized, c]));
+    const vistos = { ...(cursor?.vistos ?? {}) };
+    let cola = Array.isArray(cursor?.cola) ? cursor.cola.filter((id) => porId.has(id)) : null;
+    let tamano = Number(cursor?.tamano) || 0;
+    if (!cola) {
+      for (const id of Object.keys(vistos)) if (!porId.has(id)) delete vistos[id]; // chats borrados
+      cola = todos.filter((c) => Number(c.timestamp) > Number(vistos[c.id._serialized] ?? 0))
+        .sort((a, b) => Number(b.timestamp) - Number(a.timestamp)).map((c) => c.id._serialized);
+      tamano = cola.length;
+    }
+    const propio = normalizar(client.info?.wid?.user ?? "");
+    const haceUnAnio = Date.now() / 1000 - 365 * 24 * 60 * 60;
+    const chats = [];
+    let revisados = 0;
+    let pesado = false;
+    while (cola.length && revisados < Math.max(1, lote)) {
+      if (revisados && (await memoriaDeLaPagina()) > LIMITE_MEMORIA) { pesado = true; break; }
+      const id = cola.shift();
+      const chat = porId.get(id);
+      revisados++;
+      try {
+        const telefono = await telefonoDe(id);
+        const peer = /^\d+@c\.us$/.test(telefono) ? telefono.split("@")[0] : "";
+        // LID sin número (no se puede guardar) o el chat «Tú»: se marcan como vistos y no se leen.
+        if (peer && normalizar(peer) !== propio) {
+          const limite = Number(chat.timestamp) >= haceUnAnio ? porChat : porChatViejo; // de lo viejo basta saber de qué se habló
+          const historia = await chat.fetchMessages({ limit: limite });
+          const contacto = await chat.getContact?.().catch(() => null);
+          const mensajes = [];
+          for (const m of historia) {
+            if (m.isStatus || !m.id?._serialized || !m.timestamp || !TIPOS_UTILES.has(m.type)) continue;
+            const at = new Date(Number(m.timestamp) * 1000);
+            if (Number.isNaN(at.getTime())) continue;
+            mensajes.push({ id: m.id._serialized, dir: m.fromMe ? "out" : "in", type: tipoMensaje(m), text: SIN_TEXTO.has(m.type) ? "" : String(m.body ?? "").slice(0, 4000), at: at.toISOString(), ...(m.broadcast ? { broadcast: true } : {}) });
+          }
+          mensajes.sort((a, b) => a.at.localeCompare(b.at));
+          if (mensajes.length) chats.push({ id: peer, nombre: String(contacto?.name || contacto?.pushname || chat.name || "").trim().slice(0, 60), mensajes });
+        }
+        vistos[id] = Number(chat.timestamp) || 0;
+      } catch { /* el que no se pudo leer se vuelve a intentar en la próxima pasada */ }
+    }
+    const faltan = cola.length;
+    return { chats, revisados, faltan, total: tamano, hechos: tamano - faltan, pesado, cursor: { v: 1, cola: faltan ? cola : null, tamano: faltan ? tamano : 0, vistos } };
+  }
+  /** { número: ["Caliente", "CR-V", …] }: las etiquetas de WhatsApp Business que Mario puso a cada chat. */
+  async function etiquetasPorChat() {
+    if (!conectado || soloMiWhatsApp) return {};
+    const out = {};
+    for (const l of await client.getLabels()) {
+      const chats = await client.getChatsByLabelId(String(l.id)).catch(() => []);
+      for (const c of chats) {
+        if (!c || !esChatDePersona(c)) continue;
+        const telefono = await telefonoDe(c.id._serialized);
+        if (/^\d+@c\.us$/.test(telefono)) (out[telefono.split("@")[0]] ??= []).push(String(l.name));
+      }
+    }
+    return out;
+  }
+  /**
+   * { número: { guardado, push, negocio } } de los contactos que Mario guardó en su agenda («Ana CRV oct») o que son
+   * cuentas empresariales verificadas (bancos, tiendas). Un cliente con WhatsApp Business sigue siendo cliente: no cuenta.
+   */
+  async function contactosGuardados() {
+    if (!conectado || soloMiWhatsApp) return {};
+    const out = {};
+    for (const c of await client.getContacts()) {
+      const id = c?.id?._serialized ?? "";
+      if (c?.isGroup || !/^\d+@c\.us$/.test(id)) continue;
+      const guardado = c.isMyContact ? String(c.name ?? "").trim().slice(0, 60) : "";
+      const negocio = Boolean(c.isEnterprise);
+      if (guardado || negocio) out[id.split("@")[0]] = { guardado, push: String(c.pushname ?? "").trim().slice(0, 60), negocio };
+    }
+    return out;
+  }
   async function etiquetar({ to, etiquetas = [] }) {
     if (!conectado || soloMiWhatsApp) return [];
     const destino = await client.getNumberId(String(to));
@@ -372,6 +461,9 @@ export function vincular(client, recibir, prueba = "", soloMiWhatsApp = false, {
   });
   return {
     sincronizarPendientes,
+    leerHistorial,
+    etiquetasPorChat,
+    contactosGuardados,
     etiquetar,
     etiquetarNoLeidos,
     etiquetas,

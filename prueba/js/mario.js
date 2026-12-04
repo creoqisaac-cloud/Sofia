@@ -238,7 +238,7 @@ export function renderHoyMario(root) {
   cuerpo.append(datos);
   (async () => {
     try {
-      const [st, bandeja, citas, prospectos] = await Promise.all([refreshStatus(), inbox(), getAgenda(), listLeads().then(soloClientes)]);
+      const [st, bandeja, citas, prospectos] = await Promise.all([refreshStatus(), inbox(120), getAgenda(), listLeads().then(soloClientes)]);
       // Solo clientes (los que llegaron como prospecto): nunca amigos ni familia, ni postventa.
       const clientes = new Map(prospectos.map((p) => [p.clave, p]));
       const pend = Object.entries(bandeja).filter(([k, c]) => clientes.has(k) && !clientes.get(k).postventa && c.lastDir === "in" && Date.now() - new Date(c.lastAt) < 30 * 864e5)
@@ -325,7 +325,7 @@ function cajaOrden() {
       } else if (!e.chats) {
         estado.replaceChildren("📚 Todavía no he leído tus chats. ", h("button", { class: "m-btn small", onclick: leer }, "Leer mis chats"));
       } else {
-        estado.replaceChildren(`📚 Sofía conoce ${numero(e.chats)} chats · ${numero(e.clientes)} clientes`, e.at ? ` · leídos ${fmtWhen(e.at)}` : "", e.error ? h("span", { class: "m-warn" }, ` · ⚠️ ${e.error}`) : "");
+        estado.replaceChildren(`📚 Sofía conoce ${numero(e.chats)} chats · ${numero(e.clientes)} clientes`, e.at ? ` · leídos ${fmtWhen(e.at)}` : "", e.error ? h("span", { class: "m-warn" }, ` · ⚠️ ${e.error}`) : "", e.aviso ? ` · ⏸️ ${e.aviso}` : "");
       }
     } catch { estado.replaceChildren(); }
   };
@@ -489,16 +489,18 @@ export function renderChatsMario(root) {
   root.append(cuerpo);
   if (!connectorReady()) return sinConectar(cuerpo);
   let filtro = "todos";
+  let mostrar = 300; // con todo el historial leído son miles de chats: se pintan por partes
   const lista = h("div", { class: "m-list" }, cargando());
   const chips = h("div", { class: "m-seg" });
   let bandeja = {};
   const pintar = () => {
     chips.replaceChildren(...[["todos", "Todos"], ["espera", "Esperando"], ["sofia", "Atiende Sofía"]].map(([k, l]) =>
-      h("button", { class: `m-seg-b${filtro === k ? " on" : ""}`, onclick: () => { filtro = k; pintar(); } }, l)));
+      h("button", { class: `m-seg-b${filtro === k ? " on" : ""}`, onclick: () => { filtro = k; mostrar = 300; pintar(); } }, l)));
     const filas = Object.entries(bandeja).filter(([k]) => k.startsWith("wa:") && !k.endsWith(":0"))
       .filter(([, c]) => filtro === "todos" || (filtro === "espera" ? c.lastDir === "in" : !c.lastManualAt || new Date(c.lastManualAt) < new Date(c.lastAt) - 1800e3))
       .sort((a, b) => String(b[1].lastAt).localeCompare(String(a[1].lastAt)));
-    lista.replaceChildren(...(filas.length ? filas.map(([k, c]) => filaChat(k, c)) : [h("p", { class: "m-dim m-center" }, "Sin chats aquí.")]));
+    poner(lista, filas.length ? filas.slice(0, mostrar).map(([k, c]) => filaChat(k, c)) : h("p", { class: "m-dim m-center" }, "Sin chats aquí."),
+      filas.length > mostrar ? h("button", { class: "m-btn small", onclick: () => { mostrar += 300; pintar(); } }, `Ver ${Math.min(300, filas.length - mostrar)} más viejos`) : null);
   };
   cuerpo.append(chips, card(lista),
     h("button", { class: "m-btn", onclick: async (e) => { e.target.disabled = true; toast("Trayendo chats recientes de WhatsApp (no contesta a nadie)…"); try { await syncPendingChats(); bandeja = await inbox(); pintar(); toast("Listo"); } catch (err) { toast(err.message, 5000); } e.target.disabled = false; } }, "Traer chats de WhatsApp"));

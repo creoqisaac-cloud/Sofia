@@ -200,7 +200,10 @@ test("como persona: «escribiendo…» antes de contestar, y la cita le llega al
   pasos.length = 0;
   let n = 0;
   const cliente = async body => {
+    const antes = pasos.length;
     client.emit("message_create", { type: "chat", body, from: peer + "@c.us", id: { _serialized: "c" + (++n) }, timestamp: Math.floor(Date.now() / 1000) });
+    // Espera la respuesta (no un tiempo fijo: en una computadora ocupada tarda más) y un poco más por el aviso a Mario.
+    for (let i = 0; i < 100 && pasos.length === antes; i++) await new Promise(r => setTimeout(r, 30));
     await new Promise(r => setTimeout(r, 150));
   };
   await cliente("Hola, precio del Civic");
@@ -347,4 +350,120 @@ test("etiquetas: mes, modelo y «No leído» sin quitar las que ya tenía; avisa
   assert.deepEqual(etiquetasDe["528122222222@c.us"].sort(), ["1", "3"]);
   assert.deepEqual(r.faltan, ["Caliente"]);
   assert.equal(r.etiquetados, 2);
+});
+
+// ── Leer todo el historial (datos inventados) ──
+function whatsappConHistorial() {
+  const client = new EventEmitter();
+  const ahora = Math.floor(Date.now() / 1000);
+  const self = "5218111112222";
+  client.info = { wid: { user: self, _serialized: self + "@c.us" } };
+  client.getContactLidAndPhone = async ([lid]) => (lid === "777@lid" ? [{ lid, pn: "528177777777@c.us" }] : []);
+  const enviados = [];
+  client.sendMessage = async (to, text) => { enviados.push({ to, text }); return { id: { _serialized: "x" } }; };
+  const pedidos = [];
+  const msg = (id, fromMe, type, body, t, extra = {}) => ({ id: { _serialized: id }, fromMe, type, body, timestamp: t, ...extra });
+  const chat = (id, timestamp, mensajes, contacto = {}, extra = {}) => ({ id: { _serialized: id }, isGroup: false, timestamp, name: extra.name ?? "", ...extra,
+    fetchMessages: async ({ limit }) => { pedidos.push({ id, limit }); return mensajes.slice(-limit); }, getContact: async () => contacto });
+  const viejo = ahora - 400 * 24 * 3600; // hace más de un año
+  const chats = {
+    ana: chat("528111111111@c.us", viejo, [
+      msg("a1", false, "chat", "Precio de la CR-V", viejo - 60),
+      msg("a2", true, "chat", "¡Promo de fin de año en toda la línea!", viejo - 50, { broadcast: true }),
+      msg("a3", false, "e2e_notification", "", viejo - 40),
+      msg("a4", false, "location", "/9j/4AAQSkZJRgABAQ…", viejo - 30),
+      msg("a5", false, "image", "¿La tienen en gris?", viejo),
+    ], { name: "", pushname: "" }, { name: "Ana" }),
+    beto: chat("528122222222@c.us", ahora - 100, [msg("b1", false, "chat", "Info del HR-V", ahora - 100)], { name: "Beto CRV", pushname: "Beto B" }),
+    propio: chat(self + "@c.us", ahora - 200, [msg("p1", true, "chat", "nota para mí", ahora - 200)]),
+    sinNumero: chat("999@lid", ahora - 300, [msg("s1", false, "chat", "hola", ahora - 300)]),
+    carla: chat("777@lid", ahora - 400, [msg("c1", false, "chat", "¿Manejan crédito?", ahora - 400)], { pushname: "Carla" }),
+    grupo: chat("123-456@g.us", ahora - 50, [], {}, { isGroup: true }),
+  };
+  client.getChats = async () => Object.values(chats);
+  return { client, chats, msg, pedidos, enviados, ahora };
+}
+
+test("leer historial: por tandas, los más nuevos primero; sin el chat «Tú» ni LID sin número; después solo lo que cambió", async () => {
+  const { client, chats, msg, pedidos, enviados, ahora } = whatsappConHistorial();
+  const wa = vincular(client, () => {}, "");
+  client.emit("ready");
+  const r1 = await wa.leerHistorial({ lote: 2 });
+  assert.deepEqual(r1.chats.map((c) => c.id), ["528122222222"]); // Beto (el más nuevo); el chat «Tú» se salta
+  assert.equal(r1.chats[0].nombre, "Beto CRV");
+  assert.deepEqual({ total: r1.total, hechos: r1.hechos, faltan: r1.faltan }, { total: 5, hechos: 2, faltan: 3 });
+  const r2 = await wa.leerHistorial({ cursor: r1.cursor, lote: 2 });
+  assert.deepEqual(r2.chats.map((c) => c.id), ["528177777777"]); // el LID de Carla con su número; el que no tiene número se salta
+  const r3 = await wa.leerHistorial({ cursor: r2.cursor, lote: 2 });
+  assert.equal(r3.faltan, 0);
+  assert.equal(r3.cursor.cola, null);
+  const ana = r3.chats[0];
+  assert.equal(ana.nombre, "Ana");
+  assert.deepEqual(ana.mensajes.map((m) => [m.id, m.dir, m.type, m.text]), [
+    ["a1", "in", "text", "Precio de la CR-V"],
+    ["a2", "out", "text", "¡Promo de fin de año en toda la línea!"],
+    ["a4", "in", "location", ""], // sin la miniatura
+    ["a5", "in", "image", "¿La tienen en gris?"],
+  ]);
+  assert.equal(ana.mensajes[1].broadcast, true); // lista de difusión: Sofía no la toma como plática
+  assert.deepEqual(pedidos.map((p) => p.limit), [300, 300, 60]); // de lo de hace más de un año basta un poco
+  // Llega un mensaje nuevo de Ana: la siguiente pasada solo la lee a ella.
+  chats.ana.timestamp = ahora - 10;
+  const nuevos = [msg("a6", false, "chat", "¿Siguen con el bono?", ahora - 10)];
+  chats.ana.fetchMessages = async () => nuevos;
+  const r4 = await wa.leerHistorial({ cursor: r3.cursor, lote: 25 });
+  assert.equal(r4.total, 1);
+  assert.deepEqual(r4.chats.map((c) => c.mensajes.map((m) => m.id)), [["a6"]]);
+  assert.deepEqual(enviados, []); // leer nunca le escribe a nadie
+});
+
+test("leer historial: si WhatsApp Web ya usa mucha memoria, para la tanda y sigue la próxima vez", async () => {
+  const { client } = whatsappConHistorial();
+  client.pupPage = { metrics: async () => ({ JSHeapUsedSize: 2e9 }) };
+  const wa = vincular(client, () => {}, "");
+  client.emit("ready");
+  const r = await wa.leerHistorial({ lote: 25 });
+  assert.equal(r.revisados, 1); // siempre avanza al menos uno
+  assert.equal(r.pesado, true);
+  assert.equal(r.faltan, 4);
+});
+
+test("etiquetas por chat y contactos guardados: un cliente con WhatsApp Business sigue siendo cliente", async () => {
+  const { client, chats } = whatsappConHistorial();
+  client.getLabels = async () => [{ id: "1", name: "Caliente" }, { id: "2", name: "CR-V" }];
+  client.getChatsByLabelId = async (id) => (id === "1" ? [chats.beto, chats.carla] : [chats.beto, chats.grupo]);
+  client.getContacts = async () => [
+    { id: { _serialized: "528122222222@c.us" }, isMyContact: true, name: "Beto CRV oct", pushname: "Beto" },
+    { id: { _serialized: "528133333333@c.us" }, isMyContact: false, pushname: "Banco Ejemplo", isEnterprise: true },
+    { id: { _serialized: "528144444444@c.us" }, isMyContact: false, pushname: "Taquería", isBusiness: true },
+    { id: { _serialized: "555@lid" }, isMyContact: true, name: "Sin número" },
+  ];
+  const wa = vincular(client, () => {}, "");
+  client.emit("ready");
+  assert.deepEqual(await wa.etiquetasPorChat(), { "528122222222": ["Caliente", "CR-V"], "528177777777": ["Caliente"] });
+  assert.deepEqual(await wa.contactosGuardados(), {
+    "528122222222": { guardado: "Beto CRV oct", push: "Beto", negocio: false },
+    "528133333333": { guardado: "", push: "Banco Ejemplo", negocio: true },
+  });
+});
+
+test("Sofía lee todo el WhatsApp: guarda chats, etiquetas y contactos sin crear prospectos ni contestar", async () => {
+  const { leerWhatsApp, estadoLectura } = await import("../prueba/servidor/lectura.mjs");
+  const { client, chats, enviados } = whatsappConHistorial();
+  client.getLabels = async () => [{ id: "1", name: "Caliente" }];
+  client.getChatsByLabelId = async () => [chats.beto];
+  client.getContacts = async () => [{ id: { _serialized: "528122222222@c.us" }, isMyContact: true, name: "Beto CRV oct", pushname: "Beto" }];
+  const datos = new Map();
+  const store = { get: async (k) => datos.get(k) ?? null, put: async (k, v) => { datos.set(k, JSON.parse(JSON.stringify(v))); } };
+  const env = { SIN_ESPERA: "1", WA_WEB: vincular(client, () => {}, "") };
+  client.emit("ready");
+  const e = await leerWhatsApp(env, store, {}, { lote: 2 });
+  assert.deepEqual(Object.keys(datos.get("inbox:index")).sort(), ["wa:528111111111", "wa:528122222222", "wa:528177777777"]);
+  assert.equal(datos.get("leads:index"), undefined); // leer no crea prospectos
+  assert.deepEqual(datos.get("wa:etiquetas"), { "528122222222": ["Caliente"] });
+  assert.equal(datos.get("wa:contactos")["528122222222"].guardado, "Beto CRV oct");
+  assert.equal(datos.get("lectura:cursor").cola, null);
+  assert.deepEqual({ hechos: e.hechos, total: e.total, chats: e.chats }, { hechos: 5, total: 5, chats: 3 });
+  assert.equal((await estadoLectura(store)).clientes, 3);
+  assert.deepEqual(enviados, []);
 });
