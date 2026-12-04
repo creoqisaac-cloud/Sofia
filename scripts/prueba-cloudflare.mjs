@@ -110,8 +110,10 @@ try {
   k = llamadas.length;
   for (const [id, t] of [["wamid.2", "1"], ["wamid.3", "20%"], ["wamid.3", "20%"], ["wamid.4", "1"], ["wamid.5", "el sábado a las 11"]]) await mensaje("5218122222222", id, t);
   e = enviados(k).map((m) => m.text?.body ?? "");
+  if (!(e.length === 4 && e[1].includes("60 meses") && e[3].includes("queda anotado: el sábado a las 11"))) console.log("Detalle de conversación Cloudflare:", JSON.stringify(e));
   ok(e.length === 4 && e[1].includes("60 meses") && e[3].includes("queda anotado: el sábado a las 11"), "recuerda la conversación (enganche → cotización → cita) y no contesta dos veces un reenvío de Meta");
   const leads = (await (await fetch(`${W}/api/prospectos?token=clave-prueba`)).json()).prospectos;
+  if (!(leads[0]?.cita === "el sábado a las 11" && leads[0].formaPago === "credito" && leads[0].enganche === 137980)) console.log("Detalle de prospecto Cloudflare:", JSON.stringify(leads[0]));
   ok(leads[0]?.cita === "el sábado a las 11" && leads[0].formaPago === "credito" && leads[0].enganche === 137980, "prospecto con auto, crédito, enganche y cita");
 
   // 4. Con IA (SDK de Anthropic dentro del Worker): Sofía platica como vendedora
@@ -120,7 +122,9 @@ try {
   await mensaje("5218133333333", "wamid.6", "Hola", "Luis");
   await mensaje("5218133333333", "wamid.7", "¿aceptan mi carro a cuenta?", "Luis");
   const ia = llamadas.slice(k).find((c) => c.path.startsWith("/v1/messages"));
+  if (!(ia?.auth === "sk-ant-prueba-0000000000" && JSON.parse(ia.body).system.includes("Honda CR-V Touring 2026"))) console.log("Detalle de llamada IA Cloudflare:", JSON.stringify({ llamada: ia, mensajes: enviados(k) }));
   ok(ia?.auth === "sk-ant-prueba-0000000000" && JSON.parse(ia.body).system.includes("Honda CR-V Touring 2026"), "llama a Claude con la llave guardada desde la app y el inventario");
+  if (!enviados(k).some((m) => m.text?.body.includes("avalúo"))) console.log("Detalle de respuesta IA Cloudflare:", JSON.stringify(enviados(k)));
   ok(enviados(k).some((m) => m.text?.body.includes("avalúo")), "manda la respuesta de la IA por WhatsApp");
 
   // 5. Cron de Cloudflare: publica lo programado aunque la app esté cerrada
