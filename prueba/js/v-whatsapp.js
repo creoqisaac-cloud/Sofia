@@ -248,9 +248,9 @@ export function renderChat(root, key) {
     actions.replaceChildren(
       open() ? btn("Enviar", send, "wa") : btn("Enviar plantilla (fuera de 24 h)", templatePicker, "wa"),
       channel === "wa" && lastStatus()?.whatsapp?.modo === "web" && open() ? btn("Enviar foto de auto", carPhotoPicker, "ghost") : null,
-      pendiente ? btn("Mario responde al pendiente", async (e) => {
+      pendiente ? btn("Responder con contexto", async (e) => {
         const b = e.currentTarget;
-        if (!(await confirmBox("Responder mensaje pendiente", "Mario responderá ahora al último mensaje de este cliente. Sofía compartirá el contexto de la conversación con él.", "Responder"))) return;
+        if (!(await confirmBox("Responder mensaje pendiente", "Se preparará y enviará una respuesta al último mensaje con el contexto de la conversación.", "Responder"))) return;
         b.disabled = true;
         try { await replyToPending(key); await load(); toast("Respuesta enviada"); }
         catch (err) { toast(err.message, 6000); }
@@ -425,6 +425,15 @@ function drawAgentForm(box, cfg) {
     { palabras: "ubicación, ubicacion, dirección, direccion, dónde están, donde estan", respuesta: `${agencia.value.trim() ? "Estamos en {agencia}. " : ""}Te comparto la ubicación y con gusto te espero; ¿qué día te acomoda?` });
   const v = cfg.ventas ?? {};
   const ventas = h("input", { type: "checkbox", checked: v.activo !== false });
+  const modoRespuesta = select([["prueba", "Solo teléfono de prueba"], ["clientes", "Clientes nuevos · modo seguro"]], v.modoRespuesta || "clientes");
+  const telefonoPrueba = input({ type: "tel", inputmode: "tel", placeholder: "52 + lada + número", value: v.telefonoPrueba || "" });
+  const telefonoPruebaBox = field("Número autorizado para la prueba (con lada internacional)", telefonoPrueba);
+  const alcanceHint = h("p", { class: "muted small" });
+  const verTelefonoPrueba = () => {
+    telefonoPruebaBox.hidden = modoRespuesta.value !== "prueba";
+    alcanceHint.textContent = modoRespuesta.value === "prueba" ? "Solo ese teléfono recibirá respuestas automáticas; los demás chats se guardan y Sofía no les contesta." : "En modo seguro Sofía atiende prospectos nuevos que aún no hayas respondido manualmente.";
+  };
+  modoRespuesta.addEventListener("change", verTelefonoPrueba);
   const presentacion = textarea({ rows: 2, placeholder: "¡Hola {nombre}! 👋" }, v.presentacion ?? "");
   const tasa = input({ type: "number", min: "0", max: "80", step: "0.1", value: v.tasaAnual ?? 15.9 });
   const enganche = input({ type: "number", min: "0", max: "90", value: v.engancheMinimo ?? 20 });
@@ -447,8 +456,11 @@ function drawAgentForm(box, cfg) {
   box.replaceChildren(
     st ? h("p", { class: st.ultimoError ? "warn small" : "muted small" }, `${st.activo ? "Activo" : "Apagado"} · ahora ${st.enHorario ? "en horario" : "fuera de horario"}${st.ultimoError ? ` · último error: ${st.ultimoError.error}` : ""}`) : null,
     h("label", { class: "row gap-s" }, activo, h("span", {}, "Contestar automáticamente")),
+    field("Alcance de respuestas", modoRespuesta),
+    telefonoPruebaBox,
+    alcanceHint,
     h("p", { class: "muted small" }, "Variables: {nombre} (del perfil del cliente), {asesor}, {agencia}. Cuando el cliente vuelve a escribir, Sofía retoma; la pausa breve evita interrumpirte si acabas de contestar manualmente."),
-    h("p", { class: "muted small" }, "Responde en la voz de Mario, espera unos segundos y muestra que está escribiendo. En WhatsApp Business crea las etiquetas Prospecto, Caliente, Cita y Asesor; Sofía aplicará las que existan y conservará las demás."),
+    h("p", { class: "muted small" }, "Responde con la voz comercial configurada, espera unos segundos y muestra que está escribiendo. En WhatsApp Business crea las etiquetas Prospecto, Caliente, Cita y Asesor; Sofía aplicará las que existan y conservará las demás."),
     h("div", { class: "grid2" }, field("Asesor", asesor), field("Agencia", agencia)),
     // div y no <label>: un toque en el título o entre los chips activaría el botón "L" (lunes).
     h("div", { class: "field" }, h("span", {}, "Días de atención"), diasBox),
@@ -458,7 +470,7 @@ function drawAgentForm(box, cfg) {
     h("label", { class: "row gap-s" }, ventas, h("span", {}, "Vender autos: menú, inventario con foto, crédito, citas y pase contigo")),
     field("Cómo se presenta (opcional)", presentacion, "Va al inicio del primer mensaje. Vacío: «¡Hola {nombre}! 👋»."),
     h("div", { class: "grid2" }, field("Tasa anual de referencia (%)", tasa, "Solo para estimar; Sofía aclara que está sujeta a aprobación."), field("Enganche mínimo (%)", enganche)),
-    h("div", { class: "grid2" }, field("Pausa de Sofía después de pasar el chat a Mario (horas; 0 = retoma al siguiente mensaje)", conAsesor)),
+    h("div", { class: "grid2" }, field("Pausa de Sofía después de pasar el chat al asesor (horas; 0 = retoma al siguiente mensaje)", conAsesor)),
     h("label", { class: "row gap-s" }, conIa, h("span", {}, "Con IA: contesta lo que el menú no entiende y platica como vendedora (opcional, de pago)")),
     h("p", { class: iaSt && !iaSt.llave && conIa.checked ? "warn small" : "muted small" }, iaSt?.motor === "cloudflare"
       ? "Usa la IA GRATIS de tu Cloudflare (cuota diaria sin costo). Nunca inventa precios: solo usa tu inventario y tus reglas; si no sabe, te pasa al cliente."
@@ -478,6 +490,8 @@ function drawAgentForm(box, cfg) {
       const b = e.currentTarget;
       b.disabled = true;
       try {
+        const testPhone = telefonoPrueba.value.replace(/\D/g, "");
+        if (modoRespuesta.value === "prueba" && (testPhone.length < 11 || testPhone.length > 15)) { toast("Escribe el número de prueba con código de país y lada.", 6000); b.disabled = false; return; }
         await setAgentConfig({
           activo: activo.checked, asesor: asesor.value, agencia: agencia.value, zonaHoraria: zona.value,
           horario: { dias: [...dias], inicio: inicio.value, fin: fin.value },
@@ -485,7 +499,7 @@ function drawAgentForm(box, cfg) {
           // Mensajes reales del asesor (los más recientes con algo de contenido) para que la IA hable como él.
           estilo: { ejemplos: state.settings.style.examples.map((e) => e.text).filter((t) => t.length >= 8 && t.length <= 300).slice(-40), notas: state.settings.style.notes ?? "" },
           ventas: {
-            activo: ventas.checked, ia: conIa.checked, presentacion: presentacion.value, tasaAnual: Number(tasa.value) || 0, engancheMinimo: Number(enganche.value) || 0,
+            activo: ventas.checked, modoRespuesta: modoRespuesta.value, telefonoPrueba: testPhone, ia: conIa.checked, presentacion: presentacion.value, tasaAnual: Number(tasa.value) || 0, engancheMinimo: Number(enganche.value) || 0,
             plazos: plazos.value.split(/[^\d]+/).map(Number).filter(Boolean), ...(conAsesor.value === "" ? {} : { horasConAsesor: Number(conAsesor.value) }),
           },
           reglas: reglas.filter((r) => r.palabras.trim() || r.respuesta.trim()),

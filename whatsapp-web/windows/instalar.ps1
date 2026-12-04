@@ -29,6 +29,15 @@ function Instalar-SofiaNueva {
   $mayor = [int](& node -p "process.versions.node.split('.')[0]")
   if ($mayor -lt 18) { throw "Tu Node.js ($mayor) es muy viejo. Instala la version LTS desde https://nodejs.org." }
 
+  # La app del telefono necesita un tunel HTTPS hacia el conector de este equipo.
+  if (-not (Get-Command cloudflared.exe -ErrorAction SilentlyContinue)) {
+    if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { throw "Falta Cloudflare Tunnel. Instala cloudflared y vuelve a ejecutar este instalador." }
+    Write-Host "Instalando Cloudflare Tunnel para enlazar Sofia Web..."
+    winget install -e --id Cloudflare.cloudflared --accept-source-agreements --accept-package-agreements --silent | Out-Host
+    $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User")
+    if (-not (Get-Command cloudflared.exe -ErrorAction SilentlyContinue)) { throw "No se pudo instalar Cloudflare Tunnel. Instala cloudflared y vuelve a ejecutar este instalador." }
+  }
+
   # 2. El programa en app\ (datos\, clave.txt y config.json no se tocan: ahi esta el vinculo de WhatsApp)
   New-Item -ItemType Directory -Force -Path $destino | Out-Null
   $paquete = Join-Path $env:TEMP ("sofia-nueva-" + [guid]::NewGuid().ToString("N") + ".zip")
@@ -81,7 +90,7 @@ function Instalar-SofiaNueva {
 
   Write-Host ""
   Write-Host "Listo: en tu escritorio quedo el acceso 'Sofia Nueva'. Se abre sola ahorita." -ForegroundColor Green
-  Write-Host "Cierra las otras Sofias (las de Codex) para que no contesten doble."
+  Write-Host "La ventana del conector solo vincula WhatsApp. Administra los modos de respuesta desde Sofia Web."
   if ($env:SOFIA_SIN_ACCESO -ne "1" -and $env:CI -ne "true") {
     Start-Process -WindowStyle Hidden -FilePath (Join-Path $env:SystemRoot "System32\WindowsPowerShell\v1.0\powershell.exe") -ArgumentList "-NoProfile -STA -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$(Join-Path $destino 'abrir.ps1')`" -Ventana"
   }

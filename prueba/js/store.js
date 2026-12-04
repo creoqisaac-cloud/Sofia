@@ -34,15 +34,15 @@ export const DEFAULT_PLATE_REQS = [
 ];
 
 export const DEFAULT_TEMPLATES = [
-  { id: "primer", title: "Primer contacto", text: "Hola {nombre}, soy {asesor} de {agencia}. Gracias por tu interés en el {auto}. ¿Te comparto precio y versiones, o prefieres agendar una prueba de manejo?" },
-  { id: "seguimiento", title: "Seguimiento", text: "Hola {nombre}, soy {asesor} de {agencia}. Te escribo para dar seguimiento a tu interés en el {auto}. ¿Tienes alguna duda en la que te pueda ayudar?" },
+  { id: "primer", title: "Primer contacto", text: "Hola {nombre}, gracias por tu interés en el {auto} de {agencia}. ¿Te comparto precio y versiones, o prefieres agendar una prueba de manejo?" },
+  { id: "seguimiento", title: "Seguimiento", text: "Hola {nombre}, te escribo para dar seguimiento a tu interés en el {auto}. ¿Tienes alguna duda en la que te pueda ayudar?" },
   { id: "cotizacion", title: "Enviar cotización", text: "Hola {nombre}, te comparto la cotización del {auto}. Si gustas la revisamos juntos por llamada o en la agencia. ¿Qué día te acomoda?" },
   { id: "cita", title: "Confirmar cita", text: "Hola {nombre}, te confirmo nuestra cita {fecha} en {agencia}. ¿Seguimos en pie? Cualquier cambio, avísame por aquí." },
   { id: "documentos", title: "Documentos para crédito", text: "Hola {nombre}, para avanzar con tu solicitud de crédito necesito: INE vigente (frente y reverso), comprobante de domicilio reciente y tus últimos 3 comprobantes de ingresos. Por seguridad, te confirmo el medio para enviarlos." },
   { id: "credito", title: "Crédito en revisión", text: "Hola {nombre}, tu solicitud de crédito ya está en revisión. En cuanto tenga respuesta te aviso. ¿Hay algún horario en que prefieras que te llame?" },
   { id: "placas", title: "Estado de placas", text: "Hola {nombre}, te escribo sobre el trámite de placas de tu {auto}: {estado_placas}. Te aviso en cuanto haya novedades." },
   { id: "entrega", title: "Coordinar entrega", text: "Hola {nombre}, ¡tu {auto} está casi listo! Quisiera coordinar la entrega. ¿Qué día y horario te acomodan?" },
-  { id: "reactivar", title: "Reactivar prospecto", text: "Hola {nombre}, soy {asesor} de {agencia}. Hace un tiempo platicamos sobre el {auto}. Este mes hay opciones que podrían interesarte. ¿Te gustaría que te cuente?" },
+  { id: "reactivar", title: "Reactivar prospecto", text: "Hola {nombre}, hace un tiempo platicamos sobre el {auto}. ¿Sigues buscando? Puedo compartirte las opciones disponibles." },
   { id: "gracias", title: "Agradecimiento", text: "Hola {nombre}, gracias por tu confianza en {agencia}. Cualquier cosa que necesites con tu {auto}, aquí estoy." },
 ];
 

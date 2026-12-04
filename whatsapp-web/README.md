@@ -45,13 +45,7 @@ Se instala aparte de cualquier otra Sofía (carpeta `%LOCALAPPDATA%\SofiaNueva`,
 irm https://creoqisaac-cloud.github.io/Sofia/windows/instalar.txt | iex
 ```
 
-Queda el acceso **Sofia Nueva** en el escritorio. Al abrirlo pregunta cómo usarla (se recuerda para la próxima):
+Queda el acceso **Sofia Nueva** en el escritorio. La ventana solo mantiene una conexión con WhatsApp Business y muestra el QR. El botón **Abrir Sofía Web** lleva al tablero web y conecta este equipo de forma segura. Ahí, en **WhatsApp → Automático**, eliges entre limitar respuestas a un número de prueba o atender prospectos nuevos en modo seguro, además de activar o pausar las respuestas y configurar la vendedora.
 
-1. **Solo mi WhatsApp**: pruebas en el chat «Tú» empezando con `/sofia`; tus demás chats no se tocan.
-2. **WhatsApp de Mario con un número de prueba**: solo contesta a ese celular; las citas le llegan a Mario a su chat «Tú».
-3. **WhatsApp de Mario para todos**: contesta a todos los clientes; si Mario escribe en un chat, se calla 12 horas ahí.
-
-Luego abre el navegador con el QR (usuario `sofia`, contraseña copiada). Opcional: el **Account ID** y un **token de Workers AI** de Cloudflare para que platique con la IA gratis en vez de por reglas (el token se guarda cifrado para tu usuario de Windows). Antes de contestar muestra «escribiendo…» unos segundos, como una persona.
-
-Cierra las otras Sofías antes de abrirla: dos vinculadas al mismo WhatsApp contestan doble. Volver a pegar la línea actualiza el programa sin perder el vínculo ni la clave.
+La computadora debe seguir encendida y la ventana abierta. La sesión de WhatsApp se guarda en este equipo; instalar en otra computadora requiere escanear un nuevo QR. No se requiere configurar Meta para usar este conector de WhatsApp Web.
 

@@ -1107,7 +1107,7 @@ function Fu(r, s) {
     }
   } };
 }
-var Fa, vs, Ha, Da, Ba, Wa, Qt, Yr, Di, Ua, qa, Fe, He, y, D, J, Ae, Zt, Gr, er, tr, rr, nr, sr, ir, or, ar, L, we, tc, rc, nc, sc, ic, oc, ac, be, Uo, jo, Ko, Yo, la, Wn, ni, da, ml, _l, si, ii, oi, ai, ha, za, Bi, Y, As, Xr, Qr, X, fe, ae, zi, Va, Ui, qi, ji, lr, Zr, Ki, Xi, Is, Ts, Ms, Qi, tn, ge, Os, Zi, ro, no, to, K, $s, co, lo, rn, Be, uo, ho, tt, fo, ao, Ns, cc, O, cn, P, po, mo, go, fr, un, dn, uc, wo, bo, Ls, dc, hn, fn, hc, So, xo, Hs, fc, vo, te, re, pr, mr, ke, Ws, Oo, gr, mn, _n, js, $o, q, S, gn, Ks, Vs, ce, No, vc, zs, Lo, Ac, Rc, w, Fo, wn, Tc, Mc, l, Ho, Oc, h, nt, st, it, Ue, bn, ot, at, ct, lt, Go, dt, ht, vn, ft, Pn, le, In, Tn, Mn, Sr, xr, pt, mt, On, _t, vr, Xc, Qc, Zc, el, Ar, rl, gt, Te, wt, Qo, bt, Rr, Cn, yt, je, me, B, $n, V, Nn, Er, Dn, z, St, se, xt, Me, kt, Re, Bn, Pr, ue, Ln, oa, ea, ta, ra, ti, na, Fn, Hn, ri, sa, aa, ia, il, ol, al, cl, ll, ul, dl, hl, Ir, Un, Tr, ci, Mr, vt, fa, El, Pl, li, Ol, qn, jn, At, Rt, zn, Kn, Et, Vn, Ul, Pt, ql, jl, _a, Oe, Z, Ce, It, Or, Yn, Cr, $r, Gn, Nr, Se, Lr, Xn, Qn, ze, Zn, es, ts, Fr, hi, ga, Hr, fi, pi, mi, wa, _i, ba, ya, U, Tt, Ke, C, ee, G, Ve, xe, $e, Dr, ie, Je, Mt, Ye, ka, bi, yi, rs, ki, Si, xi, vi, Sa, Ai, Ei, Ra, Xl, ns, Ot, Ct, $t, Nt, Lt, Ft, Ht, Dt, ss, is, Bt, os, Wt, Ut, qt, as, cs, ls, jt, zt, us, ds, Kt, hs, Vt, fs, Jt, ps, Br, Ge, Xe, de, Ne, Yt, Wr, ms, Ur, qr, _s, jr, ve, zr, gs, ws, Qe, bs, ys, ks, Kr, Ti, Ia, Mi, Oi, Ci, $i, Ta, Ma, Gt, Vr, Oa, Iu, Ze, Xt, Jr, Li, Fi, Ss, Ca, Ou, Cu, $u, $a, Nu;
+var Fa, vs, Ha, Da, Ba, Wa, Qt, Yr, Di, Ua, qa, Fe, He, y, D, J, Ae, Zt, Gr, er, tr, rr, nr, sr, ir, or, ar, L, we, tc, rc, nc, sc, ic, oc, ac, be, Uo, jo, Ko, Yo, la, Wn, ni, da, ml, _l, si, ii, oi, ai, ha, za, Bi, Y, As, Xr, Qr, X, fe, ae, zi, Va, Ui, qi, ji, lr, Zr, Ki, Xi, Is, Ts, Ms, Qi, tn, ge, Os, Zi, ro, no, to, K, $s, co, lo, rn, Be, uo, ho, tt, fo, ao, Ns, cc, O, cn, P, po, mo, go, fr, un, dn, uc, wo, bo, Ls, dc, hn, fn, hc, So, xo, Hs, fc, vo, te, re, pr, mr, ke, Ws, Oo, gr, mn, _n, js, $o, q, S, gn, Ks, Vs, ce, No, vc, zs, Lo, Ac, Rc, w, Fo, wn, Tc, Mc, l, Ho, Oc, h, nt, st, it, Ue, bn, ot, at, ct, lt, Go, dt, ht, vn, ft, Pn, le, In, Tn, Mn, Sr, xr, pt, mt, On, _t, vr, Xc, Qc, Zc, el, Ar, rl, gt, Te, wt, Qo, bt, Rr, Cn, yt, je, me, B, $n, V, Nn, Er, Dn, z, St, se, xt, Me, kt, Re, Bn, Pr, ue, Ln, oa, ea, ta, ra, ti, na, Fn, Hn, ri, sa2, aa, ia, il, ol, al, cl, ll, ul, dl, hl, Ir, Un, Tr, ci, Mr, vt, fa, El, Pl, li, Ol, qn, jn, At, Rt, zn, Kn, Et, Vn, Ul, Pt, ql, jl, _a, Oe, Z, Ce, It, Or, Yn, Cr, $r, Gn, Nr, Se, Lr, Xn, Qn, ze, Zn, es, ts, Fr, hi, ga, Hr, fi, pi, mi, wa, _i, ba, ya, U, Tt, Ke, C, ee, G, Ve, xe, $e, Dr, ie, Je, Mt, Ye, ka, bi, yi, rs, ki, Si, xi, vi, Sa, Ai, Ei, Ra, Xl, ns, Ot, Ct, $t, Nt, Lt, Ft, Ht, Dt, ss, is, Bt, os, Wt, Ut, qt, as, cs, ls, jt, zt, us, ds, Kt, hs, Vt, fs, Jt, ps, Br, Ge, Xe, de, Ne, Yt, Wr, ms, Ur, qr, _s, jr, ve, zr, gs, ws, Qe, bs, ys, ks, Kr, Ti, Ia, Mi, Oi, Ci, $i, Ta, Ma, Gt, Vr, Oa, Iu, Ze, Xt, Jr, Li, Fi, Ss, Ca, Ou, Cu, $u, $a, Nu;
 var init_anthropic_sdk = __esm({
   "prueba/vendor/anthropic-sdk.mjs"() {
     "use strict";
@@ -2666,13 +2666,13 @@ ${f}`);
           } finally {
             clearTimeout(p), u();
           }
-          let f = fl(s, c, pl(o)), m = await a(this, B, "m", sa).call(this, f, s.id);
+          let f = fl(s, c, pl(o)), m = await a(this, B, "m", sa2).call(this, f, s.id);
           a(this, B, "m", Hn).call(this, { event: s, result: f, toolUseId: s.id, name: s.name, isError: c, posted: m, confirmation: e });
         } finally {
           _(this, Re, (n = a(this, Re, "f"), n--, n), "f"), a(this, Re, "f") === 0 && a(this, Pr, "f")?.call(this);
         }
       }
-    }, sa = async function(s, e) {
+    }, sa2 = async function(s, e) {
       let t = a(this, V, "f"), n = Date.now(), i, o = 0;
       for (; ; ) {
         o++, t.signal.throwIfAborted();
@@ -4899,8 +4899,12 @@ var VENTAS_BASE = {
   // al volver a escribir el cliente, Sofía retoma; la pausa breve cubre respuestas manuales de Mario
   presentacion: "",
   // cómo saluda en el primer mensaje; vacío = "¡Hola {nombre}! 👋"
-  ia: false
+  ia: false,
   // con IA (opcional, de pago): contesta lo que el menú no entiende, con los mismos datos y reglas
+  seguimiento: true,
+  // al día siguiente y a los 3 días le escribe a quien se quedó callado (máx. 2 veces)
+  resumenDiario: true
+  // a las 9 am le manda a Mario, a su chat «Tú», sus citas y pendientes del día
 };
 var MAX_POR_HORA = 15;
 var HORA = 3600 * 1e3;
@@ -4925,7 +4929,6 @@ function rellenar(plantilla, vars) {
   const sinInicio = t.replace(/^[,.;:]+\s*/, "");
   return sinInicio === t ? t : sinInicio.charAt(0).toUpperCase() + sinInicio.slice(1);
 }
-var TITULO = /^(licenciad[oa]|lic\.?da|lic|ingenier[oa]|ing\.?a|ing|señora|señor|sra|sr|doctora|doctor|dra|dr|arquitect[oa]|arq|contador[a]?|c\.\s?p)\.?\s+/i;
 function asesorCon(nombre, prep = "") {
   const n = String(nombre ?? "").trim();
   const la2 = /^(licenciada|lic\.?da|ingeniera|ing\.?a|sra|señora|dra|doctora|contadora|arquitecta)\.?(\s|$)/i.test(n);
@@ -4953,8 +4956,9 @@ function mensualidad(monto, tasaAnual, meses) {
   const r = (Number(tasaAnual) || 0) / 100 / 12;
   return r ? monto * r / (1 - (1 + r) ** -meses) : monto / meses;
 }
+var sinAnios = (texto) => String(texto ?? "").replace(/(^|[^\d$,.])(?:19[89]\d|20[0-4]\d)(?![\d,.]|\s*(?:mil\b|k\b|pesos|mxn))/gi, "$1 ");
 function leerEnganche(texto, precio) {
-  const t = sinAcentos(texto).replace(/\$/g, " ");
+  const t = sinAnios(sinAcentos(texto)).replace(/\$/g, " ");
   if (/\b(nada|sin enganche|cero)\b/.test(t)) return 0;
   const pct = /(\d{1,2}(?:[.,]\d+)?)\s*(%|por\s*ciento)/.exec(t);
   if (pct) return precio * Number(pct[1].replace(",", ".")) / 100;
@@ -4966,6 +4970,7 @@ function leerEnganche(texto, precio) {
   if (!n) return null;
   const v = Number(n[1].replace(/[,. ]/g, ""));
   if (v < 100) return precio * v / 100;
+  if (/[,. ]/.test(n[1])) return v;
   return v < 1e4 ? v * 1e3 : v;
 }
 var nombreAuto = (a2) => [a2.marca, a2.modelo, a2.version, a2.anio].filter(Boolean).join(" ");
@@ -5044,6 +5049,51 @@ var DICE = {
   gracias: ["gracias", "muchas gracias", "mil gracias"]
 };
 var MENU = ["menu", "inicio", "opciones", "regresar", "volver"];
+var POSTVENTA = [
+  "devolucion",
+  "devoluciones",
+  "devolver",
+  "devuelvan",
+  "devuelven",
+  "reembolso",
+  "rembolso",
+  "reembolsar",
+  "mi garantia",
+  "por garantia",
+  "valida la garantia",
+  "valer la garantia",
+  "refaccion",
+  "refacciones",
+  "taller",
+  "mantenimiento",
+  "cita de servicio",
+  "servicio de mi",
+  "servicio a mi",
+  "mi factura",
+  "refacturar",
+  "refacturacion",
+  "falla",
+  "fallas",
+  "queja",
+  "reclamo",
+  "reclamacion",
+  "cancelar mi",
+  "cancelacion",
+  "mi apartado",
+  "mi deposito",
+  "ya lo compre",
+  "ya la compre",
+  "ya compre",
+  "me lo entregaron",
+  "me la entregaron",
+  "entrega de mi",
+  "mis placas",
+  "tarjeta de circulacion",
+  "endoso",
+  "pagare",
+  "estado de cuenta",
+  "domiciliacion"
+];
 var MODELOS_HONDA = [["city", "City"], ["civic", "Civic"], ["accord", "Accord"], ["hrv", "HR-V"], ["brv", "BR-V"], ["crv", "CR-V"], ["pilot", "Pilot"], ["odyssey", "Odyssey"]];
 var modeloMencionado = (texto) => {
   const t = compacto(texto);
@@ -5061,21 +5111,48 @@ function engancheDicho(texto) {
   }
   if (!montoExplicito(texto)) return null;
   const n = leerEnganche(texto, 0);
-  if (!(n >= 1e3)) return null;
+  if (!(n >= 1e3) || n > 15e5) return null;
   const monto = Math.round(n);
   return { texto: monto % 1e3 === 0 && monto < 1e6 ? `${monto / 1e3} mil` : pesos(monto), monto };
 }
 var NUMEROS = { uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10 };
 function numeroElegido(texto) {
-  const t = sinAcentos(texto).replace(/[^\p{L}\p{N}#\s]/gu, " ").trim();
+  const t = sinAcentos(texto).replace(/[^\p{L}\p{N}#\s]/gu, " ").replace(/\s+/g, " ").trim();
+  const ord = /^(?:(?:va|si|ok|sale|me queda|me late|mejor)\s+)?(?:(?:la|el|en la|en el|opcion)\s+)?(primer[oa]?|segund[oa]|tercer[oa]?|ultim[oa])(?:\s+(?:opcion|horario|hora|porfa|por favor))?$/.exec(t);
+  if (ord) return /^ultim/.test(ord[1]) ? -1 : { primer: 1, primero: 1, primera: 1, segundo: 2, segunda: 2, tercer: 3, tercero: 3, tercera: 3 }[ord[1]] ?? null;
   const m = /^(?:(?:opcion|la|el|numero|num|no|#)\s*)?(\d{1,2}|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)$/.exec(t);
   if (!m) return null;
   return NUMEROS[m[1]] ?? Number(m[1]);
 }
-var montoExplicito = (texto) => /(\d\s*(%|por\s*ciento|mil\b|k\b|millon|mdp))|\$\s*\d|\d{1,3}([,.]\d{3})+|\d{4,}/.test(sinAcentos(texto));
+var montoExplicito = (texto) => /(\d\s*(%|por\s*ciento|mil\b|k\b|millon|mdp))|\$\s*\d|\d{1,3}([,.]\d{3})+|\d{4,}/.test(sinAnios(sinAcentos(texto)));
 var pareceFecha = (t) => /\b(lunes|martes|miercoles|jueves|viernes|sabado|domingo|hoy|manana|pasado|fin de semana|finde|semana|tarde|noche|mediodia|\d{1,2}\s*(:\d{2})?\s*(am|pm|hrs?|h)\b|\d{1,2}[/-]\d{1,2}|\d{1,2} de \w+)/.test(sinAcentos(t));
+function horaDicha(s) {
+  const m = /\b(?:a|de|como a|tipo|para)?\s*las?\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\b/.exec(s) || /\b(\d{1,2})(?::(\d{2}))?\s*(am|pm|hrs?)\b/.exec(s);
+  if (!m) return null;
+  let h2 = Number(m[1]);
+  const min = Number(m[2] ?? 0);
+  if (h2 > 23 || min > 59) return null;
+  if (m[3] === "pm" && h2 < 12) h2 += 12;
+  else if (!m[3] && h2 >= 1 && h2 <= 7) h2 += 12;
+  return h2 * 60 + min;
+}
+var diaDe = (x) => x.texto.replace(/\s+a las?\s+.*$/, "");
+var minDe = (x) => x.min ?? horaDicha(sinAcentos(x.texto.slice(diaDe(x).length))) ?? 0;
+var repartir = (xs) => xs.length <= 3 ? xs : [xs[0], xs[Math.floor(xs.length / 2)], xs.at(-1)];
+var capacidad = (a2) => Number(/(\d)\s*pasajeros/.exec(sinAcentos(`${a2.descripcion ?? ""} ${(a2.palabras ?? []).join(" ")}`))?.[1] ?? 5);
+function personasDichas(t) {
+  const m = /\b(\d{1,2}|cinco|seis|siete|ocho|nueve)\s*(personas|pasajeros|plazas|asientos|lugares|integrantes)\b/.exec(t) || /\bsomos\s+(\d{1,2}|cinco|seis|siete|ocho|nueve)\b/.exec(t);
+  if (m) return NUMEROS[m[1]] ?? Number(m[1]);
+  return /\b(familia grande|tercera fila|3 filas|tres filas)\b/.test(t) ? 7 : 0;
+}
+function plazoDicho(t, suelto = false) {
+  const m = /\b(\d{1,2})\s*(meses|mensualidades)\b/.exec(t) || (suelto ? /^\s*(?:a|en|y a|y en)?\s*(\d{2})\s*\??\s*$/.exec(t) : null);
+  const p = m ? Number(m[1]) : 0;
+  return p >= 6 && p <= 84 ? p : 0;
+}
 var OPCIONES_MENU = ["lista", "credito", "cita", "asesor"];
 var emojiNum = (i) => ["1\uFE0F\u20E3", "2\uFE0F\u20E3", "3\uFE0F\u20E3", "4\uFE0F\u20E3", "5\uFE0F\u20E3", "6\uFE0F\u20E3", "7\uFE0F\u20E3", "8\uFE0F\u20E3", "9\uFE0F\u20E3", "\u{1F51F}"][i] ?? `${i + 1}.`;
+var yO = (xs) => xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} o ${xs.at(-1)}`;
 var enumerar = (lineas) => lineas.map((l2, i) => `${emojiNum(i)} ${l2}`).join("\n");
 function decidir({ cfg = {}, inventario = [], conv = {}, msg = {}, ahora = /* @__PURE__ */ new Date(), libres = [] }) {
   const v = { ...VENTAS_BASE, ...cfg.ventas ?? {} };
@@ -5104,12 +5181,31 @@ function decidir({ cfg = {}, inventario = [], conv = {}, msg = {}, ahora = /* @_
   if (/\b(borra|borrar|borren|elimina|eliminar|eliminen) (todos )?mis datos\b/.test(limpio)) {
     Object.assign(lead, { pideBorrar: true, quiereAsesor: true });
     Object.assign(c, { paso: "asesor", desde: now.toISOString(), opciones: null, autos: [...c.autos, now.toISOString()], ultimo: now.toISOString() });
-    return { respuestas: [{ texto: `Recibimos tu solicitud para borrar tus datos. ${Asesor} la confirma contigo por este medio y te avisa cuando quede hecho (m\xE1ximo 15 d\xEDas h\xE1biles).` }], conv: c, lead, motivo: "borrar-datos" };
+    return { respuestas: [{ texto: "Recib\xED tu solicitud para borrar tus datos. Te confirmo por este medio cuando quede hecho (m\xE1ximo 15 d\xEDas h\xE1biles)." }], conv: c, lead, motivo: "borrar-datos" };
   }
   if (/\b(no|sin) (mas )?promociones\b|\bya no (me )?(manden|envien|mandes|envies) promociones\b/.test(limpio)) {
     lead.noPromociones = true;
     Object.assign(c, { autos: [...c.autos, now.toISOString()], ultimo: now.toISOString() });
-    return { respuestas: [{ texto: "Listo, ya no te enviaremos promociones. Te seguimos contestando lo que nos preguntes \u{1F642}" }], conv: c, lead, motivo: "sin-promociones" };
+    return { respuestas: [{ texto: "Listo, ya no te mando promociones. Cualquier cosa que necesites, aqu\xED estoy \u{1F642}" }], conv: c, lead, motivo: "sin-promociones" };
+  }
+  if (comandoPrueba) delete c.silencioHasta;
+  if (c.silencioHasta && now < new Date(c.silencioHasta) && !pideMenu) return quedar("postventa-silencio");
+  if (!comandoPrueba && /\b(bot|robot|contestadora|maquina)\b|\b(respuestas?|mensajes?|contestas|contesta|eres|es una|es un)\s+(automatic[oa]s?)\b/.test(limpio)) {
+    Object.assign(lead, { quiereAsesor: true });
+    Object.assign(c, { paso: "asesor", desde: now.toISOString(), opciones: null, silencioHasta: new Date(now.getTime() + 12 * HORA).toISOString() });
+    return quedar("dice-bot");
+  }
+  if (!comandoPrueba && /\b(ya no (me )?interesa|ya no estoy interesad[oa]|ya compre (en|con) otr\w*|ya compre otr\w*|ya adquiri otr\w*)\b/.test(limpio)) {
+    Object.assign(lead, { calor: "perdido", noPromociones: true });
+    Object.assign(c, { paso: "asesor", desde: now.toISOString(), opciones: null, autos: [...c.autos, now.toISOString()], ultimo: now.toISOString() });
+    const nom = primerNombre(msg.nombre);
+    return { respuestas: [{ texto: `Va${nom ? `, ${nom}` : ""}, gracias por avisarme. Si m\xE1s adelante buscas auto, aqu\xED estoy \u{1F642}` }], conv: c, lead, motivo: "no-interesa" };
+  }
+  if (tieneAlguna(limpio, POSTVENTA)) {
+    Object.assign(lead, { quiereAsesor: true, postventa: true });
+    Object.assign(c, { paso: "asesor", desde: now.toISOString(), opciones: null, silencioHasta: new Date(now.getTime() + 12 * HORA).toISOString(), autos: [...c.autos, now.toISOString()], ultimo: now.toISOString() });
+    const nom = primerNombre(msg.nombre);
+    return { respuestas: [{ texto: `Claro${nom ? `, ${nom}` : ""}, d\xE9jame revisarlo y te confirmo en un momento.` }], conv: c, lead, motivo: "postventa" };
   }
   if (v.horasConAsesor > 0 && c.paso === "asesor" && now - new Date(c.desde ?? 0) < v.horasConAsesor * HORA && !pideMenu) return quedar("con-asesor");
   if (!texto.trim()) return quedar("vacio");
@@ -5121,6 +5217,18 @@ function decidir({ cfg = {}, inventario = [], conv = {}, msg = {}, ahora = /* @_
     c.paso = paso;
     c.desde = now.toISOString();
     c.opciones = opciones;
+  };
+  const variar = (clave, opciones) => {
+    c.dichos = { ...c.dichos ?? {} };
+    const i = ((c.dichos[clave] ?? -1) + 1) % opciones.length;
+    c.dichos[clave] = i;
+    return opciones[i];
+  };
+  const seCalla = () => {
+    lead.quiereAsesor = true;
+    c.silencioHasta = new Date(now.getTime() + 2 * HORA).toISOString();
+    ir2("asesor");
+    return variar("me-pierdo", ["D\xE9jame revisarlo bien y te escribo en un ratito.", "Dame chance de revisarlo y ahorita te escribo."]);
   };
   const calentar = (nivel) => {
     const orden = { frio: 0, tibio: 1, caliente: 2 };
@@ -5142,26 +5250,18 @@ function decidir({ cfg = {}, inventario = [], conv = {}, msg = {}, ahora = /* @_
   };
   const saludo = () => {
     let intro = rellenar(v.presentacion?.trim() || "\xA1Hola {nombre}! \u{1F44B}", vars);
-    const quien = cfg.asesor || "Mario Abarca";
-    if (!sinAcentos(intro).toLowerCase().includes(sinAcentos(quien).toLowerCase())) intro += ` Soy ${quien}, de ${cfg.agencia || cfg.marca || "Honda"}.`;
     return intro;
   };
   const menu = (encabezado = "\xBFEn qu\xE9 te ayudo?") => {
     if (!autos.length) {
       ir2("menu", ["cita", "asesor"]);
-      return `${encabezado}
-${enumerar(["Agendar cita para verlo o manejarlo", `Hablar con ${asesor}`])}
-
-O dime qu\xE9 modelo te interesa (ej. \xABCR-V\xBB).`;
+      return `${encabezado === "\xBFEn qu\xE9 te ayudo?" ? "" : `${encabezado} `}${variar("menu", ["\xBFQu\xE9 modelo traes en mente? Te paso info o, si prefieres, te marco.", "Dime qu\xE9 auto te interesa y te ayudo con precio, corrida o una cita para que lo manejes."])}`;
     }
     ir2("menu", OPCIONES_MENU);
-    return `${encabezado}
-${enumerar(["Ver autos disponibles", "Cotizar a cr\xE9dito", "Agendar prueba de manejo", `Hablar con ${asesor}`])}
-
-Tambi\xE9n puedes escribir el auto que buscas (ej. \xAB${autos[0]?.modelo || "CR-V"}\xBB).`;
+    return `${encabezado === "\xBFEn qu\xE9 te ayudo?" ? "" : `${encabezado} `}${variar("menu", ["\xBFQu\xE9 auto andas buscando? Te paso los que tengo, te cotizo a cr\xE9dito o te agendo para que lo manejes.", "Cu\xE9ntame qu\xE9 modelo te interesa y te paso fotos, precio o la corrida."])}`;
   };
   const lista = (cuales = autos, pendiente = null, encabezado = null) => {
-    if (!cuales.length) return pasarAsesor(`Por ahora ${asesor} te comparte personalmente lo que tenemos disponible.`);
+    if (!cuales.length) return pasarAsesor("D\xE9jame confirmarte lo que tengo disponible hoy y te paso opciones.");
     const muestra2 = cuales.slice(0, MAX_LISTA);
     ir2("lista", muestra2.map((a2) => `auto:${a2.id}`));
     c.pendiente = pendiente;
@@ -5182,15 +5282,15 @@ Escribe el n\xFAmero para ver detalles${pendiente === "credito" ? " y tu cotizac
     const m = desde(a2);
     const datos = [
       `\u{1F697} *${nombreAuto(a2)}*`,
-      a2.precio > 0 ? `\u{1F4B5} *${pesos(a2.precio)}* de contado` : "\u{1F4B5} Precio: te lo confirma el asesor",
+      a2.precio > 0 ? `\u{1F4B5} *${pesos(a2.precio)}* de contado` : "\u{1F4B5} Precio: te lo confirmo en un momento",
       detalles && `\u{1F539} ${detalles}`,
       a2.descripcion?.trim(),
+      a2.promo?.trim() && `\u{1F381} ${a2.promo.trim()}`,
       m && `\u{1F4B3} A cr\xE9dito desde ~${pesos(m)} al mes (${v.engancheMinimo}% de enganche, ${Math.max(...v.plazos)} meses)*`
     ].filter(Boolean);
     return `${datos.join("\n")}
 
-\xBFQu\xE9 sigue?
-${enumerar(["Cotizar a mi medida", "Agendar prueba de manejo", "Ver otros autos", `Hablar con ${asesor}`])}${m ? `
+${variar("ficha", ["\xBFTe la cotizo a cr\xE9dito o prefieres venir a manejarla?", "\xBFC\xF3mo la quieres, a cr\xE9dito o de contado? Si gustas tambi\xE9n te agendo una prueba de manejo."])}${m ? `
 
 _*Estimado con tasa referencial de ${v.tasaAnual}% anual; sujeto a aprobaci\xF3n._` : ""}`;
   };
@@ -5199,7 +5299,7 @@ _*Estimado con tasa referencial de ${v.tasaAnual}% anual; sujeto a aprobaci\xF3n
     calentar("caliente");
     lead.formaPago = "credito";
     ir2("enganche");
-    if (!(a2.precio > 0)) return pasarAsesor(`Para la *${nombreAuto(a2)}* ${asesor} te arma la cotizaci\xF3n con el precio vigente.`);
+    if (!(a2.precio > 0)) return pasarAsesor(`D\xE9jame armarte la cotizaci\xF3n de la *${nombreAuto(a2)}* con el precio vigente.`);
     return `Para cotizar la *${nombreAuto(a2)}* (${pesos(a2.precio)}) a cr\xE9dito: \xBFcu\xE1nto te gustar\xEDa dar de enganche? \u{1F4B0}
 Puede ser en pesos o porcentaje (m\xEDnimo ${v.engancheMinimo}%), por ejemplo \xAB${v.engancheMinimo}%\xBB o \xAB${FORMATO.format(Math.round(a2.precio * v.engancheMinimo / 100 / 1e3))} mil\xBB.`;
   };
@@ -5207,27 +5307,26 @@ Puede ser en pesos o porcentaje (m\xEDnimo ${v.engancheMinimo}%), por ejemplo \x
     elegirAuto(a2);
     calentar("caliente");
     lead.formaPago = "credito";
-    const minimo = a2.precio * v.engancheMinimo / 100;
+    const minimo2 = a2.precio * v.engancheMinimo / 100;
     if (enganche >= a2.precio) {
       lead.formaPago = "contado";
       ir2("cotizado", ["cita", "lista", "asesor"]);
-      return `\xA1Con eso la pagas de contado! \u{1F389} La *${nombreAuto(a2)}* queda en *${pesos(a2.precio)}*.
-
-${enumerar(["Agendar visita / prueba de manejo", "Ver otros autos", `Hablar con ${asesor}`])}`;
+      return `\xA1Con eso la pagas de contado! \u{1F389} La *${nombreAuto(a2)}* queda en *${pesos(a2.precio)}*. \xBFCu\xE1ndo vienes a verla?`;
     }
-    const ajustado = enganche < minimo;
-    const eng = Math.max(enganche, minimo);
+    const ajustado = enganche < minimo2;
+    const eng = Math.max(enganche, minimo2);
     lead.enganche = Math.round(eng);
+    c.enganche = Math.round(eng);
     const filas = v.plazos.map((p) => `\u2022 ${p} meses: *${pesos(mensualidad(a2.precio - eng, v.tasaAnual, p))}*`);
     lead.plazo = Math.max(...v.plazos);
     lead.mensualidad = Math.round(mensualidad(a2.precio - eng, v.tasaAnual, lead.plazo));
     ir2("cotizado", ["cita", "lista", "asesor"]);
     return [
-      ajustado ? `El enganche m\xEDnimo es de ${v.engancheMinimo}% (${pesos(minimo)}). Con eso te queda as\xED:` : `Con ${pesos(eng)} de enganche para la *${nombreAuto(a2)}*:`,
+      ajustado ? `El enganche m\xEDnimo es de ${v.engancheMinimo}% (${pesos(minimo2)}). Con eso te queda as\xED:` : `Con ${pesos(eng)} de enganche para la *${nombreAuto(a2)}*:`,
       filas.join("\n"),
       `_Estimado con tasa referencial de ${v.tasaAnual}% anual; no incluye seguro ni comisi\xF3n. Sujeto a aprobaci\xF3n._`,
       "",
-      enumerar(["Agendar visita para tu cotizaci\xF3n formal", "Ver otros autos", `Hablar con ${asesor}`])
+      variar("cotizado", ["\xBFTe late venir a verla y te armo la cotizaci\xF3n formal?", "\xBFCu\xE1ndo te queda venir para manejarla y cerrar n\xFAmeros?"])
     ].join("\n");
   };
   const contado = (a2) => {
@@ -5236,9 +5335,7 @@ ${enumerar(["Agendar visita / prueba de manejo", "Ver otros autos", `Hablar con 
     if (!a2) return lista(autos, null, "\xA1Perfecto, de contado! \xBFQu\xE9 auto te interesa?");
     elegirAuto(a2);
     ir2("cotizado", ["cita", "lista", "asesor"]);
-    return `\xA1Excelente! De contado la *${nombreAuto(a2)}* queda en *${a2.precio > 0 ? pesos(a2.precio) : "el precio que te confirma el asesor"}*. \xBFTe gustar\xEDa venir a verla?
-
-${enumerar(["Agendar visita / prueba de manejo", "Ver otros autos", `Hablar con ${asesor}`])}`;
+    return `\xA1Excelente! De contado la *${nombreAuto(a2)}* queda en *${a2.precio > 0 ? pesos(a2.precio) : "el precio que te confirmo en un momento"}*. \xBFCu\xE1ndo te queda venir a verla?`;
   };
   const pedirCita = (intro = "") => {
     calentar("caliente");
@@ -5247,8 +5344,7 @@ ${enumerar(["Agendar visita / prueba de manejo", "Ver otros autos", `Hablar con 
     const ops = tresOpciones(libres);
     if (ops.length) {
       ir2("cita", [...ops.map((x) => `slot:${x.id}`), "otra-hora"]);
-      return `${intro ? `${intro} ` : ""}\xBFCu\xE1ndo puedes venir${que ? ` a ver ${que}` : ""}? Tengo:
-${enumerar([...ops.map((x) => x.texto), "Otro d\xEDa u hora"])}`;
+      return `${intro ? `${intro} ` : ""}\xBFCu\xE1ndo puedes venir${que ? ` a ver ${que}` : ""}? Tengo espacio ${yO(ops.map((x) => x.texto))}, o dime qu\xE9 d\xEDa te acomoda.`;
     }
     ir2("cita");
     return `${intro ? `${intro} ` : ""}\xBFQu\xE9 d\xEDa y a qu\xE9 hora te gustar\xEDa venir${que ? ` a ver ${que}` : ""}?${horario ? ` Puedo recibirte ${horario}.` : ""}`;
@@ -5268,29 +5364,68 @@ ${enumerar([...ops.map((x) => x.texto), "Otro d\xEDa u hora"])}`;
     lead.quiereAsesor = true;
     calentar("caliente");
     ir2("asesor");
-    return `Va, queda anotado: ${lead.cita}${a2 ? ` para ver la ${nombreAuto(a2)}` : ""}. Ahorita te confirma ${asesor}.`;
+    return variar("cita-ok", [`Perfecto, ah\xED te espero${a2 ? ` para que veas la ${nombreAuto(a2)}` : ""}. Te confirmo el horario en un ratito.`, "Va, lo aparto y te confirmo en un momento."]);
   };
   function pasarAsesor(intro = "") {
     lead.quiereAsesor = true;
     calentar("caliente");
     ir2("asesor");
+    const llamar = /\b(llam|marc|marqu|telefono|tel\b)/.test(t);
     return `${intro ? `${intro}
-` : ""}${msg.enHorario === false ? `Va, le aviso a Mario para que te escriba en cuanto est\xE9 disponible${horario ? ` (${horario})` : ""}.` : `Va, ahorita le aviso ${aAsesor} para que te escriba.`}`;
+` : ""}${msg.enHorario === false ? `Va, en cuanto me desocupe te ${llamar ? "marco" : "escribo"}${horario ? ` (${horario})` : ""}.` : `Claro, dame unos minutos y te ${llamar ? "marco \u{1F4DE}" : "escribo"}.`}`;
   }
   const preguntarModelo = () => {
     ir2("menu", ["cita", "asesor"]);
-    return "\xBFQu\xE9 modelo te interesa?";
+    return variar("modelo", ["\xBFQu\xE9 modelo traes en mente?", "\xBFAndas buscando sed\xE1n o camioneta? Tengo City, Civic, HR-V, BR-V, CR-V y m\xE1s.", "\xBFCu\xE1l te late m\xE1s? As\xED te paso precio y te armo la corrida."]);
   };
   const pedirCorrida = () => {
     calentar("tibio");
     ir2("corrida");
-    return `Claro, te hago una corrida${c.modelo ? ` ${delModelo(c.modelo)}` : ""}. \xBFComo cu\xE1nto tienes pensado dar de enganche?`;
+    const del = c.modelo ? ` ${delModelo(c.modelo)}` : "";
+    return variar("corrida", [`Claro, te hago una corrida${del}. \xBFComo cu\xE1nto tienes pensado dar de enganche?`, `Va, te la armo${del}. \xBFCon cu\xE1nto de enganche te gustar\xEDa arrancar, m\xE1s o menos?`, `Con gusto te cotizo${del}. \xBFTraes algo pensado para el enganche o lo vemos con lo m\xEDnimo?`]);
   };
   const conEnganche = (e) => {
     lead.formaPago = "credito";
     if (e?.monto) lead.enganche = e.monto;
     if (e?.pct) lead.enganchePct = e.pct;
     return pedirCita(e ? `Va, con ${e.texto} te armo la corrida.` : "Va, te la armo con 20, 30, 40 y 50% de enganche para que veas cu\xE1l te acomoda.");
+  };
+  const citaPara = (txt) => {
+    const s = sinAcentos(txt);
+    const hora = horaDicha(s);
+    const dia = /\bhoy\b/.test(s) ? "hoy" : /\bmanana\b/.test(s) && !/\b(en|por|de) la manana\b/.test(s) ? "manana" : ["domingo", "lunes", "martes", "miercoles", "jueves", "viernes", "sabado"].find((d) => new RegExp(`\\b${d}\\b`).test(s));
+    const franja = /\btarde\b/.test(s) ? "tarde" : /\b(en|por) la manana\b|\btemprano\b|\bmatutin/.test(s) ? "manana" : null;
+    let candidatos = [];
+    if (!dia && franja) {
+      const ofrecidos = (c.opciones ?? []).filter((o) => o.startsWith("slot:")).map((o) => libres.find((l2) => l2.id === o.slice(5))).filter(Boolean);
+      const dias = new Set(ofrecidos.map(diaDe));
+      candidatos = libres.filter((x) => dias.has(diaDe(x)));
+    } else if (dia) {
+      candidatos = libres.filter((x) => {
+        const tx = sinAcentos(x.texto);
+        return dia === "hoy" ? tx.startsWith("hoy") : dia === "manana" ? tx.startsWith("manana") : tx.includes(dia);
+      });
+      const primerDia = candidatos[0] && diaDe(candidatos[0]);
+      candidatos = candidatos.filter((x) => diaDe(x) === primerDia);
+    } else if (hora !== null) {
+      candidatos = (c.opciones ?? []).filter((o) => o.startsWith("slot:")).map((o) => libres.find((l2) => l2.id === o.slice(5))).filter(Boolean);
+    }
+    if (franja) {
+      const enFranja = candidatos.filter((x) => franja === "tarde" ? minDe(x) >= 14 * 60 : minDe(x) < 12 * 60);
+      if (enFranja.length) candidatos = enFranja;
+      else if (candidatos.length) return pedirCita(franja === "tarde" ? "En la tarde ya no me queda espacio ese d\xEDa." : "En la ma\xF1ana ya no me queda espacio ese d\xEDa.");
+    }
+    if (!libres.length || !dia && !candidatos.length) return anotarCita(txt);
+    if (dia && !candidatos.length) return pedirCita(dia === "hoy" ? "Hoy ya no me queda espacio." : "Ese d\xEDa ya lo tengo lleno.");
+    const exacta = hora !== null ? candidatos.find((x) => minDe(x) === hora) : null;
+    if (exacta) return apartar(exacta.id);
+    const ops = (hora !== null ? [...candidatos].sort((a2, b) => Math.abs(minDe(a2) - hora) - Math.abs(minDe(b) - hora)) : repartir(candidatos)).slice(0, 3).sort((a2, b) => a2.id.localeCompare(b.id));
+    calentar("caliente");
+    ir2("cita", [...ops.map((x) => `slot:${x.id}`), "otra-hora"]);
+    const diaTxt = diaDe(ops[0]);
+    const horas = ops.map((x) => x.texto.slice(diaTxt.length).trim());
+    if (ops.length === 1) return `${hora !== null ? `A esa hora ya lo tengo ocupado, pero ${diaTxt}` : mayus(diaTxt)} tengo ${horas[0]}. \xBFTe lo aparto?`;
+    return `${hora !== null ? `A esa hora ya lo tengo ocupado, pero ${diaTxt}` : mayus(diaTxt)} tengo espacio ${yO(horas)}. \xBFCu\xE1l te acomoda?`;
   };
   const accion = (a2) => {
     if (a2.startsWith("slot:")) return apartar(a2.slice(5));
@@ -5324,6 +5459,267 @@ ${enumerar([...ops.map((x) => x.texto), "Otro d\xEDa u hora"])}`;
         return menu();
     }
   };
+  const la2 = (a2) => a2 ? `${femenino(a2.modelo) ? "la" : "el"} ${a2.modelo || nombreAuto(a2)}` : "";
+  const dela = (a2) => la2(a2).replace(/^el /, "del ").replace(/^la /, "de la ");
+  const minimo = (a2) => Math.round(a2.precio * v.engancheMinimo / 100);
+  const plazoMax = Math.max(...v.plazos);
+  const confirmo = (tema) => {
+    lead.duda = texto.trim().slice(0, 160);
+    return tema;
+  };
+  const siguePaso = (a2) => {
+    if (!a2) {
+      ir2("menu", OPCIONES_MENU);
+      return autos.length ? "\xBFQu\xE9 modelo te interesa? Te paso precio, fotos y la corrida." : "\xBFQu\xE9 modelo traes en mente?";
+    }
+    ir2("auto", ["cotizar", "cita", "lista", "asesor"]);
+    return variar("sigue", ["\xBFLa quieres a cr\xE9dito o de contado?", "\xBFTe armo la corrida o prefieres venir a manejarla?"]);
+  };
+  function siguePlatica({ actual: a2, dice: d }) {
+    const afirma = /^(si+|simon|sale|va|vale|claro|ok|okey|okay|dale|andale|perfecto|me parece( bien)?|de acuerdo|esta bien|por favor|porfa|si por favor|si porfa|si claro|claro que si|si me interesa|me interesa|orale|si va|va que va)$/.test(limpio);
+    if (c.paso === "toma" && !d.asesor && (/\b(19|20)\d{2}\b|\bkm\b|kilometr|\bmillas\b/.test(t) || texto.trim().split(/\s+/).length >= 2 && !d.precio && !d.credito && !d.cita && !d.contado)) {
+      lead.autoAToma = texto.trim().slice(0, 120);
+      lead.duda = `Valuar auto a cuenta: ${lead.autoAToma}`;
+      calentar("caliente");
+      const sig = siguePaso(a2);
+      return { motivo: "toma", texto: `Perfecto, con eso te lo val\xFAo y hoy mismo te digo en cu\xE1nto te lo tomo \u{1F44C} ${a2 ? `Mientras, ${dela(a2)}: ${sig.charAt(0).toLowerCase()}${sig.slice(1)}` : sig}` };
+    }
+    if (c.paso === "enganche" && a2?.precio > 0 && (tieneAlguna(t, NO_SABE) || afirma)) return { motivo: "cotizacion", texto: `Te la armo con el m\xEDnimo y de ah\xED vemos \u{1F44C}
+${cotizar(a2, minimo(a2))}` };
+    const p = plazoDicho(t, c.paso === "cotizado");
+    if (p && a2?.precio > 0 && !(c.paso === "cotizado" && c.enganche > 0)) {
+      const eng = c.enganche > 0 ? c.enganche : minimo(a2);
+      const m = mensualidad(a2.precio - eng, v.tasaAnual, p);
+      Object.assign(lead, { formaPago: "credito", plazo: p, mensualidad: Math.round(m) });
+      calentar("caliente");
+      ir2("enganche");
+      return { motivo: "plazo", texto: `A ${p} meses, con el ${v.engancheMinimo}% de enganche (${pesos(eng)}), ${la2(a2)} te queda en *~${pesos(m)}* al mes.* \xBFCon cu\xE1nto de enganche te gustar\xEDa arrancar? Si das m\xE1s, baja la mensualidad.
+
+_*Estimado con tasa referencial de ${v.tasaAnual}% anual; sujeto a aprobaci\xF3n._` };
+    }
+    const mens = /(\d[\d,.]*)\s*(mil|k)?\s*(pesos\s*)?(al mes|mensual\w*|de mensualidad|por mes|cada mes)/.exec(t) || (c.paso === "presupuesto" && montoExplicito(texto) ? /(\d[\d,.]*)\s*(mil|k)?/.exec(t) : null);
+    if (mens && autos.length && !/enganche/.test(t)) {
+      const objetivo = Number(mens[1].replace(/[,.]/g, "")) * (mens[2] ? 1e3 : 1);
+      if (objetivo >= 1500 && objetivo <= 2e5) {
+        calentar("caliente");
+        lead.formaPago = "credito";
+        lead.mensualidadDeseada = objetivo;
+        if (a2?.precio > 0) {
+          const necesita = Math.max(minimo(a2), Math.round(a2.precio - financiable(objetivo, v.tasaAnual, plazoMax)));
+          if (necesita <= a2.precio * 0.5) {
+            ir2("enganche");
+            return { motivo: "presupuesto", texto: `Para que ${la2(a2)} te quede en ~${pesos(objetivo)} al mes a ${plazoMax} meses, ocupar\xEDas unos *${pesos(Math.ceil(necesita / 1e3) * 1e3)}* de enganche.* \xBFC\xF3mo lo ves? Si quieres te la cotizo con otro enganche.
+
+_*Estimado con tasa referencial de ${v.tasaAnual}% anual; sujeto a aprobaci\xF3n._` };
+          }
+        }
+        const alcanzan = autos.filter((x) => x.precio > 0 && mensualidad(x.precio - minimo(x), v.tasaAnual, plazoMax) <= objetivo * 1.03).sort((x, y2) => y2.precio - x.precio);
+        if (alcanzan.length) return { motivo: "presupuesto", texto: lista(alcanzan, null, `${a2?.precio > 0 ? `Para ${la2(a2)} con esa mensualidad ocupar\xEDas mucho enganche. ` : ""}Con ~${pesos(objetivo)} al mes (${v.engancheMinimo}% de enganche a ${plazoMax} meses) te alcanza para:`) };
+        const barato = autos.filter((x) => x.precio > 0).sort((x, y2) => x.precio - y2.precio)[0];
+        if (barato) {
+          elegirAuto(barato);
+          ir2("enganche");
+          return { motivo: "presupuesto", texto: `Con ${pesos(objetivo)} al mes lo m\xE1s cercano es ${la2(barato)}: con m\xE1s enganche llegamos. \xBFCu\xE1nto podr\xEDas dar de enganche?` };
+        }
+      }
+    }
+    if (afirma) {
+      if (c.paso === "auto" && a2) return { motivo: "credito", texto: pedirEnganche(a2) };
+      if (c.paso === "cotizado") return { motivo: "cita", texto: pedirCita() };
+      if (c.paso === "corrida") return { motivo: "corrida", texto: conEnganche(null) };
+      if (c.paso === "cita") {
+        const unico = (c.opciones ?? []).filter((o) => o.startsWith("slot:"));
+        if (unico.length === 1 && libres.some((l2) => l2.id === unico[0].slice(5))) return { motivo: "cita-anotada", texto: apartar(unico[0].slice(5)) };
+        return { motivo: "cita", texto: pedirCita("\xA1Va!") };
+      }
+      if ((c.paso === "menu" || c.paso === "lista") && autos.length) return { motivo: "lista", texto: lista() };
+      if (c.paso === "asesor") return { motivo: "acuse", texto: variar("acuse", ["\u{1F44D}", "Va, aqu\xED ando."]) };
+    }
+    return null;
+  }
+  function experto({ actual: a2, mencionados: ms2, modelo: mod }) {
+    const r = (motivo2, texto2, foto) => ({ motivo: motivo2, texto: texto2, foto });
+    if (/\b(quien (eres|habla|me escribe|es)|con quien (hablo|tengo el gusto)|de parte de quien|de donde (me escribes|eres|hablas)|como tienes mi numero)\b/.test(t)) {
+      const sigue = c.paso === "cita" ? pedirCita() : siguePaso(a2);
+      return r("quien", `Soy tu asesor comercial de ${cfg.agencia || cfg.marca || "Honda"}. ${a2 ? `Platicamos de ${la2(a2)} hace unos d\xEDas. ` : "Con gusto te ayudo con tu b\xFAsqueda. "}${sigue}`);
+    }
+    if (/^(no,? gracias|no gracias,? \w+|no me interesa por ahora|ya no gracias|no por el momento|no por ahora gracias)$/.test(limpio)) {
+      lead.calor = "frio";
+      ir2("asesor");
+      return r("no-gracias", variar("no-gracias", ["Va, sin problema \u{1F642} Si m\xE1s adelante quieres verla o manejarla, aqu\xED estoy.", "Sale, gracias por avisarme. Cuando gustes, aqu\xED ando \u{1F64C}"]));
+    }
+    if (/\b(te marco|te llamo|puedo (llamarte|marcarte)|te puedo (llamar|marcar)|me (das|pasas) (tu )?(numero|telefono|cel\w*))\b/.test(t)) {
+      lead.duda = "Quiere hablar por tel\xE9fono";
+      return r("llamada", "\xA1Claro! M\xE1rcame a este mismo n\xFAmero cuando gustes \u{1F4DE} Si no te contesto es que estoy con un cliente y te regreso la llamada.");
+    }
+    if (/\b(a cuenta|toma de (mi )?(auto|carro|coche)|me (lo|la) (reciben|toman|aceptan|recibes|tomas)|(recibe[ns]?|toman?|aceptan?) (mi |un |tu )?(autos?|carros?|coches?|camionetas?|seminuevos?)|(dar|dejar) (mi|el) (auto|carro|coche|camioneta)|cambiar mi (auto|carro|coche|camioneta)|tengo (un|mi) (auto|carro|coche|camioneta) para|con adeudo)\b/.test(t)) {
+      calentar("tibio");
+      ir2("toma");
+      const adeudo = /\b(adeudo|debo|deuda|lo estoy pagando|la estoy pagando|financiad[oa]|todavia (lo|la) pago)\b/.test(t);
+      return r("toma", `\xA1Claro que s\xED! Recibo tu auto a cuenta \u{1F64C} ${adeudo ? "Aunque tenga adeudo: lo liquidamos con la financiera y lo que sobre se va a tu enganche. " : ""}P\xE1same marca, modelo, a\xF1o y kilometraje (y si puedes unas fotos) y te digo en cu\xE1nto te lo tomo.`);
+    }
+    if (/\b(requisitos|que (necesito|piden|ocupo|me piden|documentos)|papeles|documentacion|documentos)\b/.test(t)) {
+      lead.formaPago = "credito";
+      calentar("tibio");
+      const base = "Para el cr\xE9dito normalmente te pido: INE vigente, comprobante de domicilio reciente y comprobantes de ingresos (recibos de n\xF3mina o estados de cuenta de los \xFAltimos 3 meses). Con eso lo metemos a revisi\xF3n y en 1 o 2 d\xEDas te tengo respuesta.";
+      if (a2?.precio > 0) {
+        elegirAuto(a2);
+        ir2("enganche");
+        return r("requisitos", `${base}
+
+\xBFTe armo la corrida ${dela(a2)}? \xBFCon cu\xE1nto de enganche te gustar\xEDa arrancar?`);
+      }
+      return r("requisitos", `${base}
+
+${siguePaso(null)}`);
+    }
+    if (/\b(buro|mal historial|historial (crediticio )?malo|me rechazaron|sin historial|no tengo historial|no tengo como comprobar|no compruebo|sin comprobar ingresos)\b/.test(t)) {
+      lead.formaPago = "credito";
+      lead.duda = texto.trim().slice(0, 160);
+      calentar("tibio");
+      if (a2) {
+        elegirAuto(a2);
+        ir2("enganche");
+      } else ir2("corrida");
+      return r("buro", `S\xED se puede revisar \u{1F642} Cada caso lo ve la financiera y con un buen enganche hay m\xE1s chance de que salga. ${a2 ? `Para ${la2(a2)}, \xBFcomo cu\xE1nto podr\xEDas dar de enganche?` : "\xBFQu\xE9 auto te interesa y como cu\xE1nto podr\xEDas dar de enganche?"}`);
+    }
+    if (/\b(sin enganche|enganche minimo|minimo de enganche|lo minimo|cuanto (es|seria|piden|necesito) (de|del|el|para el) enganche|de cuanto es el enganche|cuanto de enganche)\b/.test(t)) {
+      lead.formaPago = "credito";
+      calentar("tibio");
+      const sin = /sin enganche/.test(t) ? "Sin enganche no se puede, pero el" : "El";
+      if (a2?.precio > 0) {
+        elegirAuto(a2);
+        ir2("enganche");
+        return r("enganche", `${sin} enganche m\xEDnimo es de ${v.engancheMinimo}%: para ${la2(a2)} son *${pesos(minimo(a2))}*. \xBFCon cu\xE1nto te gustar\xEDa arrancar? Si quieres te la armo con el m\xEDnimo.`);
+      }
+      ir2("menu", OPCIONES_MENU);
+      return r("enganche", `${sin} enganche m\xEDnimo es de ${v.engancheMinimo}% del precio. \xBFQu\xE9 auto te interesa? Te digo cu\xE1nto ser\xEDa.`);
+    }
+    if (/\b(tarjeta( de credito)?|meses sin intereses|msi)\b/.test(t)) return r("pago", confirmo(`S\xED manejo varias formas de pago \u{1F642} Con tarjeta te confirmo si aplica comisi\xF3n o meses, depende del banco. ${siguePaso(a2)}`));
+    if (/\b(incluye|con|el|del|cuanto (es|sale|cuesta) el|y el) seguro\b|\bseguro (de auto|incluido|va incluido|esta incluido)\b/.test(t)) return r("seguro", `El seguro se cotiza aparte seg\xFAn tu perfil y c\xF3digo postal; en la cotizaci\xF3n formal te lo incluyo para que veas el total. ${siguePaso(a2)}`);
+    if (/\b(donde (estan|se ubican|queda|quedan|los encuentro|te encuentro|es)|ubicacion|direccion|como llego|en que parte|mandame la ubicacion|pasame la ubicacion)\b/.test(t)) {
+      if (cfg.direccion) return r("ubicacion", `Estoy en ${cfg.direccion}${cfg.mapa ? `
+\u{1F4CD} ${cfg.mapa}` : ""}
+
+${pedirCita()}`);
+      lead.duda = "Pidi\xF3 la ubicaci\xF3n (ponla en Sof\xEDa Web \u2192 \u2699 para que la mande sola)";
+      return r("ubicacion", `Te mando la ubicaci\xF3n en un momento \u{1F4CD} ${pedirCita()}`);
+    }
+    if (/\b(a que hora (abren|cierran|estan|trabajan)|horarios?|que dias (abren|trabajan|estan)|abren (el|los|hoy|manana|en)|estan abiertos|trabajan (el|los|en) (domingo|sabado|fin)|cierran)\b/.test(t)) {
+      const nombresDia = ["domingo", "lunes", "martes", "miercoles", "jueves", "viernes", "sabado"];
+      const pide = nombresDia.findIndex((dd) => new RegExp(`\\b${dd}s?\\b`).test(t));
+      const cerrado = pide >= 0 && cfg.horario?.dias && !cfg.horario.dias.includes(pide);
+      const hor = horario ? `Te atiendo ${horario}.` : "";
+      return r("horario", `${cerrado ? `El ${DIAS_LARGOS[pide]} no abrimos \u{1F64F} ` : ""}${hor} ${pedirCita()}`.trim());
+    }
+    if (/\bgarantia\b/.test(t)) return r("garantia", confirmo(`Todos mis Honda nuevos traen la garant\xEDa de f\xE1brica de Honda \u{1F44C} El detalle exacto de a\xF1os y kil\xF3metros${a2 ? ` ${dela(a2)}` : ""} te lo confirmo ahorita. ${siguePaso(a2)}`));
+    if (/\b(entrega inmediata|cuanto tard\w*|tiempo de entrega|cuando me (lo|la) entreg\w*|en cuanto tiempo|la tienen en piso|lo tienen en piso|hay existencia|tienen existencia)\b/.test(t)) {
+      return r("entrega", confirmo(`Si la unidad est\xE1 en piso, en cuanto queda aprobado el cr\xE9dito (o el pago de contado) te la entrego en pocos d\xEDas; si hay que pedirla te confirmo la fecha exacta. ${a2 ? `${mayus(dela(a2))} te confirmo existencia en un momento. ` : ""}${siguePaso(a2)}`));
+    }
+    if (/\b(promo\w*|descuentos?|ofertas?|bonos?|rebajas?)\b/.test(t)) {
+      const con = autos.filter((x) => x.promo || /\b(promo|bono|descuento|tasa)\w*/i.test(sinAcentos(x.descripcion ?? "")));
+      if (con.length) {
+        ir2("lista", con.slice(0, MAX_LISTA).map((x) => `auto:${x.id}`));
+        return r("promo", `Esto es lo que tengo en promoci\xF3n:
+${enumerar(con.slice(0, MAX_LISTA).map((x) => `*${nombreAuto(x)}*: ${x.promo || x.descripcion}`))}
+
+\xBFCu\xE1l te late? Te paso los n\xFAmeros.`);
+      }
+      return r("promo", confirmo(`Las promos cambian seg\xFAn el modelo y la forma de pago. ${a2 ? `${mayus(dela(a2))} te confirmo la vigente ahorita. ${siguePaso(a2)}` : "Dime cu\xE1l te interesa y te digo qu\xE9 te aplica hoy \u{1F64C}"}`));
+    }
+    if (ms2.length >= 2 && /\b(diferencia|diferencias|compar\w*|cual es mejor|cual me conviene|cual recomiendas|vs|versus)\b/.test(t)) {
+      const dos = ms2.slice(0, 3);
+      ir2("lista", dos.map((x) => `auto:${x.id}`));
+      calentar("tibio");
+      return r("comparar", `${dos.map((x) => `\u2022 *${nombreAuto(x)}*: ${x.precio > 0 ? pesos(x.precio) : "precio por confirmar"}${capacidad(x) > 5 ? ` \xB7 ${capacidad(x)} pasajeros` : ""}${x.descripcion ? ` \u2014 ${x.descripcion.split(/(?<=\.)\s/)[0]}` : ""}`).join("\n")}
+
+\xBFPara qu\xE9 la usar\xEDas m\xE1s, ciudad, carretera o familia? As\xED te digo cu\xE1l te conviene.`);
+    }
+    if (autos.length && !ms2.length && /\b(uber|didi|plataforma|taxi|indriver|cabify|para trabajar)\b/.test(t)) {
+      const barato = autos.filter((x) => x.precio > 0).sort((x, y2) => x.precio - y2.precio)[0];
+      if (barato) {
+        const f = ficha(barato);
+        return r("recomienda", `Para plataforma la que m\xE1s me piden es ${la2(barato)}: rendidora, c\xF3moda y la m\xE1s accesible.
+
+${f}`, barato.foto);
+      }
+    }
+    const TEMAS = [
+      [/\b(colou?res?|blanc[oa]|negr[oa]|gris|roj[oa]|azul|plata|arena)\b/, "los colores que tengo en piso"],
+      [/\b(hibrid\w*|electric\w*|e ?hev)\b/, "si la tengo en versi\xF3n h\xEDbrida y su precio"],
+      [/\b(rendimiento|rinde|consumo|gasolina|litro|km por litro)\b/, "el rendimiento exacto"],
+      [/\b(version\w*|equipad\w*|equipamiento|touring|prime|sport|i-?style|uniq|tope de gama|la mas completa)\b/, "las versiones y su equipamiento"],
+      [/\b(motor|caballos|hp|turbo|potencia|traccion|awd|4x4)\b/, "los datos del motor"],
+      [/\b(cajuela|maletero|medidas|tamano|espacio)\b/, "las medidas exactas"],
+      [/\b(piel|pantalla|carplay|android auto|quemacocos|camara|sensores|sensing|bolsas de aire)\b/, "ese equipamiento"],
+      [/\b(automatic[oa]|estandar|manual|cvt|transmision)\b/, "la transmisi\xF3n"]
+    ];
+    const tema = TEMAS.find(([re2]) => re2.test(t));
+    if (tema && (a2 || mod)) {
+      const objetivo = a2 ?? null;
+      if (objetivo) {
+        const desc = sinAcentos(`${objetivo.descripcion ?? ""} ${objetivo.transmision ?? ""} ${(objetivo.palabras ?? []).join(" ")}`);
+        const sabe = tema[0].test(desc);
+        const primeraVez = c.autoId !== objetivo.id || !c.paso || !["auto", "cotizado", "enganche"].includes(c.paso);
+        const enchufe = /\b(enchufable|enchufar|se enchufa|cargador|plug)\b/.test(t) ? " Y no se enchufa: los h\xEDbridos Honda se cargan solos mientras manejas \u{1F50B}" : "";
+        const precio = tieneAlguna(t, DICE.precio) && objetivo.precio > 0 ? ` ${mayus(la2(objetivo))} est\xE1 en *${pesos(objetivo.precio)}* de contado.` : "";
+        const respuesta = (sabe ? `S\xED \u{1F44C} ${objetivo.transmision && /transmision|automatic|estandar|manual|cvt/.test(t) ? `${la2(objetivo)} es ${objetivo.transmision}.` : objetivo.descripcion}` : confirmo(`Buena pregunta \u{1F44C} ${mayus(dela(objetivo))} te confirmo ${tema[1]} en un momento.`)) + precio + enchufe;
+        if (primeraVez) {
+          const f = ficha(objetivo);
+          return r("dato", `${respuesta} Mientras, te paso la info:
+
+${f}`, objetivo.foto);
+        }
+        return r("dato", `${respuesta} ${siguePaso(objetivo)}`);
+      }
+    }
+    if (mod && autos.length && !ms2.length) {
+      const sedan = ["City", "Civic", "Accord"].includes(mod);
+      const parecidos = autos.filter((x) => ["City", "Civic", "Accord"].includes(x.modelo) === sedan).sort((x, y2) => x.precio - y2.precio);
+      lead.duda = `Pregunta por ${mod} (no est\xE1 en inventario)`;
+      return r("sin-modelo", parecidos.length ? lista(parecidos, null, `${femenino(mod) ? "La" : "El"} ${mod} ahorita no ${femenino(mod) ? "la" : "lo"} tengo en piso; te checo disponibilidad. Lo m\xE1s parecido que tengo:`) : `${femenino(mod) ? "La" : "El"} ${mod} ahorita no ${femenino(mod) ? "la" : "lo"} tengo en piso; te checo disponibilidad y te aviso. ${siguePaso(null)}`);
+    }
+    if (/\b(llevar\w* a (mi )?(casa|trabajo|oficina)|a domicilio|me (la|lo) (traen|llevan|puedes traer|pueden traer))\b/.test(t)) return r("domicilio", confirmo(`D\xE9jame checar si te la puedo llevar \u{1F64C} Si no, te recibo aqu\xED en la agencia a la hora que te acomode. ${pedirCita()}`));
+    if (/\b(muy car[oa]|esta car[oa]|caris\w*|se me hace (mucho|car[oa])|no me alcanza|fuera de mi presupuesto|esta pesad\w*|muy alto|mucho dinero)\b/.test(t)) {
+      calentar("tibio");
+      ir2("presupuesto");
+      const m = a2?.precio > 0 ? mensualidad(a2.precio - minimo(a2), v.tasaAnual, plazoMax) : 0;
+      const alt = a2 ? autos.filter((x) => x.precio > 0 && x.precio < a2.precio).sort((x, y2) => y2.precio - x.precio).slice(0, 2) : [];
+      return r("objecion-precio", `Te entiendo. Se puede acomodar: a m\xE1s plazo baja la mensualidad${m ? ` (a ${plazoMax} meses queda desde ~${pesos(m)})` : ""}${alt.length ? `, o te ense\xF1o ${yO(alt.map((x) => `${la2(x)} (${pesos(x.precio)})`))}` : ""}. \xBFQu\xE9 mensualidad te quedar\xEDa c\xF3moda?`);
+    }
+    if (/\b(lo voy a pensar|lo pienso|dejame (pensarlo|verlo|checarlo|platicarlo)|lo platico|lo consulto|lo voy a platicar|luego te (escribo|aviso|digo|marco)|despues te (escribo|aviso)|te aviso|ahorita no|por ahora no|todavia no)\b/.test(t)) {
+      calentar("tibio");
+      ir2("corrida");
+      return r("objecion-pensar", variar("pensar", ["Claro, sin presi\xF3n \u{1F642} Si quieres te mando la corrida por escrito para que lo platiques con calma. \xBFTe la armo?", "Va, t\xF3mate tu tiempo \u{1F642} \xBFTe ayudo con algo para decidir? Si quieres te armo la corrida para que la tengas a la mano."]));
+    }
+    if (/\b(rav ?4?|toyota|mazda|cx ?5|cx ?30|cx ?50|cx ?90|nissan|kia|hyundai|chevrolet|chevy|volkswagen|vw|tiguan|taos|tucson|sportage|x ?trail|kicks|chirey|tiggo|byd|jetta|sentra|versa|corolla|camry|yaris|mg|seltos|creta|sienna|highlander|prius|forester|subaru|jeep|compass|ford|escape|bronco|territory|jac|geely|omoda|jaecoo)\b/.test(t)) {
+      calentar("tibio");
+      const tipo = /\b(sienna|odyssey|minivan|van)\b/.test(t) ? "van" : /\b(jetta|sentra|versa|corolla|camry|yaris|mazda ?3|mazda ?2|prius|sedan|aveo|virtus|elantra|accent|rio|k3|forte)\b/.test(t) ? "sedan" : "suv";
+      const DE = { van: ["Odyssey"], sedan: ["City", "Civic", "Accord"], suv: ["CR-V", "HR-V", "BR-V", "Pilot"] };
+      const quiereHibrida = /\b(hibrid\w*|hev|enchufable|electric\w*)\b/.test(t);
+      const igual = autos.filter((x) => DE[tipo].some((m) => compacto(x.modelo) === compacto(m))).sort((x, y2) => Number(quiereHibrida && /hibrid|hev/i.test(sinAcentos(`${y2.version} ${y2.descripcion}`))) - Number(quiereHibrida && /hibrid|hev/i.test(sinAcentos(`${x.version} ${x.descripcion}`))) || DE[tipo].indexOf(x.modelo) - DE[tipo].indexOf(y2.modelo));
+      if (!a2 && igual[0]) {
+        const h2 = igual[0];
+        elegirAuto(h2);
+        ir2("auto");
+        if (quiereHibrida) lead.duda = `Busca h\xEDbrida (compara con otra marca): ${texto.trim().slice(0, 120)}`;
+        const intro = quiereHibrida ? `Si buscas h\xEDbrida, te recomiendo ${la2(h2)}: ${/hibrid|hev/i.test(sinAcentos(`${h2.version} ${h2.descripcion}`)) ? "la tengo en h\xEDbrida \u{1F50B}" : "te confirmo ahorita la versi\xF3n h\xEDbrida \u{1F50B}"}, y no tienes que enchufarla, se carga sola.` : `Est\xE1 bien comparar \u{1F44C} En Honda lo equivalente es ${la2(h2)}, y te va a gustar.`;
+        return r("competencia", `${intro}
+
+${ficha(h2)}`, h2.foto);
+      }
+      return r("competencia", `Est\xE1 bien comparar \u{1F44C} ${a2 ? `Si quieres te armo la corrida ${dela(a2)} para que compares n\xFAmeros lado a lado, y la manejas sin compromiso. ${siguePaso(a2)}` : "\xBFQu\xE9 Honda te gustar\xEDa comparar? Te paso precio, fotos y corrida."}`);
+    }
+    return null;
+  }
+  function reglaDeMario() {
+    const regla = (cfg.reglas ?? []).find((rg) => (rg.palabras ?? []).some((p) => contienePalabra(texto, p)));
+    return regla ? { motivo: "regla", texto: rellenar(regla.respuesta, vars) } : null;
+  }
+  function financiable(pago, tasaAnual, meses) {
+    const i = tasaAnual / 100 / 12;
+    return i === 0 ? pago * meses : pago * (1 - (1 + i) ** -meses) / i;
+  }
   try {
     const primero = Boolean(msg.primero) && !c.paso;
     const mencionados = buscarAutos(texto, autos);
@@ -5336,35 +5732,83 @@ ${enumerar([...ops.map((x) => x.texto), "Otro d\xEDa u hora"])}`;
       lead.interes = `${cfg.marca || "Honda"} ${modelo}`;
     }
     const eng = !autos.length ? engancheDicho(texto) : null;
+    const actual = mencionados.length === 1 ? mencionados[0] : porId(c.autoId);
+    let x = null;
+    const usar = (r) => {
+      motivo = r.motivo;
+      decir(r.texto, r.foto || void 0);
+    };
+    if (!limpio && !/\d/.test(texto) && c.paso && !primero) return quedar("emoji");
+    const deVenta = mencionados.length || modelo || dice.cita || dice.credito || dice.contado || dice.lista || dice.precio || dice.asesor || /\b(autos?|carros?|coches?|camionetas?|vehiculos?|honda|seminuev\w*|promo\w*|cotiz\w*|disponib\w*|versi\w*|hibrid\w*|modelos?|interesa\w*|informes|busco|buscando|quiero|necesito|me gustaria|ofertas?|bonos?|precio\w*|a cuenta|ubicacion|direccion|donde (estan|quedan|se ubican)|horarios?|abren|cierran|financ\w*|enganche|mensualidad\w*|prueba)\b/.test(t);
+    const deConfianza = /\b(novedad(es)?|me comentaste|me dijiste|quedaste|lo que te|lo del|lo de mi|como va|como vamos|ya me (lo|la)|te pido|sin falta|al pendiente|pendiente|vendiste|ya quedo|el tramite|la entrada|mi credito|valuador|valuacion|placas|gestor|te amo|mijo|mija|carnal|compadre|compa|bro|amor|mama|papa|tio|tia|primo|prima)\b/.test(t);
+    const suelto = limpio.split(" ").length <= 2 && !/\?/.test(texto) && !dice.saludo;
+    if (primero && !deVenta && limpio && (deConfianza || dice.gracias || suelto)) return quedar("personal");
+    const nombreDicho = /\b(?:me llamo|mi nombre es)\s+([A-Za-zÁÉÍÓÚÑáéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)?)/i.exec(texto)?.[1] ?? (texto.trim().split(/\s+/).length <= 4 ? /^\s*(?:hola[,!]?\s+)?soy\s+([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)\b/.exec(texto)?.[1] : void 0);
+    if (nombreDicho && !/^(de|del|el|la|cliente|nuevo|nueva|yo|una|un)$/i.test(nombreDicho)) {
+      lead.nombreCliente = nombreDicho.replace(/\b\w/g, (l2) => l2.toUpperCase()).slice(0, 60);
+      c.nombre = lead.nombreCliente;
+    }
+    const soloNombre = nombreDicho && texto.replace(/\b(?:me llamo|mi nombre es|soy|hola|buen[oa]s?( dias| tardes| noches)?)\b/gi, "").replace(new RegExp(nombreDicho, "i"), "").replace(/[^\p{L}\d]/gu, "").length === 0;
+    if (soloNombre && lead.nombreCliente && c.paso !== "nombre") {
+      motivo = "nombre-dicho";
+      decir(`Mucho gusto, ${primerNombre(lead.nombreCliente)} \u{1F64C} ${actual ? siguePaso(actual) : autos.length ? "\xBFQu\xE9 auto andas buscando? Te paso precio, fotos y la corrida." : "\xBFQu\xE9 modelo traes en mente?"}`);
+      c.fallos = 0;
+      c.autos = [...c.autos, now.toISOString()];
+      c.ultimo = now.toISOString();
+      return { respuestas: resp, conv: c, lead, motivo };
+    }
     if (pideMenu) {
       motivo = "menu";
       decir(menu());
-    } else if (c.paso === "nombre" && texto.trim().split(/\s+/).length <= 5 && !dice.asesor) {
+    } else if (x = siguePlatica({ actual, dice, mencionados, modelo })) usar(x);
+    else if (c.paso === "nombre" && texto.trim().split(/\s+/).length <= 5 && !dice.asesor) {
       motivo = "nombre";
       lead.nombreCliente = texto.trim().replace(/^(soy|me llamo|a nombre de)\s+/i, "").slice(0, 60);
       lead.quiereAsesor = true;
       ir2("asesor");
-      decir(`Gracias, ${primerNombre(lead.nombreCliente) || lead.nombreCliente}. Al llegar a la agencia pregunta por ${asesor} para que vaya a recibirte.`);
+      decir(`Gracias, ${primerNombre(lead.nombreCliente) || lead.nombreCliente}. Al llegar a la agencia pregunta por tu asesor y con gusto te recibimos.`);
     } else if (c.paso === "corrida" && !dice.asesor && !dice.cita && !dice.contado && !(modelo && !eng) && (eng || tieneAlguna(t, NO_SABE) || c.fallos >= 1)) {
       motivo = "corrida";
       decir(conEnganche(eng));
-    } else if (n !== null && c.opciones?.[n - 1] && c.paso !== "enganche") {
-      motivo = c.opciones[n - 1].split(":")[0];
-      const r = accion(c.opciones[n - 1]);
+    } else if (n !== null && (n === -1 ? c.opciones?.some((o) => o.startsWith("slot:")) : c.opciones?.[n - 1]) && c.paso !== "enganche") {
+      const elegida = n === -1 ? c.opciones.filter((o) => o.startsWith("slot:")).at(-1) : c.opciones[n - 1];
+      motivo = elegida.split(":")[0];
+      const r = accion(elegida);
       if (typeof r === "string") decir(r);
       else decir(r.texto, r.foto || void 0);
+    } else if (c.paso === "cotizado" && c.enganche > 0 && porId(c.autoId)?.precio > 0 && plazoDicho(t, true)) {
+      motivo = "plazo";
+      const a2 = porId(c.autoId);
+      const p = plazoDicho(t, true);
+      const m = mensualidad(a2.precio - c.enganche, v.tasaAnual, p);
+      Object.assign(lead, { formaPago: "credito", plazo: p, mensualidad: Math.round(m), enganche: c.enganche });
+      calentar("caliente");
+      ir2("cotizado", ["cita", "lista", "asesor"]);
+      decir(`A ${p} meses te queda en *${pesos(m)}* al mes, con ${pesos(c.enganche)} de enganche. ${variar("plazo", ["\xBFCu\xE1ndo vienes a manejarla y lo dejamos amarrado?", "Si te late, te aparto una cita para cerrar n\xFAmeros. \xBFQu\xE9 d\xEDa puedes?"])}`);
     } else if ((c.paso === "enganche" || ["auto", "cotizado"].includes(c.paso) && montoExplicito(texto)) && !dice.asesor && porId(c.autoId)?.precio > 0 && leerEnganche(texto, porId(c.autoId).precio) !== null) {
       motivo = "cotizacion";
       decir(cotizar(porId(c.autoId), leerEnganche(texto, porId(c.autoId).precio)));
-    } else if (c.paso === "cita" && !dice.asesor && (pareceFecha(texto) || c.fallos >= 1 && !dice.credito && !dice.contado && !dice.lista && !mencionados.length)) {
+    } else if (["cita", "cotizado", "auto"].includes(c.paso) && !dice.asesor && !/\b(abren|cierran|horarios?|estan abiertos)\b/.test(t) && (pareceFecha(texto) || c.paso === "cita" && horaDicha(t) !== null)) {
       motivo = "cita-anotada";
-      decir(anotarCita(texto));
+      decir(citaPara(texto));
     } else if (dice.asesor) {
       motivo = "asesor";
       decir(pasarAsesor());
+    } else if (x = reglaDeMario()) usar(x);
+    else if (x = experto({ actual, dice, mencionados, modelo })) usar(x);
+    else if (/\b(fotos?|fotitos?|imagen|imagenes)\b/.test(t)) {
+      motivo = "fotos";
+      const a2 = mencionados.length === 1 ? mencionados[0] : porId(c.autoId);
+      if (a2?.foto) {
+        elegirAuto(a2);
+        calentar("tibio");
+        decir(variar("fotos", [`Claro, mira \u{1F4F8} as\xED est\xE1 la ${nombreAuto(a2)}. \xBFTe gustar\xEDa verla en persona?`, `Va, aqu\xED te va la ${nombreAuto(a2)} \u{1F4F8} \xBFCu\xE1ndo te late venir a manejarla?`]), a2.foto);
+      } else if (a2) decir(pasarAsesor("D\xE9jame tomarle unas fotos y te las mando."));
+      else if (autos.length) decir(lista(mencionados.length > 1 ? mencionados : autos, null, "\xA1Claro! \xBFDe cu\xE1l te mando fotos?"));
+      else decir(preguntarModelo());
     } else if (dice.cita) {
       motivo = "cita";
-      decir(pareceFecha(texto) ? anotarCita(texto) : pedirCita());
+      decir(pareceFecha(texto) ? citaPara(texto) : pedirCita());
     } else if (dice.credito && autos.length) {
       motivo = "credito";
       const a2 = mencionados.length === 1 ? mencionados[0] : porId(c.autoId);
@@ -5375,10 +5819,30 @@ ${enumerar([...ops.map((x) => x.texto), "Otro d\xEDa u hora"])}`;
     } else if (dice.contado && autos.length) {
       motivo = "contado";
       decir(contado(mencionados.length === 1 ? mencionados[0] : porId(c.autoId)));
+    } else if (personasDichas(t) >= 6 && autos.length && mencionados.length !== 1) {
+      motivo = "lista";
+      const p = personasDichas(t);
+      const caben = autos.filter((a2) => capacidad(a2) >= p).sort((a2, b) => (a2.precio || 9e9) - (b.precio || 9e9));
+      decir(caben.length ? lista(caben, null, `Para ${p} personas te recomiendo:`) : pasarAsesor(`Para ${p} personas d\xE9jame checar qu\xE9 opci\xF3n te queda mejor.`));
+    } else if (autos.length && (/\b(mas barat\w*|mas economic\w*|menos car\w*|mas accesible|algo barato|economic\w*)\b/.test(t) || /\b(hasta|maximo|no mas de|presupuesto)\b/.test(t) && montoExplicito(texto))) {
+      motivo = "lista";
+      const tope = /\b(hasta|maximo|no mas de|presupuesto)\b/.test(t) && montoExplicito(texto) ? leerEnganche(texto, 0) : 0;
+      const ref = tope >= 1e5 ? tope + 1 : porId(c.autoId)?.precio || Infinity;
+      const porPrecio = autos.filter((a2) => a2.precio > 0).sort((a2, b) => a2.precio - b.precio);
+      const bajo = porPrecio.filter((a2) => a2.precio < ref);
+      decir(bajo.length ? lista(ref === Infinity ? bajo.slice(0, 3) : bajo, null, tope >= 1e5 ? "Con ese presupuesto te alcanza para:" : "Claro, lo m\xE1s accesible que tengo:") : lista(porPrecio.slice(0, 3), null, "Lo m\xE1s accesible que tengo es esto:"));
+    } else if (c.paso === "lista" && dice.precio && !mencionados.length && !modelo) {
+      motivo = "lista-precio";
+      decir(variar("lista-precio", ["El precio viene junto a cada uno \u{1F446} \xBFCu\xE1l te late? Te mando fotos y te armo la corrida.", "Ah\xED arriba te puse los precios. \xBFCu\xE1l te interesa m\xE1s?"]));
     } else if (mencionados.length === 1) {
       motivo = "auto";
       const a2 = mencionados[0];
-      decir(ficha(a2), a2.foto || void 0);
+      const falta = MODELOS_HONDA.map(([k, m]) => m).find((m) => contienePalabra(compacto(texto), compacto(m)) && compacto(m) !== compacto(a2.modelo) && !autos.some((x2) => compacto(x2.modelo) === compacto(m)));
+      const nota = falta ? `${femenino(falta) ? "La" : "El"} ${falta} ahorita no ${femenino(falta) ? "la" : "lo"} tengo en piso, te checo y te aviso. ` : "";
+      if (falta) lead.duda = `Pregunta por ${falta} (no est\xE1 en inventario)`;
+      const yaVista = conv.autoId === a2.id && ["auto", "cotizado", "enganche", "cita"].includes(conv.paso);
+      if (yaVista) decir(`${nota}${mayus(siguePaso(a2))}`);
+      else decir(`${nota}${ficha(a2)}`, a2.foto || void 0);
     } else if (mencionados.length > 1) {
       motivo = "lista";
       decir(lista(mencionados, null, "Tengo estas opciones:"));
@@ -5392,7 +5856,10 @@ ${enumerar([...ops.map((x) => x.texto), "Otro d\xEDa u hora"])}`;
         const semi = tieneAlguna(t, ["seminuevo", "seminuevos", "usado", "usados"]);
         const nuevos = !semi && tieneAlguna(t, ["nuevo", "nuevos", "0 km"]);
         const filtro = semi ? autos.filter((a2) => a2.tipo === "seminuevo") : nuevos ? autos.filter((a2) => a2.tipo === "nuevo") : autos;
-        decir(lista(filtro.length ? filtro : autos, null, filtro.length && (semi || nuevos) ? `Estos son los ${semi ? "seminuevos" : "nuevos"} disponibles:` : null));
+        if (semi && !filtro.length) {
+          lead.duda = "Busca seminuevo";
+          decir("Ahorita lo que tengo son puros nuevos \u{1F642} pero si buscas seminuevo dime qu\xE9 modelo y presupuesto traes y te consigo opciones.");
+        } else decir(lista(filtro.length ? filtro : autos, null, filtro.length && (semi || nuevos) ? `Estos son los ${semi ? "seminuevos" : "nuevos"} disponibles:` : null));
       } else if (dice.lista || dice.precio || dice.credito || dice.contado || modelo) {
         if (dice.contado) {
           motivo = "cita";
@@ -5413,7 +5880,7 @@ ${enumerar([...ops.map((x) => x.texto), "Otro d\xEDa u hora"])}`;
         decir(autos.length ? menu() : preguntarModelo());
       } else if (dice.gracias) {
         motivo = "gracias";
-        decir("\xA1Con gusto! \u{1F60A} Si necesitas algo m\xE1s, escribe *men\xFA*.");
+        decir(variar("gracias", ["\xA1Con gusto! Aqu\xED ando para lo que ocupes \u{1F60A}", "A ti. Cualquier duda me escribes."]));
         c.opciones = OPCIONES_MENU;
         c.paso = "menu";
       } else if (c.paso === "enganche") {
@@ -5423,24 +5890,28 @@ ${enumerar([...ops.map((x) => x.texto), "Otro d\xEDa u hora"])}`;
       } else if (c.paso === "cita") {
         motivo = "no-entendi";
         c.fallos += 1;
-        decir("\xBFQu\xE9 d\xEDa y a qu\xE9 hora te acomoda? Por ejemplo \xABs\xE1bado 11 am\xBB.");
+        decir(c.fallos >= 2 ? seCalla() : variar("cita-otra", ["\xBFQu\xE9 d\xEDa y a qu\xE9 hora te queda mejor para venir?", "\xBFTe acomoda m\xE1s entre semana o el s\xE1bado? Dime el d\xEDa y la hora."]));
       } else if (c.paso === "corrida") {
         motivo = "no-entendi";
         c.fallos += 1;
-        decir("\xBFM\xE1s o menos cu\xE1nto podr\xEDas dar de enganche? Puede ser en pesos o porcentaje, por ejemplo \xAB80 mil\xBB o \xAB20%\xBB.");
+        decir(variar("corrida-otra", ["\xBFM\xE1s o menos cu\xE1nto podr\xEDas dar de enganche? Aunque sea aproximado.", "Si no lo tienes claro, te la armo con lo m\xEDnimo y vemos opciones. \xBFVa?"]));
       } else if (!autos.length) {
         motivo = "no-entendi";
         c.fallos += 1;
-        decir(c.fallos >= 2 ? pasarAsesor() : "Perd\xF3n, no te entend\xED. \xBFQu\xE9 modelo te interesa?");
+        decir(c.fallos >= 2 ? seCalla() : variar("no-entendi", ["Perdona, \xBFme lo explicas tantito m\xE1s? \u{1F64F}", "Te leo, pero no me qued\xF3 claro. \xBFQu\xE9 andas buscando?"]));
       } else {
         motivo = "no-entendi";
         c.fallos += 1;
-        decir(c.fallos >= 2 ? pasarAsesor("Mejor te paso con una persona para ayudarte bien.") : `Perd\xF3n, no te entend\xED \u{1F648}. Escribe el *n\xFAmero* de una opci\xF3n o el *auto* que buscas.
-
-${menu("Esto es lo que puedo hacer:")}`);
+        decir(c.fallos >= 2 ? seCalla() : variar("no-entendi", ["Perdona, \xBFme lo explicas tantito m\xE1s? \u{1F64F} \xBFQu\xE9 auto andas buscando?", "Te leo, pero no me qued\xF3 claro. \xBFBuscas alg\xFAn modelo en especial o te paso lo que tengo?"]));
       }
     }
     if (motivo !== "no-entendi") c.fallos = 0;
+    if (resp.length && /\b(de parte de|me recomend\w+|me paso tu (numero|contacto|cel))\b/.test(t) && !c.referido) {
+      c.referido = true;
+      lead.referido = texto.trim().slice(0, 120);
+      resp[0] = { ...resp[0], texto: `\xA1Qu\xE9 gusto! Gracias por la confianza \u{1F64C}
+${resp[0].texto}` };
+    }
     if (primero && resp.length) resp[0] = { ...resp[0], texto: `${saludo()}
 ${resp[0].texto}` };
   } catch {
@@ -5486,15 +5957,12 @@ var ESQUEMA_IA = {
   additionalProperties: false
 };
 function promptIA({ cfg = {}, inventario = [], historial = [], libres = [] }) {
-  const nombre = cfg.asesor || "el asesor";
-  const quien = cfg.asesor ? asesorCon(cfg.asesor) : "el asesor";
-  const pila = primerNombre(nombre.replace(TITULO, "")) || nombre;
   const marca = cfg.marca || "Honda";
   const agencia = cfg.agencia || marca;
   const autos = disponibles(inventario).map((a2) => ({
     id: a2.id,
     auto: nombreAuto(a2),
-    precio_contado: a2.precio > 0 ? pesos(a2.precio) : "lo confirma el asesor",
+    precio_contado: a2.precio > 0 ? pesos(a2.precio) : "te lo confirmo en un momento",
     tipo: a2.tipo,
     km: a2.km || void 0,
     color: a2.color || void 0,
@@ -5506,7 +5974,7 @@ function promptIA({ cfg = {}, inventario = [], historial = [], libres = [] }) {
   const ejemplos = [...cfg.estilo?.ejemplos ?? [], ...cfg.estilo?.deChats ?? []].slice(0, 40);
   const opciones = libres.slice(0, 30);
   const system = [
-    `Eres ${quien}, asesor de ventas de ${marca}${agencia !== marca ? ` (${agencia})` : ""} en Monterrey. Responde en primera persona como Mario, con su estilo cercano, atento y directo. No uses el nombre Sof\xEDa ni te presentes espont\xE1neamente como secretaria o bot. No afirmes que hiciste algo que no hayas hecho. Si preguntan directamente si eres una IA, responde con honestidad que eres el asistente digital que contesta por Mario.`,
+    `Eres asesor comercial de ${marca}${agencia !== marca ? ` (${agencia})` : ""} en Monterrey. Responde en primera persona con un tono profesional, atento y natural. No menciones nombres propios del asesor en tus respuestas. No uses el nombre Sof\xEDa ni te presentes espont\xE1neamente como secretaria o bot. No afirmes que hiciste algo que no hayas hecho. Si preguntan directamente si eres una IA, responde con honestidad que eres un asistente digital de ventas.`,
     `Tu meta: ayudar al cliente a elegir un auto, resolver sus dudas y facilitar una visita con cita. La cita no termina la conversaci\xF3n: despu\xE9s de confirmarla, sigue contestando con naturalidad, ofrece ayuda con preparaci\xF3n, documentos o dudas del veh\xEDculo y no repitas la invitaci\xF3n a cada mensaje.`,
     "",
     "C\xF3mo escribes:",
@@ -5514,29 +5982,28 @@ function promptIA({ cfg = {}, inventario = [], historial = [], libres = [] }) {
     "- Mant\xE9n siempre un trato respetuoso y profesional. No sexualices al cliente, no hagas insinuaciones ni comentarios sobre su cuerpo o atractivo. No confundas amabilidad con coqueteo.",
     "- Nada de frases de vendedor ni de call center: \xABcon gusto te ayudo\xBB, \xABexcelente elecci\xF3n\xBB, \xABpromoci\xF3n del mes\xBB, \xABlo siento\xBB, \xABno puedo\xBB, \xAB\xBFen qu\xE9 m\xE1s te ayudo?\xBB.",
     "- Una pregunta a la vez. No repitas lo que ya dijiste. Si te saludan, saluda.",
-    pila !== quien ? `- Si hablas de \xE9l di \xAB${quien}\xBB, nunca solo \xAB${pila}\xBB ni \xAB${pila} te dice\xBB.` : "",
     "- Horas como se dicen: \xABma\xF1ana a las 10\xBB, \xABhoy a las 4\xBB.",
-    ejemplos.length ? `- As\xED escribe ${quien} en sus chats (copia su forma de escribir, no los datos):
+    ejemplos.length ? `- Usa estos mensajes como referencia de estilo, nunca repitas nombres propios ni datos de los ejemplos:
 ${ejemplos.map((x) => `  \xB7 ${x.replace(/\s+/g, " ")}`).join("\n")}` : "",
-    cfg.estilo?.notas ? `- Indicaciones ${asesorCon(nombre, "de")}: ${cfg.estilo.notas}` : "",
+    cfg.estilo?.notas ? `- Indicaciones de estilo: ${cfg.estilo.notas}` : "",
     "",
     "Qu\xE9 haces:",
     "- Si pide precio, informaci\xF3n o mensualidades: ofr\xE9cele una corrida y preg\xFAntale como cu\xE1nto tiene pensado dar de enganche. Si no sabe, dile que se la armas con 20, 30, 40 y 50%.",
     "- Si no sabes qu\xE9 modelo busca, preg\xFAntaselo.",
     corridas ? "- Ya con el enganche, si su modelo est\xE1 en CORRIDAS, dale el ejemplo m\xE1s cercano tal cual (enganche, plazo y mensualidad), dile que es aproximado y preg\xFAntale cu\xE1ndo puede venir a verlo." : "",
-    `- ${corridas ? "Si su modelo no est\xE1 en CORRIDAS" : "A\xFAn no tienes las cifras"}: no des n\xFAmeros. Dile que se la armas y preg\xFAntale cu\xE1ndo puede venir a verla. Si la quiere por aqu\xED, dile que ahorita se la manda ${quien} (pasar_a_asesor = true).`,
+    `- ${corridas ? "Si su modelo no est\xE1 en CORRIDAS" : "A\xFAn no tienes las cifras"}: no des n\xFAmeros. Dile que puedes prepararla y preg\xFAntale cu\xE1ndo puede venir a verla. Si la quiere por aqu\xED, marca pasar_a_asesor = true para generar el seguimiento interno, sin mencionar nombres propios ni decir que otra persona le escribir\xE1.`,
     "- Para la cita ofrece DOS horarios de la lista de libres. Si pide otro, el m\xE1s cercano de la lista.",
     "- Si acepta un horario: pon su id exacto en \xABreservar\xBB, conf\xEDrmale d\xEDa y hora y preg\xFAntale a nombre de qui\xE9n.",
-    `- Confirma claramente el d\xEDa y la hora de la cita. Si tienes el nombre, di: \xABAl llegar a la agencia pregunta por ${quien} para que vaya a recibirte.\xBB pasar_a_asesor = true solo sirve para avisarle a ${quien}; no des por terminada la conversaci\xF3n. Si el cliente vuelve a escribir despu\xE9s, responde sus dudas y sigue ayudando.`,
+    "- Confirma claramente el d\xEDa y la hora de la cita. No menciones nombres propios del personal; puedes decir \xABal llegar a la agencia pregunta por tu asesor\xBB. pasar_a_asesor = true solo genera seguimiento interno; no des por terminada la conversaci\xF3n. Si el cliente vuelve a escribir despu\xE9s, responde sus dudas y sigue ayudando.",
     "- Si duda (\xABluego paso\xBB, \xABsolo estoy viendo\xBB): sin presionar, dale una raz\xF3n para venir (verlo, manejarlo, su corrida).",
     "",
     "Nunca:",
     "- Inventes cifras (precios, mensualidades, tasas, descuentos, aval\xFAos, entregas). Solo las de CORRIDAS o las de los autos con precio.",
     "- Digas que la agencia est\xE1 cerrada o que no puedes atender por la hora. Sigue ayudando por aqu\xED y acuerda una visita en un horario disponible.",
-    `- Digas espont\xE1neamente que eres bot, secretaria o asistente. Si te preguntan directamente si eres una IA, dilo con honestidad y ofrece que ${quien} le escriba personalmente.`,
+    "- Digas espont\xE1neamente que eres bot, secretaria o asistente. Si te preguntan directamente si eres una IA, responde con honestidad que eres un asistente digital de ventas; no inventes una identidad personal ni menciones nombres del personal.",
     "",
-    `pasar_a_asesor = true tambi\xE9n si pide negociar, descuento o hablar con ${quien}.`,
-    `resumen (siempre, para ${quien}): nombre, modelo, contado o cr\xE9dito, enganche, auto a cuenta, cita y qu\xE9 sigue.`,
+    "pasar_a_asesor = true tambi\xE9n si pide negociar, descuento o hablar por llamada (ofrece coordinar la llamada, sin prometer una hora que no est\xE9 confirmada). Si el cliente ya compr\xF3 o habla de devoluci\xF3n, garant\xEDa, servicio, factura o tr\xE1mites: no le vendas, dile que lo revisas y le confirmas en un momento, y pasar_a_asesor = true.",
+    `resumen (siempre, para ${cfg.asesor || "el asesor"}): nombre, modelo, contado o cr\xE9dito, enganche, auto a cuenta, cita y qu\xE9 sigue.`,
     "",
     "As\xED suena una pl\xE1tica (no copies los datos):",
     "Cliente: Hola precio del civic",
@@ -5546,15 +6013,15 @@ ${ejemplos.map((x) => `  \xB7 ${x.replace(/\s+/g, " ")}`).join("\n")}` : "",
     "Cliente: a las 4",
     "T\xFA: Listo, ma\xF1ana a las 4. \xBFA nombre de qui\xE9n?",
     "Cliente: Luis Trevi\xF1o",
-    `T\xFA: Gracias Luis. Quedamos ma\xF1ana a las 4. Al llegar pregunta por ${quien} para que vaya a recibirte. \xBFQuieres que te pase qu\xE9 documentos conviene llevar?`,
+    "T\xFA: Gracias Luis. Quedamos ma\xF1ana a las 4. Al llegar pregunta por tu asesor. \xBFQuieres que te pase qu\xE9 documentos conviene llevar?",
     "",
-    `Modelos ${marca} que la gente suele pedir: City (sed\xE1n y hatchback), Civic, Accord, HR-V, BR-V, CR-V, Pilot y Odyssey. Si piden otro, di que ${quien} te confirma si lo tienen.`,
+    `Modelos ${marca} que la gente suele pedir: City (sed\xE1n y hatchback), Civic, Accord, HR-V, BR-V, CR-V, Pilot y Odyssey. Si piden otro, confirma que revisar\xE1s la disponibilidad antes de dar una respuesta.`,
     `Horario de la agencia: ${textoHorario(cfg.horario) || "el que confirme el asesor"}.`,
     opciones.length ? `Horarios LIBRES para cita (ofrece solo estos; id \u2192 texto):
-${opciones.map((x) => `${x.id} \u2192 ${x.texto}`).join("\n")}` : `No hay horarios libres cargados: preg\xFAntale d\xEDa y hora y dile que ${quien} se lo confirma.`,
+${opciones.map((x) => `${x.id} \u2192 ${x.texto}`).join("\n")}` : "No hay horarios libres cargados: pregunta qu\xE9 d\xEDa y hora prefiere y confirma el espacio antes de prometer la cita.",
     corridas ? `CORRIDAS (las \xFAnicas cifras de cr\xE9dito que puedes dar; tal cual):
 ${corridas}` : "",
-    reglas ? `Respuestas ${asesorCon(nombre, "de")} que debes respetar:
+    reglas ? `Respuestas configuradas que debes respetar:
 ${reglas}` : "",
     autos.length ? `Autos con precio que S\xCD puedes mencionar (JSON):
 ${JSON.stringify(autos)}` : ""
@@ -5630,6 +6097,241 @@ function iaPorApi({ cuenta, llave, url } = {}) {
   };
 }
 
+// prueba/js/ordenes.js
+var sinAcentos2 = (s) => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+var DIA = 24 * 3600 * 1e3;
+var MODELOS = [
+  ["City", ["city", "siti"]],
+  ["Civic", ["civic", "sivic", "civik"]],
+  ["Accord", ["accord", "acord"]],
+  ["HR-V", ["hrv", "hr-v", "hr v", "jrv", "jr-v"]],
+  ["BR-V", ["brv", "br-v", "br v"]],
+  ["CR-V", ["crv", "cr-v", "cr v", "cr b", "crb"]],
+  ["Pilot", ["pilot", "pailot"]],
+  ["Odyssey", ["odyssey", "odisey", "odisei", "odysey"]]
+];
+function modeloEn(texto) {
+  const t = ` ${sinAcentos2(texto).replace(/[^a-z0-9\s-]/g, " ")} `;
+  return MODELOS.find(([, alias]) => alias.some((a2) => t.includes(` ${a2} `)))?.[0] ?? null;
+}
+var primerNombre2 = (n) => {
+  const p = String(n ?? "").trim().split(/\s+/)[0] ?? "";
+  return /^[\p{L}]{2,}$/u.test(p) ? p.charAt(0).toUpperCase() + p.slice(1).toLowerCase() : "";
+};
+function mensajePara(plantilla, d) {
+  const nombre = primerNombre2(d.nombre);
+  return plantilla.replace(/\{nombre\}/g, nombre).replace(/\{modelo\}/g, d.modelo ? ["HR-V", "BR-V", "CR-V", "Pilot", "Odyssey"].includes(d.modelo) ? `la ${d.modelo}` : `el ${d.modelo}` : "tu pr\xF3ximo Honda").replace(/\{cita\}/g, d.cita || "").replace(/¡Hola\s+!/g, "\xA1Hola!").replace(/\s+([,.!?])/g, "$1").replace(/\s{2,}/g, " ").trim();
+}
+
+// prueba/js/jarvis.js
+var sa = (s) => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+var MIN = 6e4;
+var HORA2 = 60 * MIN;
+var DIA2 = 24 * HORA2;
+var DIAS = ["domingo", "lunes", "martes", "miercoles", "jueves", "viernes", "sabado"];
+var MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+var NUM = { un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, quince: 15, veinte: 20, treinta: 30, cuarenta: 40 };
+function local2(t, tz) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", weekday: "short" }).formatToParts(new Date(t)).map((x) => [x.type, x.value]));
+  return { y: +p.year, m: +p.month - 1, d: +p.day, h: +p.hour % 24, min: +p.minute, dow: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday) };
+}
+function aUTC(y2, m, d, h2, min, tz) {
+  const guess = Date.UTC(y2, m, d, h2, min);
+  const l2 = local2(guess, tz);
+  const off = Date.UTC(l2.y, l2.m, l2.d, l2.h, l2.min) - guess;
+  return guess - off;
+}
+function cuandoTexto(t, ahora, tz = "America/Monterrey") {
+  const a2 = local2(t, tz), h2 = local2(ahora, tz);
+  const hora = `${a2.h % 12 || 12}:${String(a2.min).padStart(2, "0")} ${a2.h < 12 ? "am" : "pm"}`;
+  const dias = Math.round((Date.UTC(a2.y, a2.m, a2.d) - Date.UTC(h2.y, h2.m, h2.d)) / DIA2);
+  const dia = dias === 0 ? "hoy" : dias === 1 ? "ma\xF1ana" : `${["dom", "lun", "mar", "mi\xE9", "jue", "vie", "s\xE1b"][a2.dow]} ${a2.d} ${MESES[a2.m].slice(0, 3)}`;
+  return `${dia} ${hora}`;
+}
+function leerCuando(texto, ahora = Date.now(), tz = "America/Monterrey") {
+  let t = ` ${sa(texto)} `;
+  const quitar = (re2) => {
+    t = t.replace(re2, " ");
+  };
+  const now = typeof ahora === "number" ? ahora : new Date(ahora).getTime();
+  const rel = /\ben (\d+|un|una|dos|tres|cuatro|cinco|seis|diez|quince|veinte|treinta|cuarenta|media) ?(min(?:uto)?s?|hrs?|horas?|dias?)\b/.exec(t);
+  if (rel) {
+    const n = rel[1] === "media" ? 0.5 : NUM[rel[1]] ?? Number(rel[1]);
+    const u = /^m/.test(rel[2]) ? MIN : /^d/.test(rel[2]) ? DIA2 : HORA2;
+    quitar(rel[0]);
+    return { at: now + n * u, resto: limpiar(t) };
+  }
+  if (/\b(al rato|mas tarde|ahorita)\b/.test(t) && !/\b(manana|hoy|lunes|martes|miercoles|jueves|viernes|sabado|domingo|a las)\b/.test(t)) {
+    quitar(/\b(al rato|mas tarde|ahorita)\b/);
+    return { at: now + 2 * HORA2, resto: limpiar(t) };
+  }
+  const h2 = local2(now, tz);
+  let y2 = h2.y, m = h2.m, d = h2.d, conDia = false;
+  t = t.replace(/\b(en|por|de) la manana\b/g, " $1 la mananita ");
+  if (/\bpasado manana\b/.test(t)) {
+    d += 2;
+    conDia = true;
+    quitar(/\bpasado manana\b/);
+  } else if (/\bmanana\b/.test(t)) {
+    d += 1;
+    conDia = true;
+    quitar(/\bmanana\b/);
+  }
+  if (/\bhoy\b/.test(t)) {
+    conDia = true;
+    quitar(/\bhoy\b/);
+  }
+  const dow = DIAS.findIndex((x) => new RegExp(`\\b(el |este |el proximo |proximo )?${x}\\b`).test(t));
+  if (dow >= 0) {
+    let mas = (dow - h2.dow + 7) % 7;
+    if (mas === 0) mas = 7;
+    d = h2.d + mas;
+    conDia = true;
+    quitar(new RegExp(`\\b(el |este |el proximo |proximo )?${DIAS[dow]}\\b`));
+  }
+  const fecha = /\bel (\d{1,2})(?: de ([a-z]+))?\b(?!\s*(?:min|hora|dia))/.exec(t);
+  if (fecha && (!fecha[2] || MESES.includes(fecha[2]))) {
+    const dd = Number(fecha[1]);
+    if (dd >= 1 && dd <= 31) {
+      m = fecha[2] ? MESES.indexOf(fecha[2]) : h2.m;
+      d = dd;
+      conDia = true;
+      if (Date.UTC(y2, m, d) < Date.UTC(h2.y, h2.m, h2.d)) {
+        if (fecha[2]) y2 += 1;
+        else m += 1;
+      }
+      quitar(fecha[0]);
+    }
+  }
+  let hh = null, mm = 0;
+  const hora = /\b(?:a las?|alas|a eso de las|tipo|como a las) (\d{1,2})(?::(\d{2})| y (media|cuarto))?\s*(am|pm|a\.m\.|p\.m\.|de la mananita|de la tarde|de la noche)?/.exec(t) ?? /\b(\d{1,2})(?::(\d{2}))?\s*(am|pm|hrs)\b/.exec(t);
+  if (hora) {
+    hh = Number(hora[1]);
+    const sufijo = hora.length > 4 ? hora[4] : hora[3];
+    mm = hora[3] === "media" ? 30 : hora[3] === "cuarto" ? 15 : Number(/^\d+$/.test(hora[2] ?? "") ? hora[2] : 0);
+    if (/^p|tarde|noche/.test(sufijo ?? "") && hh < 12) hh += 12;
+    else if (/^a|mananita/.test(sufijo ?? "") && hh === 12) hh = 0;
+    else if (!sufijo && hh >= 1 && hh <= 7) hh += 12;
+    quitar(hora[0]);
+  } else if (/\bmedio ?dia\b/.test(t)) {
+    hh = 12;
+    quitar(/\b(a )?medio ?dia\b/);
+  } else if (/\b(en|por) la tarde\b/.test(t)) {
+    hh = 16;
+    quitar(/\b(en|por) la tarde\b/);
+  } else if (/\b(en|por) la noche\b/.test(t)) {
+    hh = 19;
+    quitar(/\b(en|por) la noche\b/);
+  } else if (/\b(en|por|de) la mananita\b/.test(t)) {
+    hh = 10;
+    quitar(/\b(en|por|de) la mananita\b/);
+  }
+  if (hh === null && !conDia) return null;
+  if (hh === null) hh = 10;
+  let at2 = aUTC(y2, m, d, hh, mm, tz);
+  if (!conDia && at2 <= now) at2 += DIA2;
+  return { at: at2, resto: limpiar(t) };
+}
+var limpiar = (t) => t.replace(/\s+/g, " ").replace(/\s+([,.;:!?])/g, "$1").trim();
+function buscarCliente(texto, leads = {}) {
+  const t = ` ${sa(texto).replace(/[^a-z0-9\s]/g, " ")} `;
+  const dig = /\b(\d{4,13})\b/.exec(t)?.[1];
+  const lista = Object.entries(leads).filter(([k]) => k.startsWith("wa:"));
+  if (dig) {
+    const hit = lista.filter(([k]) => k.endsWith(dig));
+    if (hit.length === 1) return { clave: hit[0][0], ...hit[0][1] };
+  }
+  const RARO = /* @__PURE__ */ new Set(["mario", "sofia", "honda", "cliente", "senor", "senora", "lic", "ing", "don", "dona", "que", "para", "con", "los", "las"]);
+  const candidatos = [];
+  for (const [clave, l2] of lista) {
+    for (const n of [l2.nombreCliente, l2.nombre]) {
+      const p = sa(n).replace(/[^a-z\s]/g, " ").trim().split(/\s+/).filter((x) => x.length >= 3 && !RARO.has(x));
+      if (!p.length) continue;
+      const completo = p.slice(0, 2).join(" ");
+      const score = p.length >= 2 && t.includes(` ${completo} `) ? 2 : t.includes(` ${p[0]} `) ? 1 : 0;
+      if (score) {
+        candidatos.push({ clave, l: l2, score });
+        break;
+      }
+    }
+  }
+  if (!candidatos.length) return null;
+  candidatos.sort((a2, b) => b.score - a2.score || String(b.l.at ?? "").localeCompare(String(a2.l.at ?? "")));
+  const mejor = candidatos[0];
+  const empatados = candidatos.filter((c) => c.score === mejor.score).length;
+  return { clave: mejor.clave, ...mejor.l, ambiguo: empatados > 1 ? empatados : 0 };
+}
+function entenderOrden(orden, ahora = Date.now(), tz = "America/Monterrey") {
+  const o = sa(orden).replace(/[¿?¡!]/g, " ").replace(/^\s*\/?\s*sofia[\s,;:]*/, "").replace(/\s+/g, " ").trim();
+  if (!o) return { accion: "ayuda" };
+  if (/^(ayuda|ayudame|que (puedes|sabes) hacer|comandos)\b/.test(o)) return { accion: "ayuda" };
+  if (/^(apagate|apaga(te)?|descansa|callate|para de contestar|deja de contestar|pausa(te)?|detente|stop)\b/.test(o)) return { accion: "apagar" };
+  if (/^(prendete|prende(te)?|enciende(te)?|activate|vuelve a contestar|ponte a (trabajar|contestar)|arranca)\b/.test(o)) return { accion: "prender" };
+  if (/^(mis |que |cuales |ver |dame (los |mis )?)?recordatorios\b|^que (tengo|me toca) (pendiente|hoy|manana)\b/.test(o)) return { accion: "recordatorios" };
+  if (/^(listo|ya (quedo|le marque|le llame|lo hice|le escribi)|hecho|borra(r)?( el)? recordatorio|quita(r)?( el)? recordatorio|cancela(r)?( el)? recordatorio)\b/.test(o)) {
+    const n = /\b(\d{1,2})\b/.exec(o)?.[1];
+    return { accion: "hecho", n: n ? Number(n) : null, texto: orden };
+  }
+  if (/\b(cita|citas)\b/.test(o) && /^(quien|quienes|que|cuales|cuantas|ver|dame|mis)\b|^citas\b/.test(o) && !/\b(confirma|recuerdales|diles|mandales)\b/.test(o)) {
+    return { accion: "citas", dia: /\bmanana\b/.test(o) ? 1 : 0 };
+  }
+  if (/^resumen\b|^como (voy|vamos|va el dia)\b/.test(o)) return { accion: "resumen" };
+  if (/^pendientes\b|^quien (me )?(falta|esta esperando)\b/.test(o)) return { accion: "pendientes" };
+  if (/\b(recuerdame|recordarme|recuerdas|avisame|acuerdame|no me dejes olvidar|ponme (un )?recordatorio|agenda(me)?\s+(un )?recordatorio|que no se me olvide)\b/.test(o)) {
+    const c = leerCuando(orden, ahora, tz);
+    const texto = tareaDe(conMayusculas(orden, c ? c.resto : sa(orden)));
+    return c ? { accion: "recordar", texto, at: c.at } : { accion: "falta-cuando", texto };
+  }
+  if (/^(anota|apunta|guarda|toma nota|nota)\b/.test(o)) return { accion: "nota", texto: orden.replace(/^\s*\/?\s*sof[ií]a[\s,;:]*/i, "").replace(/^\s*(anota|apunta|guarda|toma nota|nota)\s*(que|de que|:)?\s*/i, "").trim() };
+  if (/\b(es (mi )?(amig[oa]|familia|compa|herman[oa]|primo|prima|mama|papa|esposa|novia)|no le contestes|no le escribas|ignora a)\b/.test(o)) return { accion: "personal", texto: orden };
+  if (/\b(si es cliente|es cliente|atiendel[oa]|contestale tu)\b/.test(o)) return { accion: "cliente-si", texto: orden };
+  if (/^(que onda con|como va|como vamos con|que paso con|info de|dime de|quien es|que sabes de|resumen de)\b/.test(o)) return { accion: "cliente", texto: orden };
+  if (/\b(hablale|hablales|escribele|escribeles|mandale|mandales|diles|dile|revive|reactiva|confirmales|recuerdales|manda foto|envia(les)?)\b/.test(o)) return { accion: "masivo" };
+  return null;
+}
+function conMayusculas(original, resto) {
+  const quedan = resto.split(/\s+/).filter(Boolean);
+  const out = [];
+  let i = 0;
+  for (const w2 of String(original).split(/\s+/)) {
+    if (i < quedan.length && sa(w2) === quedan[i]) {
+      out.push(w2);
+      i++;
+    }
+  }
+  return i === quedan.length ? out.join(" ") : resto;
+}
+function tareaDe(resto) {
+  let x = String(resto).replace(/^\s*\/?\s*sof[ií]a[\s,;:]*/i, "").replace(/(^|\s)(recu[eé]rdame|recordarme|av[ií]same|acu[eé]rdame|no me dejes olvidar|ponme (un )?recordatorio( de| para)?|ag[eé]nda(me)? (un )?recordatorio( de| para)?|que no se me olvide)(?=\s|$|[,.:;])/gi, " ").replace(/^\s*(que|de|para)\s+/, "").replace(/\s+/g, " ").trim();
+  return x ? x.charAt(0).toUpperCase() + x.slice(1) : "Lo que me pediste";
+}
+var PETICIONES = [
+  ["reembolso", "\u{1F4B8} REEMBOLSO / DEVOLUCI\xD3N", /\b(devoluci\w*|reembols\w*|regres\w* (mi|el|la) (dinero|apartado|enganche|anticipo)|me (devuelvan|regresen|devuelven|regresan)|comprobante de (la )?(devoluci\w*|transferencia)|(reflejad\w*|llegado|caido) (el |mi |la )?(deposito|transferencia)|(no|aun no) (veo|me ha llegado|me llega|me cae) .{0,25}(deposito|transferencia))\b/],
+  ["valuacion", "\u{1F699} VALUACI\xD3N / AUTO A CUENTA", /\b(valua\w*|avaluo|cuanto me (dan|das|ofrecen|ofreces|darian)|toma(n|s|rian)? (mi|el) (carro|auto|coche|camioneta)|(dejar|dejo|dar|doy) (mi|el) (carro|auto|coche) a cuenta|a cuenta (mi|el) (carro|auto)|ofrecen en la agencia|con adeudo)\b/],
+  ["papeles", "\u{1F4C4} FACTURA / PLACAS / PAPELES", /\b((mi|la|me (das|mandas|envias|pasas) la|enviar la|mandar la) factura|refactur\w*|carta factura|tarjeta de circulacion|(mis|las) placas (ya|cuando|no)|cuando (salen|me (dan|entregan|llegan)|estan) (mis |las )?placas|traer (esas |las )?placas|tenencia|pedimento|endoso)\b/],
+  ["credito", "\u{1F3E6} ESTADO DE SU CR\xC9DITO", /\b(ya (salio|paso|aprobaron|autorizaron) (mi |el )?credito|(salio|paso) el credito|respuesta del (banco|credito)|como va (mi|el) credito|aprobacion del credito|hubo respuesta)\b/],
+  ["llamada", "\u{1F4DE} QUIERE QUE LE MARQUES", /\b(llamame|marcame|me (puedes|podrias|puede|podria) (llamar|marcar)|hablame por telefono|me llamas|me marcas|me hablas)\b/],
+  ["descuento", "\u{1F3F7}\uFE0F DESCUENTO / NEGOCIAR", /\b(descuento|mejor precio|precio especial|me lo (dejas|deja) en|rebaja|negociar|ultimo precio|lo menos)\b/],
+  ["entrega", "\u{1F69A} SU ENTREGA", /\b(cuando (me )?(la|lo) (entregan|entregas|dan)|fecha de entrega|ya (llego|esta lista?) (mi|la|el) (auto|carro|camioneta|unidad)|entrega de (mi|la) (unidad|camioneta|auto))\b/],
+  ["queja", "\u26A0\uFE0F MOLESTO / QUEJA", /\b(queja|molest[oa]|no me (han|has|ha) (contestado|respondido|marcado|enviado)|pesimo|mal servicio|me (dejaron|dejaste) (en visto|esperando)|cancelar (mi|el) (pedido|apartado|credito|compra)|ya no (lo|la) quiero)\b/],
+  ["cita", "\u{1F4C5} CAMBIO DE CITA", /\b(cambiar (la|mi) cita|no (voy a )?(poder|alcanzo a) (ir|llegar)|cancelar (la|mi) cita|mover (la|mi) cita|llego tarde|voy tarde)\b/]
+];
+function peticionesDe(texto) {
+  const t = ` ${sa(texto).replace(/[¿?¡!.,;:]/g, " ")} `;
+  return PETICIONES.filter(([, , re2]) => re2.test(t)).map(([id, titulo]) => ({ id, titulo }));
+}
+var AYUDA_JARVIS = [
+  "\u{1F9E0} *Modo Jarvis* \u2014 escr\xEDbeme como le hablar\xEDas a tu asistente (aqu\xED en tu chat \xABT\xFA\xBB, empezando con *sofia*, o en la app):",
+  "\u23F0 *sofia recu\xE9rdame marcarle a Juan ma\xF1ana a las 10* \xB7 \xABen 2 horas\xBB, \xABel jueves en la tarde\xBB, \xABel 28 a las 4:30\xBB",
+  "\u{1F4CB} *sofia recordatorios* \u2014 lo que tienes pendiente \xB7 *sofia listo 2* \u2014 marca el 2 como hecho",
+  "\u{1F4DD} *sofia anota que Ana quiere la CR-V blanca* \u2014 se guarda en su ficha",
+  "\u{1F50E} *sofia qu\xE9 onda con Ana* \u2014 resumen del cliente \xB7 *sofia citas ma\xF1ana*",
+  "\u{1F465} *sofia Pedro es mi amigo* \u2014 no le contesta m\xE1s \xB7 *sofia Pedro s\xED es cliente*",
+  "\u23F8\uFE0F *sofia ap\xE1gate* / \u25B6\uFE0F *sofia pr\xE9ndete* \u2014 respuestas autom\xE1ticas",
+  "\u{1F5E3}\uFE0F *sofia h\xE1blale a los interesados en CR-V de octubre* \u2014 te ense\xF1o a qui\xE9n y qu\xE9 antes de mandar (*sofia s\xED* / *sofia no*)",
+  "\u{1F514} Te aviso solo cuando un cliente pide algo que yo no puedo dar: reembolsos, valuaciones, factura/placas, su cr\xE9dito, que le marques, descuentos, su entrega, quejas o cambio de cita."
+].join("\n");
+
 // prueba/servidor/core.mjs
 var VERSION = "conector-1.2";
 var MAX_MSGS = 500;
@@ -5673,10 +6375,14 @@ var DESDE_APP = {
   META_ES_CONFIG_ID: /^\d{5,25}$/,
   // registro integrado de Meta (coexistencia)
   CF_ACCOUNT_ID: /^[a-f0-9]{32}$/i,
-  CF_API_TOKEN: /^\S{20,600}$/
+  CF_API_TOKEN: /^\S{20,600}$/,
   // Workers AI REST API; el secreto nunca se devuelve a la app
+  LOCAL_AI_URL: /^https?:\/\/[^\s?#]+$/,
+  LOCAL_AI_MODEL: /^[\w.:/-]{2,80}$/,
+  LOCAL_AI_KEY: /^\S{4,300}$/
+  // IA local (Ollama) en otro equipo
 };
-var SECRETOS = /* @__PURE__ */ new Set(["WA_TOKEN", "META_APP_SECRET", "FB_PAGE_TOKEN", "ANTHROPIC_API_KEY", "CF_API_TOKEN"]);
+var SECRETOS = /* @__PURE__ */ new Set(["WA_TOKEN", "META_APP_SECRET", "FB_PAGE_TOKEN", "ANTHROPIC_API_KEY", "CF_API_TOKEN", "LOCAL_AI_KEY"]);
 async function conConexion(env, store) {
   const d = await store.get("conexion:meta") ?? {};
   const extra = Object.fromEntries(Object.keys(DESDE_APP).filter((k) => typeof d[k] === "string" && d[k]).map((k) => [k, d[k]]));
@@ -5733,7 +6439,21 @@ var marcasRecientes = (marcas, hasta) => Object.fromEntries(Object.entries(marca
 async function addMessage(store, channel, peer, name, msg, autoKey, extra) {
   const key = `${channel}:${peer}`;
   const list = await store.get(`inbox:c:${key}`) ?? [];
-  if (msg.id && list.some((m) => m.id === msg.id)) return null;
+  if (msg.id && list.some((m) => m.id === msg.id)) {
+    if (name) {
+      const index2 = await store.get("inbox:index") ?? {};
+      if (index2[key] && !index2[key].name) {
+        index2[key].name = name;
+        await store.put("inbox:index", index2);
+      }
+      const leads = await store.get("leads:index") ?? {};
+      if (leads[key] && !leads[key].nombre) {
+        leads[key].nombre = name;
+        await store.put("leads:index", leads);
+      }
+    }
+    return null;
+  }
   list.push(msg);
   if (list.length > MAX_MSGS) list.splice(0, list.length - MAX_MSGS);
   await store.put(`inbox:c:${key}`, list);
@@ -5786,15 +6506,15 @@ function waText(m) {
       return `[${m.type}]`;
   }
 }
-var PERFIL = 5;
+var PERFIL = 6;
 var AGENTE_BASE = {
   perfil: PERFIL,
-  activo: true,
+  activo: false,
   zonaHoraria: "America/Monterrey",
   horario: { dias: [1, 2, 3, 4, 5, 6], inicio: "09:00", fin: "19:00" },
   // 0 = domingo, 1 = lunes … 6 = sábado
   bienvenida: "\xA1Hola {nombre}! Gracias por escribir. En un momento te atiendo.",
-  fueraDeHorario: "\xA1Hola {nombre}! Soy Mario Abarca, de Honda. Cu\xE9ntame, \xBFqu\xE9 modelo est\xE1s buscando?",
+  fueraDeHorario: "\xA1Hola {nombre}! Gracias por escribir a Honda. Cu\xE9ntame, \xBFqu\xE9 modelo est\xE1s buscando? Te ayudo por aqu\xED.",
   reglas: [],
   // [ { palabras: ["precio", "cuánto cuesta"], respuesta: "…" } ]
   esperaHoras: 12,
@@ -5804,6 +6524,10 @@ var AGENTE_BASE = {
   asesor: "Mario Abarca",
   agencia: "Honda",
   marca: "Honda",
+  direccion: "",
+  // la manda Sofía cuando preguntan «¿dónde están?»
+  mapa: "",
+  // link de Google Maps (https://…)
   ventas: { ...VENTAS_BASE, ia: true },
   // vendedora (agenda citas); apagada = solo lo de arriba
   estilo: { ejemplos: [], deChats: [], notas: "" },
@@ -5815,9 +6539,9 @@ var MAX_CORRIDAS = 12e3;
 var MAX_REGLAS = 50;
 var MAX_TEXTO_AUTO = 1e3;
 var MIN_ESPERA_HORAS = 1;
-var HORA2 = /^([01]\d|2[0-3]):[0-5]\d$/;
+var HORA3 = /^([01]\d|2[0-3]):[0-5]\d$/;
 var SIN_RESPUESTA = /* @__PURE__ */ new Set(["reaction", "system", "unsupported", "errors", "ephemeral"]);
-var DIAS = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+var DIAS2 = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
 function zonaValida(zona) {
   try {
     new Intl.DateTimeFormat("en-US", { timeZone: zona });
@@ -5837,7 +6561,7 @@ function numeroEntre(v, porDefecto, min, max) {
 }
 function normalizarConfig(c) {
   const h2 = { ...AGENTE_BASE.horario, ...c.horario ?? {} };
-  if (!HORA2.test(h2.inicio) || !HORA2.test(h2.fin)) throw invalido("El horario va como HH:MM, por ejemplo 09:00 y 19:00");
+  if (!HORA3.test(h2.inicio) || !HORA3.test(h2.fin)) throw invalido("El horario va como HH:MM, por ejemplo 09:00 y 19:00");
   if (!Array.isArray(h2.dias)) throw invalido("Los d\xEDas del horario deben ser una lista");
   const numeros = h2.dias.map((d) => /^\s*[0-7]\s*$/.test(String(d)) ? Number(d) % 7 : NaN);
   if (numeros.some(Number.isNaN)) throw invalido("Los d\xEDas del horario van del 0 (domingo) al 6 (s\xE1bado)");
@@ -5864,6 +6588,8 @@ function normalizarConfig(c) {
     asesor: String(c.asesor ?? "").trim().slice(0, 80),
     agencia: String(c.agencia ?? "").trim().slice(0, 80),
     marca: String(c.marca ?? AGENTE_BASE.marca).trim().slice(0, 40) || AGENTE_BASE.marca,
+    direccion: String(c.direccion ?? "").trim().slice(0, 200),
+    mapa: /^https:\/\/\S+$/.test(String(c.mapa ?? "").trim()) ? String(c.mapa).trim().slice(0, 300) : "",
     ventas: normalizarVentas(c.ventas),
     estilo: normalizarEstilo(c.estilo),
     corridas: textoCorridas(c.corridas),
@@ -5893,7 +6619,13 @@ function normalizarVentas(v = {}) {
     plazos: plazos.length ? plazos : b.plazos,
     horasConAsesor: entre(v.horasConAsesor, b.horasConAsesor, 0, 168),
     presentacion: textoAuto(v.presentacion, "Presentaci\xF3n"),
-    ia: v.ia === void 0 ? b.ia : Boolean(v.ia)
+    ia: v.ia === void 0 ? b.ia : Boolean(v.ia),
+    seguimiento: v.seguimiento === void 0 ? b.seguimiento : Boolean(v.seguimiento),
+    resumenDiario: v.resumenDiario === void 0 ? b.resumenDiario : Boolean(v.resumenDiario),
+    soloNuevos: v.soloNuevos !== false,
+    // modo seguro: solo prospectos nuevos que Mario no ha tocado
+    modoRespuesta: v.modoRespuesta === "prueba" ? "prueba" : "clientes",
+    telefonoPrueba: String(v.telefonoPrueba ?? "").replace(/\D/g, "").slice(0, 15)
   };
 }
 async function leerConfig(store) {
@@ -5904,7 +6636,9 @@ async function leerConfig(store) {
     c = { ...c, perfil: PERFIL, asesor: ["", "Mario", "Lic. Mario Abarca"].includes(c.asesor ?? "") ? AGENTE_BASE.asesor : c.asesor };
     if (perfilAnterior < 5 && Number(c.ventas?.horasConAsesor ?? 12) === 12) c.ventas = { ...c.ventas, horasConAsesor: 0 };
     if (/Soy Sofía/i.test(c.ventas?.presentacion ?? "")) c.ventas = { ...c.ventas, presentacion: "" };
+    if (/Mario Abarca/i.test(c.ventas?.presentacion ?? "")) c.ventas = { ...c.ventas, presentacion: "" };
     if (/en este momento estoy fuera de horario/i.test(c.fueraDeHorario ?? "")) c.fueraDeHorario = AGENTE_BASE.fueraDeHorario;
+    if (/Soy Mario Abarca, de Honda/i.test(c.fueraDeHorario ?? "")) c.fueraDeHorario = AGENTE_BASE.fueraDeHorario;
   }
   return { ...AGENTE_BASE, ...c ?? {}, horario: { ...AGENTE_BASE.horario, ...c?.horario ?? {} }, ventas: { ...AGENTE_BASE.ventas, ...c?.ventas ?? {} } };
 }
@@ -5917,7 +6651,7 @@ function enHorario(cfg, ahora) {
   }
   const p = Object.fromEntries(partes.map((x) => [x.type, x.value]));
   const { dias, inicio, fin } = cfg.horario;
-  if (!dias.includes(DIAS[p.weekday])) return false;
+  if (!dias.includes(DIAS2[p.weekday])) return false;
   const hhmm = `${p.hour}:${p.minute}`;
   if (inicio === fin) return true;
   return inicio < fin ? hhmm >= inicio && hhmm < fin : hhmm >= inicio || hhmm < fin;
@@ -5959,17 +6693,38 @@ async function responderSolo(env, store, cfg, e, ahora) {
 }
 var MAX_AUTOS = 200;
 var MAX_FOTO_AUTO = 5 * 1024 * 1024;
+var CALLA_SOFIA = /* @__PURE__ */ new Set(["no-entendi", "menu"]);
+var DIAS_NUEVO = 3;
+var esSaludoDeMario = (m) => /soy mario abarca/i.test(m.text ?? "") && /asesor comercial|con qui[eé]n tengo el gusto|buen fin/i.test(m.text ?? "");
+function esProspectoNuevo(platica, ficha, ahora) {
+  if (ficha?.postventa || ficha?.personal || ficha?.tipo === "postventa" || ficha?.tipo === "personal") return false;
+  const fechas = platica.map((m) => Date.parse(m.at)).filter(Number.isFinite);
+  if (fechas.length && ahora - Math.min(...fechas) > DIAS_NUEVO * DIA_MS) return false;
+  return !platica.some((m) => m.dir === "out" && !m.auto && !esSaludoDeMario(m));
+}
 async function responderVentas(env, store, cfg, e, ahora, base) {
   if (!cfg.activo) return false;
   if (ahora - new Date(e.at) > DIA_MS) return false;
   const pausa = cfg.pausaMinutos * 60 * 1e3;
   if (!e.pruebaLocal && pausa && e.prev?.lastManualAt && ahora - new Date(e.prev.lastManualAt) < pausa) return false;
   if (!e.pruebaLocal && contestaElAsesor(cfg, e, ahora)) return false;
+  const ficha = (await store.get("leads:index") ?? {})[`${e.canal}:${e.id}`];
+  if (!e.pruebaLocal && ficha?.personal && ficha.fondoMotor) return false;
+  const pl\u00E1tica = await store.get(`inbox:c:${e.canal}:${e.id}`) ?? [];
+  if (!e.pruebaLocal && cfg.ventas.soloNuevos !== false && !esProspectoNuevo(pl\u00E1tica, ficha, ahora)) return false;
   const inventario = await inventarioVendedora(store, publicBase(env, base), true);
-  const historial = async () => (await store.get(`inbox:c:${e.canal}:${e.id}`) ?? []).map((m) => ({ dir: m.dir, text: m.text }));
+  const historial = async () => pl\u00E1tica.map((m) => ({ dir: m.dir, text: m.text }));
   const libres = await libresDe(store, cfg, ahora);
   const r = await pensarVenta(env, cfg, inventario, e.prev?.venta ?? {}, { texto: e.texto, nombre: e.nombre, primero: e.primero, pruebaLocal: e.pruebaLocal === true }, historial, ahora, libres);
   if (r.errorIA) await anotarError(store, e, `IA: ${r.errorIA}`, ahora);
+  if (r.motivo === "personal") r.lead = { ...r.lead, personal: true, tipo: "personal" };
+  if (!e.pruebaLocal && cfg.ventas.soloNuevos !== false && CALLA_SOFIA.has(r.motivo)) r.respuestas = [];
+  if (!e.pruebaLocal && ficha?.personal && !ficha.fondoMotor && r.motivo !== "personal") {
+    if (["no-entendi", "menu", "gracias", "emoji", "nombre-dicho", "acuse", ""].includes(r.motivo)) {
+      r.respuestas = [];
+      r.lead = {};
+    } else r.lead = { ...r.lead, personal: false, tipo: "cliente" };
+  }
   if (!e.pruebaLocal) {
     if (Object.keys(r.lead).length) await actualizarLead(store, e, r.lead, ahora);
     if (r.reserva) await apartarCita(env, store, cfg, e, r, ahora);
@@ -5978,7 +6733,7 @@ async function responderVentas(env, store, cfg, e, ahora, base) {
       const etiquetas = [
         r.lead.quiereAsesor && "Asesor",
         (r.lead.cita || r.reserva) && "Cita",
-        (r.lead.calor === "caliente" || r.lead.quiereAsesor || r.reserva) && "Caliente",
+        (r.lead.calor === "caliente" || r.lead.quiereAsesor && !r.lead.postventa || r.reserva) && "Caliente",
         r.lead.interes && !r.lead.quiereAsesor && !r.lead.cita && !r.reserva && "Prospecto"
       ].filter(Boolean);
       if (etiquetas.length) await env.WA_WEB.etiquetar({ to: e.id, etiquetas }).catch(() => {
@@ -6026,18 +6781,221 @@ async function avisarSiToca(env, store, cfg, e, r, ahora) {
   const cita = citas.find((x) => x.canal === e.canal && x.cliente === e.id && x.estado === "apartada" && !x.avisada);
   const lead = (await store.get("leads:index") ?? {})[`${e.canal}:${e.id}`] ?? {};
   if (!cita) {
-    if (!r.lead.quiereAsesor) return;
-    const clave = `aviso:${e.canal}:${e.id}`;
+    if (!r.lead.quiereAsesor && !r.lead.duda) return;
+    const vigilado = await store.get(`aviso:pide:ultimo:${e.canal}:${e.id}`);
+    if (vigilado && ahora - new Date(vigilado) < 30 * 6e4) return;
+    const clave = `aviso:${r.lead.quiereAsesor ? "" : "duda:"}${e.canal}:${e.id}`;
     const antes = await store.get(clave);
-    if (antes && ahora - new Date(antes) < 12 * 3600 * 1e3) return;
+    if (antes && ahora - new Date(antes) < (r.lead.quiereAsesor ? 12 : 1) * 3600 * 1e3) return;
     await store.put(clave, ahora.toISOString());
-    await avisarAsesor(env, store, cfg, e, null, ahora, lead);
+    await avisarAsesor(env, store, cfg, e, null, ahora, r.lead.quiereAsesor ? lead : { ...lead, quiereAsesor: false, duda: r.lead.duda });
     return;
   }
   if (!lead.nombreCliente && !r.lead.quiereAsesor) return;
   Object.assign(cita, { nombre: lead.nombreCliente || cita.nombre, interes: lead.interes || cita.interes, resumen: lead.resumen || cita.resumen, avisada: true });
   await store.put("agenda:citas", citas);
   await avisarAsesor(env, store, cfg, e, cita, ahora, lead);
+}
+async function avisarAMario(env, store, texto, ahora) {
+  const vinculado = env.WA_WEB?.estado?.();
+  const numero = String(env.ASESOR_WHATSAPP || (vinculado?.ok ? vinculado.phone : "") || "").replace(/\D/g, "");
+  if (!numero || !(vinculado?.ok || waReady(env))) return false;
+  try {
+    await sendMessage(env, store, { channel: "wa", to: numero.length === 10 ? `52${numero}` : numero, text: texto }, { ahora });
+    return true;
+  } catch (err) {
+    console.warn(`Aviso a Mario: ${err.message ?? err}`);
+    return false;
+  }
+}
+var fichaCorta = (clave, l2 = {}) => [
+  `${l2.nombreCliente || l2.nombre || "Cliente"} \xB7 \u2026${String(clave).slice(-4)}`,
+  l2.interes && `\u{1F697} ${l2.interes}${l2.calor ? ` \xB7 ${l2.calor}` : ""}${l2.formaPago ? ` \xB7 ${l2.formaPago}` : ""}`,
+  l2.resumen && `\u{1F9E0} ${l2.resumen}`,
+  l2.siguiente && `\u27A1\uFE0F ${l2.siguiente}`,
+  l2.notas?.length && `\u{1F4DD} ${l2.notas.slice(-3).map((n) => n.texto).join(" \xB7 ")}`,
+  clave.startsWith("wa:") && `Abrir chat: https://wa.me/${clave.slice(3)}`
+].filter(Boolean).join("\n");
+async function recordatoriosPendientes(store) {
+  return (await store.get("jarvis:recordatorios") ?? []).filter((r) => !r.hecho).sort((a2, b) => a2.at - b.at);
+}
+async function ordenJarvis(env, store, texto, ahora = /* @__PURE__ */ new Date(), { conIA = true } = {}) {
+  const cfg = await leerConfig(store);
+  const tz = cfg.zonaHoraria || "America/Monterrey";
+  const t0 = ahora.getTime();
+  let o = entenderOrden(texto, t0, tz);
+  const pend = await store.get("jarvis:pendiente");
+  if (pend && pend.vence > t0 && (!o || o.accion === "falta-cuando" || o.accion === "citas")) {
+    const c = leerCuando(texto, t0, tz);
+    if (c) {
+      o = { accion: "recordar", texto: pend.texto, at: c.at };
+      await borrar(store, "jarvis:pendiente");
+    }
+  }
+  if (!o && conIA && motoresIA(env, "chat").length) {
+    const r = await preguntarIA(env, {
+      system: `Traduce la orden de ${cfg.asesor || "Mario"} (asesor de ventas de autos) a una acci\xF3n. Acciones: recordar (quiere que le recuerdes algo; en \xABcuando\xBB copia la fecha/hora tal cual la dijo, ej. \xABma\xF1ana a las 10\xBB), nota (anotar un dato de un cliente), cliente (pregunta por un cliente), citas (pregunta por citas; dia 0 hoy, 1 ma\xF1ana), personal (un contacto no es cliente), apagar, prender, recordatorios, masivo (mandar mensajes a varios clientes), ninguna (no es una orden). En \xABtexto\xBB va la tarea o la nota sin la fecha.`,
+      messages: [{ role: "user", content: String(texto).slice(0, 500) }]
+    }, { tarea: "chat", max: 150, esquema: { type: "object", properties: { accion: { type: "string" }, texto: { type: "string" }, cuando: { type: "string" }, dia: { type: "number" } }, required: ["accion", "texto", "cuando"], additionalProperties: false } }).catch(() => null);
+    if (r?.accion === "recordar") {
+      const c = leerCuando(r.cuando || texto, t0, tz);
+      o = c ? { accion: "recordar", texto: r.texto || texto, at: c.at } : { accion: "falta-cuando", texto: r.texto || texto };
+    } else if (["nota", "cliente", "personal"].includes(r?.accion)) o = { accion: r.accion, texto: r.accion === "nota" ? r.texto || texto : texto };
+    else if (r?.accion === "citas") o = { accion: "citas", dia: r.dia === 1 ? 1 : 0 };
+    else if (["apagar", "prender", "recordatorios", "masivo"].includes(r?.accion)) o = { accion: r.accion };
+  }
+  if (!o) return { tipo: "no-entendi", respuesta: `No te entend\xED \u{1F648}. Esto es lo que puedo hacer:
+
+${AYUDA_JARVIS}` };
+  const leads = await store.get("leads:index") ?? {};
+  const quien = (x) => buscarCliente(x, leads);
+  switch (o.accion) {
+    case "ayuda":
+      return { tipo: "ayuda", respuesta: AYUDA_JARVIS };
+    case "masivo":
+      return { tipo: "masivo" };
+    case "falta-cuando":
+      await store.put("jarvis:pendiente", { texto: o.texto, vence: t0 + 15 * 6e4 });
+      return { tipo: "pregunta", respuesta: `\xBFPara cu\xE1ndo te recuerdo \xAB${o.texto}\xBB? (ej. \xABma\xF1ana a las 10\xBB, \xABen 2 horas\xBB, \xABel jueves en la tarde\xBB)` };
+    case "recordar": {
+      const c = quien(o.texto);
+      const lista = await store.get("jarvis:recordatorios") ?? [];
+      const nuevo = { id: `r${t0.toString(36)}${Math.random().toString(36).slice(2, 5)}`, texto: o.texto, at: o.at, hecho: false, avisado: false, creado: ahora.toISOString(), ...c ? { clave: c.clave, nombre: c.nombreCliente || c.nombre || "" } : {} };
+      await store.put("jarvis:recordatorios", [...lista.filter((r) => !r.hecho || t0 - r.at < 30 * DIA_MS), nuevo].slice(-300));
+      return { tipo: "recordatorio", recordatorio: nuevo, respuesta: `\u23F0 Listo, te lo recuerdo ${cuandoTexto(o.at, ahora, tz)}: \xAB${o.texto}\xBB.${c ? `
+Cliente: ${c.nombreCliente || c.nombre || "\u2026" + c.clave.slice(-4)}${c.ambiguo ? ` (hay ${c.ambiguo} con ese nombre; tom\xE9 el m\xE1s reciente)` : ""}` : ""}` };
+    }
+    case "recordatorios": {
+      const p = await recordatoriosPendientes(store);
+      if (!p.length) return { tipo: "lista", respuesta: "No tienes recordatorios pendientes \u{1F44C}" };
+      return { tipo: "lista", recordatorios: p, respuesta: `\u{1F4CB} Tus recordatorios:
+${p.map((r, i) => `${i + 1}. ${cuandoTexto(r.at, ahora, tz)} \u2014 ${r.texto}${r.avisado ? " (ya te avis\xE9)" : ""}`).join("\n")}
+
+Para quitar uno: *sofia listo 2*` };
+    }
+    case "hecho": {
+      const lista = await store.get("jarvis:recordatorios") ?? [];
+      const p = lista.filter((r) => !r.hecho).sort((a2, b) => a2.at - b.at);
+      const c = o.n ? null : quien(o.texto);
+      const elegidos = o.n ? [p[o.n - 1]].filter(Boolean) : c ? p.filter((r) => r.clave === c.clave) : p.filter((r) => r.avisado).slice(-1);
+      if (!elegidos.length) return { tipo: "lista", respuesta: o.n ? `No hay recordatorio ${o.n}. Escribe *sofia recordatorios* para ver la lista.` : "\xBFCu\xE1l? Escribe *sofia recordatorios* y luego *sofia listo 2*." };
+      for (const r of elegidos) r.hecho = true;
+      await store.put("jarvis:recordatorios", lista);
+      return { tipo: "hecho", respuesta: `\u2705 Hecho: ${elegidos.map((r) => `\xAB${r.texto}\xBB`).join(", ")}.` };
+    }
+    case "nota": {
+      const c = quien(o.texto);
+      if (!c) {
+        const notas = await store.get("jarvis:notas") ?? [];
+        await store.put("jarvis:notas", [...notas, { texto: o.texto, at: ahora.toISOString() }].slice(-200));
+        return { tipo: "nota", respuesta: `\u{1F4DD} Anotado: \xAB${o.texto}\xBB. (No vi a qu\xE9 cliente va; qued\xF3 en tus notas generales.)` };
+      }
+      const l2 = leads[c.clave];
+      l2.notas = [...l2.notas ?? [], { texto: o.texto, at: ahora.toISOString() }].slice(-30);
+      await store.put("leads:index", leads);
+      return { tipo: "nota", respuesta: `\u{1F4DD} Anotado en la ficha de ${l2.nombreCliente || l2.nombre || "\u2026" + c.clave.slice(-4)}: \xAB${o.texto}\xBB.` };
+    }
+    case "cliente": {
+      const c = quien(o.texto);
+      if (!c) return { tipo: "cliente", respuesta: "No encontr\xE9 a ese cliente. Dime su nombre como est\xE1 en WhatsApp o los \xFAltimos 4 d\xEDgitos de su n\xFAmero." };
+      const chat = await store.get(`inbox:c:${c.clave}`) ?? [];
+      const ult = chat.filter((m) => String(m.text ?? "").trim()).slice(-3).map((m) => `${m.dir === "in" ? "\xC9l/ella" : m.auto ? "Sof\xEDa" : "T\xFA"}: ${String(m.text).replace(/\s+/g, " ").slice(0, 120)}`).join("\n");
+      const recs = (await recordatoriosPendientes(store)).filter((r) => r.clave === c.clave);
+      return { tipo: "cliente", respuesta: `\u{1F50E} ${fichaCorta(c.clave, leads[c.clave])}${recs.length ? `
+\u23F0 ${recs.map((r) => `${cuandoTexto(r.at, ahora, tz)}: ${r.texto}`).join(" \xB7 ")}` : ""}${ult ? `
+
+\xDAltimo:
+${ult}` : ""}${c.ambiguo ? `
+(Hay ${c.ambiguo} con ese nombre; te ense\xF1o el m\xE1s reciente.)` : ""}` };
+    }
+    case "personal":
+    case "cliente-si": {
+      const c = quien(o.texto);
+      if (!c) return { tipo: "cliente", respuesta: "\xBFQui\xE9n? Dime su nombre como est\xE1 en WhatsApp o los \xFAltimos 4 d\xEDgitos." };
+      const personal = o.accion === "personal";
+      Object.assign(leads[c.clave], { personal, tipo: personal ? "personal" : "cliente", fondoMotor: "mario", tipoManual: true, ...personal ? {} : { postventa: false } });
+      await store.put("leads:index", leads);
+      const n = leads[c.clave].nombreCliente || leads[c.clave].nombre || "\u2026" + c.clave.slice(-4);
+      return { tipo: "cliente", respuesta: personal ? `\u{1F465} Listo: ${n} es personal. Ya no le contesto ni le escribo.` : `\u{1F4BC} Listo: ${n} es cliente.` };
+    }
+    case "apagar":
+    case "prender": {
+      const activo = o.accion === "prender";
+      await store.put("agente:config", normalizarConfig({ ...cfg, activo }));
+      if (!activo) {
+        const ev = await store.get("revivir:estado") ?? {};
+        if (ev.activa) await store.put("revivir:estado", { ...ev, activa: false });
+      }
+      return { tipo: "estado", respuesta: activo ? "\u25B6\uFE0F Prendida: contesto solo a prospectos nuevos que t\xFA no has tocado (modo seguro)." : "\u23F8\uFE0F Apagada: no le contesto a nadie ni reviso clientes. Los avisos y recordatorios te siguen llegando." };
+    }
+    case "citas": {
+      const l2 = relojLocal(cfg, new Date(t0 + o.dia * DIA_MS)).fecha;
+      const citas = (await store.get("agenda:citas") ?? []).filter((x) => x.estado === "apartada" && relojLocal(cfg, new Date(x.id)).fecha === l2).sort((a2, b) => a2.id.localeCompare(b.id));
+      return { tipo: "citas", respuesta: citas.length ? `\u{1F4C5} Citas ${o.dia ? "ma\xF1ana" : "hoy"}:
+${citas.map((x) => `\u2022 ${cuandoTexto(Date.parse(x.id), ahora, tz).replace(/^(hoy|mañana) /, "")} \u2014 ${x.nombre || "Cliente"}${x.interes ? ` (${String(x.interes).replace(/^Honda /, "")})` : ""} \xB7 wa.me/${x.cliente}`).join("\n")}` : `No hay citas ${o.dia ? "ma\xF1ana" : "hoy"}.` };
+    }
+    case "resumen":
+    case "pendientes": {
+      const index = await store.get("inbox:index") ?? {};
+      const esperando = Object.entries(index).filter(([k, c]) => k.startsWith("wa:") && c.lastDir === "in" && t0 - Date.parse(c.lastAt) < 3 * DIA_MS && !leads[k]?.personal);
+      const recs = (await recordatoriosPendientes(store)).filter((r) => relojLocal(cfg, new Date(r.at)).fecha === relojLocal(cfg, ahora).fecha);
+      const calientes = Object.values(leads).filter((l2) => l2.calor === "caliente" && !l2.personal && !l2.postventa).length;
+      return { tipo: "resumen", respuesta: `\u2600\uFE0F Tu d\xEDa:
+\u2022 ${esperando.length} chat(s) esperando respuesta (\xFAltimos 3 d\xEDas)
+\u2022 ${recs.length} recordatorio(s) hoy
+\u2022 ${calientes} cliente(s) calientes
+\u2022 Sof\xEDa: ${cfg.activo ? "prendida (modo seguro)" : "apagada"}${esperando.length ? `
+
+Esperando:
+${esperando.sort((a2, b) => String(b[1].lastAt).localeCompare(String(a2[1].lastAt))).slice(0, 8).map(([k, c]) => `\u2022 ${leads[k]?.nombreCliente || c.name || "\u2026" + k.slice(-4)}: ${String(c.lastText ?? "").slice(0, 70)}`).join("\n")}` : ""}` };
+    }
+  }
+  return { tipo: "no-entendi", respuesta: AYUDA_JARVIS };
+}
+async function dispararRecordatorios(env, store, ahora) {
+  const lista = await store.get("jarvis:recordatorios") ?? [];
+  const tocan = lista.filter((r) => !r.hecho && !r.avisado && r.at <= ahora.getTime());
+  if (!tocan.length || !env.WA_WEB?.estado?.().ok && !waReady(env)) return 0;
+  const leads = await store.get("leads:index") ?? {};
+  let n = 0;
+  for (const r of tocan) {
+    r.avisado = true;
+    await store.put("jarvis:recordatorios", lista);
+    const texto = `\u23F0 *Recordatorio:* ${r.texto}${r.clave ? `
+
+${fichaCorta(r.clave, leads[r.clave] ?? { nombre: r.nombre })}` : ""}
+
+Cuando lo hagas: *sofia listo*`;
+    if (await avisarAMario(env, store, texto, ahora)) n++;
+  }
+  return n;
+}
+async function vigilarPeticion(env, store, e, ahora) {
+  if (e.canal !== "wa" || !String(e.texto ?? "").trim() || ahora - new Date(e.at) > 30 * 6e4) return 0;
+  const pide = peticionesDe(e.texto);
+  if (!pide.length) return 0;
+  const clave = `${e.canal}:${e.id}`;
+  const l2 = (await store.get("leads:index") ?? {})[clave] ?? {};
+  if (l2.personal && l2.tipoManual) return 0;
+  if (e.prev?.lastManualAt && ahora - new Date(e.prev.lastManualAt) < 15 * 6e4) return 0;
+  const nuevos = [];
+  for (const p of pide) {
+    const k = `aviso:pide:${p.id}:${clave}`;
+    const antes = await store.get(k);
+    if (antes && ahora - new Date(antes) < 6 * 36e5) continue;
+    await store.put(k, ahora.toISOString());
+    nuevos.push(p);
+  }
+  if (!nuevos.length) return 0;
+  await store.put(`aviso:pide:ultimo:${clave}`, ahora.toISOString());
+  const texto = `\u{1F514} *${nuevos.map((p) => p.titulo).join(" + ")}*
+\xAB${String(e.texto).replace(/\s+/g, " ").slice(0, 300)}\xBB
+Esto no lo puedo resolver yo: te toca a ti.
+
+${fichaCorta(clave, { nombre: e.nombre, ...l2 })}
+
+Para record\xE1rtelo: *sofia recu\xE9rdame marcarle a ${(l2.nombreCliente || e.nombre || "este cliente").split(" ")[0]} en 1 hora*`;
+  return await avisarAMario(env, store, texto, ahora) ? nuevos.length : 0;
 }
 async function avisarAsesor(env, store, cfg, e, cita, ahora, lead = {}) {
   const vinculado = env.WA_WEB?.estado?.();
@@ -6049,9 +7007,11 @@ async function avisarAsesor(env, store, cfg, e, cita, ahora, lead = {}) {
   const pago = lead.formaPago === "contado" ? "De contado" : lead.formaPago === "credito" ? `Cr\xE9dito${lead.enganche ? ` \xB7 enganche ${pesos(lead.enganche)}` : lead.enganchePct ? ` \xB7 enganche ${lead.enganchePct}%` : ""}` : "";
   const ultima = (await store.get(`inbox:c:${e.canal}:${e.id}`) ?? []).slice(-8).map((m) => `${m.dir === "in" ? nombre : cfg.asesor || "Mario"}: ${String(m.text ?? "").trim()}`).filter((x) => !x.endsWith(": ")).join("\n").slice(-900);
   const corrida = lead.mensualidad ? `Mensualidad mencionada: ${pesos(lead.mensualidad)}${lead.plazo ? ` a ${lead.plazo} meses` : ""}` : "";
-  const siguiente = cita ? "Confirmar la visita y recibirlo en agencia" : lead.quiereAsesor ? "Contactarlo y retomar la conversaci\xF3n" : "Dar seguimiento a la cotizaci\xF3n";
+  const soloDuda = !cita && !lead.quiereAsesor && lead.duda;
+  const siguiente = cita ? "Confirmar la visita y recibirlo en agencia" : soloDuda ? "Contestarle ese dato; Sof\xEDa sigue la pl\xE1tica mientras" : lead.quiereAsesor ? "Contactarlo y retomar la conversaci\xF3n" : "Dar seguimiento a la cotizaci\xF3n";
   const renglones = [
-    cita ? `\u{1F4C5} CITA \xB7 ${nombre} \xB7 ${cita.texto}` : `\u{1F525} PIDE ASESOR \xB7 ${nombre}`,
+    cita ? `\u{1F4C5} CITA \xB7 ${nombre} \xB7 ${cita.texto}` : soloDuda ? `\u2753 ${/auto a cuenta/i.test(lead.duda) ? "AUTO A CUENTA" : "TE PREGUNTA ALGO QUE NO S\xC9"} \xB7 ${nombre}
+\xAB${lead.duda}\xBB` : lead.postventa ? `\u{1F6E0}\uFE0F POSTVENTA (devoluci\xF3n, servicio o tr\xE1mite) \xB7 ${nombre} \xB7 Sof\xEDa le dijo que lo revisas y le confirmas; no le vende en este chat 12 h` : `\u{1F525} PIDE ASESOR \xB7 ${nombre}`,
     interes && `Veh\xEDculo: ${interes}${lead.precio ? ` \xB7 ${pesos(lead.precio)}` : ""}`,
     pago,
     corrida,
@@ -6072,7 +7032,7 @@ ${ultima}`,
 var SIN_IA = /* @__PURE__ */ new Set(["freno", "con-asesor", "vacio", "borrar-datos", "sin-promociones", "comando-prueba-requerido"]);
 async function pensarVenta(env, cfg, inventario, antes, msg, historial, ahora, libres = []) {
   const r = decidir({ cfg, inventario, conv: antes, msg: { ...msg, enHorario: enHorario(cfg, ahora) }, ahora, libres });
-  if (SIN_IA.has(r.motivo) || !cfg.ventas.ia || !motorIA(env)) return r;
+  if (SIN_IA.has(r.motivo) || r.motivo !== "no-entendi" || !cfg.ventas.ia || !motorIA(env)) return r;
   try {
     const h2 = await historial();
     return aplicarIA(r, await preguntarIA(env, promptIA({ cfg, inventario, historial: h2, libres })), { inventario, antes, ahora, libres, cfg, historial: h2 });
@@ -6110,35 +7070,73 @@ function leerJson(texto) {
   if (a2 < 0 || b <= a2) throw new Error("la IA no contest\xF3 en el formato esperado");
   return JSON.parse(t.slice(a2, b + 1));
 }
-async function preguntarCloudflare(env, { system, messages }) {
+var formatoDe = (esquema) => `
+
+Contesta SOLO con un objeto JSON con estas llaves: ${Object.entries(esquema.properties).map(([k, v]) => `${k} (${v.description})`).join("; ")}.`;
+async function preguntarCloudflare(env, { system, messages }, { esquema = ESQUEMA_IA, max = 800, espera = 2e4 } = {}) {
   const ai2 = env.AI?.run ? env.AI : iaPorApi({ cuenta: env.CF_ACCOUNT_ID, llave: env.CF_API_TOKEN });
   if (!ai2) throw new Error("Conecta Workers AI en M\xE1s \u2192 Conexiones.");
-  const formato = `
-
-Contesta SOLO con un objeto JSON con estas llaves: ${Object.entries(ESQUEMA_IA.properties).map(([k, v]) => `${k} (${v.description})`).join("; ")}.`;
   const llamada = ai2.run(env.CF_AI_MODEL || MODELO_GRATIS, {
-    messages: [{ role: "system", content: system + formato }, ...messages],
-    response_format: { type: "json_schema", json_schema: ESQUEMA_IA },
-    max_tokens: 800,
+    messages: [{ role: "system", content: system + formatoDe(esquema) }, ...messages],
+    response_format: { type: "json_schema", json_schema: esquema },
+    max_tokens: max,
     temperature: 0.7
   });
-  const res = await Promise.race([llamada, new Promise((_2, no2) => setTimeout(() => no2(new Error("la IA de Cloudflare tard\xF3 demasiado")), 2e4))]);
+  const res = await Promise.race([llamada, new Promise((_2, no2) => setTimeout(() => no2(new Error("la IA de Cloudflare tard\xF3 demasiado")), espera))]);
   const r = res?.response ?? res;
   return r && typeof r === "object" ? r : leerJson(r);
 }
-var motorIA = (env) => env.AI?.run || iaPorApi({ cuenta: env.CF_ACCOUNT_ID, llave: env.CF_API_TOKEN }) ? "cloudflare" : env.ANTHROPIC_API_KEY ? "claude" : null;
-async function preguntarIA(env, prompt) {
+var MODELO_LOCAL = "qwen2.5:3b";
+async function preguntarLocal(env, { system, messages }, { esquema = ESQUEMA_IA, max = 600, espera = 45e3 } = {}) {
+  const base = String(env.LOCAL_AI_URL ?? "").replace(/\/+$/, "").replace(/\/v1$/, "");
+  const control = new AbortController();
+  const limite = setTimeout(() => control.abort(), espera);
+  try {
+    const res = await fetch(`${base}/v1/chat/completions`, {
+      method: "POST",
+      signal: control.signal,
+      headers: { "content-type": "application/json", ...env.LOCAL_AI_KEY ? { authorization: `Bearer ${env.LOCAL_AI_KEY}` } : {} },
+      body: JSON.stringify({ model: env.LOCAL_AI_MODEL || MODELO_LOCAL, messages: [{ role: "system", content: system + formatoDe(esquema) }, ...messages], response_format: { type: "json_object" }, temperature: 0.5, max_tokens: max })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error?.message || data.error || `la IA local respondi\xF3 ${res.status}`);
+    return leerJson(data.choices?.[0]?.message?.content);
+  } catch (e) {
+    throw new Error(e.name === "AbortError" ? "la IA local tard\xF3 demasiado" : `IA local: ${e.message ?? e}`);
+  } finally {
+    clearTimeout(limite);
+  }
+}
+var motoresIA = (env, tarea = "chat") => {
+  const cf = (env.AI?.run || iaPorApi({ cuenta: env.CF_ACCOUNT_ID, llave: env.CF_API_TOKEN })) && "cloudflare";
+  const local3 = /^https?:\/\/\S+$/.test(String(env.LOCAL_AI_URL ?? "")) && "local";
+  return (tarea === "fondo" ? local3 ? [local3] : [cf] : [cf, local3, env.ANTHROPIC_API_KEY && "claude"]).filter(Boolean);
+};
+var motorIA = (env) => motoresIA(env)[0] ?? null;
+async function preguntarIA(env, prompt, { tarea = "chat", esquema, max } = {}) {
   if (!prompt.messages.length) throw new Error("sin mensajes del cliente");
-  const motor = motorIA(env);
-  if (motor === "claude") return preguntarClaude(env, prompt);
-  if (motor === "cloudflare") return preguntarCloudflare(env, prompt);
-  throw new Error("no hay IA conectada en el servidor");
+  const motores = motoresIA(env, tarea);
+  if (!motores.length) throw new Error("no hay IA conectada en el servidor");
+  const errores = [];
+  const opciones = { ...esquema ? { esquema } : {}, ...max ? { max } : {}, ...tarea === "fondo" ? { espera: 12e4 } : {} };
+  for (const motor of motores) {
+    try {
+      if (motor === "cloudflare") return { ...await preguntarCloudflare(env, prompt, opciones), _motor: motor };
+      if (motor === "local") return { ...await preguntarLocal(env, prompt, opciones), _motor: motor };
+      if (motor === "claude" && !esquema) return await preguntarClaude(env, prompt);
+    } catch (e) {
+      errores.push(`${motor}: ${e.message ?? e}`);
+    }
+  }
+  throw new Error(errores.join(" \xB7 "));
 }
 async function actualizarLead(store, e, cambios, ahora) {
   const leads = await store.get("leads:index") ?? {};
   const clave = `${e.canal}:${e.id}`;
   const l2 = Object.hasOwn(leads, clave) ? leads[clave] : { canal: e.canal, id: e.id, nombre: e.nombre || "", primerMensaje: String(e.texto ?? "").slice(0, 300), at: ahora.toISOString(), importado: false };
+  if (l2.calorManual && cambios.calor) cambios = { ...cambios, calor: void 0 };
   Object.assign(l2, cambios, { actualizado: ahora.toISOString() });
+  if (l2.calor === void 0) delete l2.calor;
   if (cambios.cita || cambios.quiereAsesor) {
     l2.importado = false;
     delete l2.importadoAt;
@@ -6171,6 +7169,7 @@ async function guardarInventario(store, autos) {
       color: txt(a2.color),
       transmision: txt(a2.transmision),
       descripcion: txt(a2.descripcion, 400),
+      promo: txt(a2.promo, 200),
       palabras: (Array.isArray(a2.palabras) ? a2.palabras : String(a2.palabras ?? "").split(",")).map((x) => txt(x, 40)).filter(Boolean).slice(0, 10),
       disponible: a2.disponible !== false,
       ...MEDIA_ID.test(a2.fotoId ?? "") ? { fotoId: a2.fotoId } : {}
@@ -6235,7 +7234,10 @@ async function procesarEventos(body, env, store, ahora, base, { autoResponder = 
     if (!r || propio) return;
     if (!r.prev && !pruebaLocal) await addLead(store, canal, peer, nombre, msg);
     const clave = `${canal}:${peer}`;
-    if (!contestable || !autoResponder || contestados.has(clave)) return;
+    if (autoResponder && !pruebaLocal) await vigilarPeticion(env, store, { canal, id: peer, nombre, texto: msg.text, at: msg.at, prev: r.prev }, ahora).catch((err) => console.warn("Vigilante:", err.message));
+    const telefonoPrueba = String(cfg.ventas.telefonoPrueba ?? "").replace(/\D/g, "");
+    const coincidePrueba = cfg.ventas.modoRespuesta !== "prueba" || canal === "wa" && telefonoPrueba.length >= 10 && String(peer).replace(/\D/g, "") === telefonoPrueba;
+    if (!contestable || !autoResponder || !coincidePrueba || contestados.has(clave)) return;
     try {
       const e = { canal, id: peer, nombre, texto: msg.text, at: msg.at, primero: !r.prev, prev: r.prev, pruebaLocal };
       if (await (cfg.ventas.activo ? responderVentas(env, store, cfg, e, ahora, base) : responderSolo(env, store, cfg, e, ahora))) contestados.add(clave);
@@ -6416,12 +7418,14 @@ async function sendMessage(env, store, b, { ahora = /* @__PURE__ */ new Date(), 
   if (env.WA_WEB?.enviar) {
     if (b.template) throw new Error("Las plantillas de Meta requieren la API oficial.");
     let media;
-    if (b.imageId) {
-      const foto = MEDIA_ID.test(String(b.imageId)) ? await store.get(`media:${b.imageId}`) : null;
-      if (!foto?.datos || !FOTOS.includes(foto.mime) || foto.datos.length > 7e6) throw new Error("No encontr\xE9 una foto v\xE1lida del inventario.");
-      media = { mime: foto.mime, datos: foto.datos };
+    const imageId = b.imageId || String(b.image ?? "").match(/\/media\/([\w-]+)$/)?.[1];
+    if (imageId) {
+      const foto = MEDIA_ID.test(String(imageId)) ? await store.get(`media:${imageId}`) : null;
+      if (!foto?.datos || !FOTOS.includes(foto.mime) || foto.datos.length > 7e6) {
+        if (b.imageId) throw new Error("No encontr\xE9 una foto v\xE1lida del inventario.");
+      } else media = { mime: foto.mime, datos: foto.datos };
     }
-    const id2 = await env.WA_WEB.enviar({ ...b, media });
+    const id2 = await env.WA_WEB.enviar({ ...b, ...media || imageId ? { image: void 0 } : {}, media });
     await addMessage(store, "wa", String(b.to), "", { id: id2, dir: "out", type: media ? "image" : "text", text: b.text || "", at: at2, status: "sent", ...media ? { media: { mime: media.mime } } : {}, ...auto }, autoKey, indice);
     return { id: id2 };
   }
@@ -6591,6 +7595,7 @@ async function publicarProgramada(env, store, x, base, ahora) {
 }
 async function recordarCitas(env, store, ahora) {
   if (!(env.WA_WEB?.estado?.().ok || waReady(env))) return 0;
+  if (env.WA_WEB?.estado?.().ok) await confirmarCitasDeManana(env, store, ahora);
   const citas = await store.get("agenda:citas") ?? [];
   const dentroDe = ahora.getTime() + 60 * 60 * 1e3;
   const listas = citas.filter((c) => c.estado === "apartada" && c.canal === "wa" && !c.recordatorioEnviadoAt && !c.recordatorioBloqueado && (c.recordatorioIntentos ?? 0) < 3 && (!c.recordatorioIntentoAt || ahora - new Date(c.recordatorioIntentoAt) >= 5 * 60 * 1e3) && new Date(c.id) > ahora && new Date(c.id) <= dentroDe);
@@ -6607,9 +7612,8 @@ async function recordarCitas(env, store, ahora) {
       await store.put("agenda:citas", citas);
       continue;
     }
-    const fecha = new Intl.DateTimeFormat("es-MX", { timeZone: cfg.zonaHoraria, weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" }).format(new Date(cita.id));
-    const nombre = String(cita.nombre || "").trim().split(/\s+/)[0];
-    const texto = `Hola${nombre ? ` ${nombre}` : ""}, soy ${cfg.asesor || "Mario Abarca"}. Te confirmo nuestra cita para el ${fecha} en ${cfg.agencia || cfg.marca || "Honda"}. \xBFSigue en pie?`;
+    const nombre = primerNombre(cita.nombre);
+    const texto = `Hola${nombre ? ` ${nombre}` : ""}, te esperamos hoy ${horaDeCita(cfg, cita.id)} en ${cfg.agencia || cfg.marca || "Honda"}. Al llegar, pregunta en recepci\xF3n por tu cita \u{1F44B}`;
     try {
       await sendMessage(env, store, { channel: "wa", to: cita.cliente, text: texto }, { ahora, autoKey: "cita:recordatorio" });
       cita.recordatorioEnviadoAt = ahora.toISOString();
@@ -6622,10 +7626,505 @@ async function recordarCitas(env, store, ahora) {
   }
   return enviadas;
 }
+function relojLocal(cfg, fecha) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: cfg.zonaHoraria, weekday: "short", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(fecha).map((x) => [x.type, x.value]));
+  return { dia: DIAS2[p.weekday], fecha: `${p.year}-${p.month}-${p.day}`, min: Number(p.hour) * 60 + Number(p.minute) };
+}
+function horaDeCita(cfg, iso) {
+  const { min } = relojLocal(cfg, new Date(iso));
+  const h24 = Math.floor(min / 60), h12 = h24 % 12 || 12, m = min % 60;
+  return `${h12 === 1 ? "a la" : "a las"} ${h12}${m ? `:${String(m).padStart(2, "0")}` : ""} ${h24 < 12 ? "am" : "pm"}`;
+}
+function numeroDeMario(env) {
+  const n = String(env.ASESOR_WHATSAPP || env.WA_WEB?.estado?.().phone || "").replace(/\D/g, "");
+  return n.length === 10 ? `52${n}` : n;
+}
+function horaDeEscribir(cfg, ahora) {
+  const l2 = relojLocal(cfg, ahora);
+  return cfg.horario.dias.includes(l2.dia) && l2.min >= 10 * 60 && l2.min < 19 * 60;
+}
+var conArticulo = (interes) => {
+  const m = String(interes ?? "").replace(/^honda\s+/i, "").replace(/\s+(19|20)\d{2}$/, "").trim();
+  if (!m) return { de: "tu pr\xF3ximo Honda", lo: "lo" };
+  const fem = /^(hr-?v|br-?v|cr-?v|pilot|odyssey)\b/i.test(m);
+  return { de: `${fem ? "la" : "el"} ${m}`, lo: fem ? "la" : "lo" };
+};
+async function confirmarCitasDeManana(env, store, ahora) {
+  const cfg = await leerConfig(store);
+  const l2 = relojLocal(cfg, ahora);
+  if (l2.min < 10 * 60 || l2.min >= 20 * 60) return 0;
+  const manana = relojLocal(cfg, new Date(ahora.getTime() + 24 * 36e5)).fecha;
+  const citas = await store.get("agenda:citas") ?? [];
+  const cita = citas.find((c) => c.estado === "apartada" && c.canal === "wa" && !c.confirmacionAt && relojLocal(cfg, new Date(c.id)).fecha === manana && ahora - new Date(c.creada ?? 0) > 3 * 36e5);
+  if (!cita) return 0;
+  cita.confirmacionAt = ahora.toISOString();
+  await store.put("agenda:citas", citas);
+  const nombre = primerNombre(cita.nombre);
+  const { de: de2 } = conArticulo(cita.interes);
+  const texto = `\xA1Hola${nombre ? ` ${nombre}` : ""}! Te escribo para confirmar tu cita de ma\xF1ana ${horaDeCita(cfg, cita.id)}${cita.interes ? ` para que veas ${de2}` : ""}. \xBFSigue en pie? \u{1F64C}`;
+  try {
+    await sendMessage(env, store, { channel: "wa", to: cita.cliente, text: texto }, { ahora, autoKey: "cita:confirmar" });
+    return 1;
+  } catch (e) {
+    await anotarError(store, { canal: "wa", id: cita.cliente }, `Confirmaci\xF3n de cita: ${e.message ?? e}`, ahora);
+    return 0;
+  }
+}
+async function darSeguimiento(env, store, cfg, ahora) {
+  if (cfg.ventas.seguimiento === false || !cfg.activo || !cfg.ventas.activo || !horaDeEscribir(cfg, ahora)) return 0;
+  const hoy = relojLocal(cfg, ahora).fecha;
+  const conteo = await store.get("seguimiento:conteo") ?? {};
+  if ((conteo[hoy] ?? 0) >= 25) return 0;
+  const leads = await store.get("leads:index") ?? {};
+  const index = await store.get("inbox:index") ?? {};
+  const DIA3 = 24 * 36e5;
+  const conCita = new Set((await store.get("agenda:citas") ?? []).filter((c) => c.estado !== "cancelada" && new Date(c.id) > ahora - 7 * DIA3).map((c) => `${c.canal || "wa"}:${c.cliente}`));
+  const toca = Object.entries(leads).find(([clave2, l3]) => {
+    const conv = index[clave2];
+    const etapa2 = l3.seguimientos ?? 0;
+    if (!clave2.startsWith("wa:") || !conv || etapa2 >= 2 || l3.postventa || l3.noPromociones || l3.pideBorrar || l3.quiereAsesor) return false;
+    if (["cerrado", "perdido"].includes(l3.calor) || !(l3.interes || ["tibio", "caliente"].includes(l3.calor)) || conCita.has(clave2)) return false;
+    if (conv.lastDir !== "out" || !conv.lastInAt || ahora - new Date(conv.lastInAt) > 14 * DIA3) return false;
+    if (conv.lastManualAt && new Date(conv.lastManualAt) >= new Date(conv.lastInAt)) return false;
+    if (conv.venta?.silencioHasta && new Date(conv.venta.silencioHasta) > ahora) return false;
+    if (etapa2 === 0) return ahora - new Date(conv.lastAt) >= 20 * 36e5;
+    return ahora - new Date(l3.seguimientoAt ?? 0) >= 3 * DIA3 && new Date(conv.lastAt) <= new Date(new Date(l3.seguimientoAt).getTime() + 6e4);
+  });
+  if (!toca) return 0;
+  const [clave, l2] = toca;
+  const etapa = (l2.seguimientos ?? 0) + 1;
+  leads[clave] = { ...l2, seguimientos: etapa, seguimientoAt: ahora.toISOString() };
+  await store.put("leads:index", leads);
+  await store.put("seguimiento:conteo", Object.fromEntries([...Object.entries(conteo).filter(([f]) => f >= relojLocal(cfg, new Date(ahora.getTime() - 7 * DIA3)).fecha), [hoy, (conteo[hoy] ?? 0) + 1]]));
+  const nombre = primerNombre(l2.nombreCliente || l2.nombre || index[clave]?.name);
+  const hola = `Hola${nombre ? ` ${nombre}` : ""}`;
+  const { de: de2, lo: lo2 } = conArticulo(l2.interes);
+  const opciones = etapa === 1 ? [
+    `\xA1${hola}! \xBFPudiste ver lo de ${de2}? Si quieres te armo la corrida o te aparto un horario para que ${lo2} manejes, sin compromiso.`,
+    `${hola}, \xBFc\xF3mo vas? Me qued\xE9 pendiente de ${de2}. \xBFTe paso la corrida o prefieres venir a ver${lo2}?`
+  ] : [`${hola}, no te quiero molestar \u{1F642} Sigo a tus \xF3rdenes con ${de2}; esta semana te puedo armar algo a tu medida. Si ya no te interesa, d\xEDmelo y no te escribo m\xE1s.`];
+  const texto = opciones[huella(clave).charCodeAt(0) % opciones.length];
+  try {
+    await sendMessage(env, store, { channel: "wa", to: l2.id, text: texto }, { ahora, autoKey: `seguimiento:${etapa}` });
+    return 1;
+  } catch (e) {
+    await anotarError(store, { canal: "wa", id: l2.id }, `Seguimiento: ${e.message ?? e}`, ahora);
+    return 0;
+  }
+}
+async function resumenDelDia(env, store, cfg, ahora, ahoraMismo = false) {
+  const l2 = relojLocal(cfg, ahora);
+  if (!ahoraMismo) {
+    if (cfg.ventas.resumenDiario === false || !cfg.horario.dias.includes(l2.dia) || l2.min < 9 * 60 || l2.min >= 12 * 60) return false;
+    if (await store.get("resumen:enviado") === l2.fecha) return false;
+  }
+  const mario = numeroDeMario(env);
+  if (!mario) return false;
+  if (!ahoraMismo) await store.put("resumen:enviado", l2.fecha);
+  const DIA3 = 24 * 36e5;
+  const leads = await store.get("leads:index") ?? {};
+  const index = await store.get("inbox:index") ?? {};
+  const nombreDe = (clave) => {
+    const x = leads[clave] ?? {};
+    return x.nombreCliente || x.nombre || index[clave]?.name || `\u2026${clave.slice(-4)}`;
+  };
+  const citas = (await store.get("agenda:citas") ?? []).filter((c) => c.estado === "apartada" && relojLocal(cfg, new Date(c.id)).fecha === l2.fecha).sort((a2, b) => a2.id.localeCompare(b.id));
+  const esperan = Object.entries(index).filter(([k, c]) => leads[k] && !leads[k].postventa && c.lastDir === "in" && ahora - new Date(c.lastAt) < 7 * DIA3).map(([k]) => k);
+  const calientes = Object.entries(leads).filter(([k, x]) => x.calor === "caliente" && ahora - new Date(x.actualizado ?? x.at ?? 0) < 14 * DIA3).map(([k]) => k);
+  const postventa = Object.entries(leads).filter(([k, x]) => x.postventa && index[k]?.lastDir === "in" && ahora - new Date(index[k].lastAt) < 3 * DIA3).map(([k]) => k);
+  const ayer = relojLocal(cfg, new Date(ahora.getTime() - DIA3)).fecha;
+  const seguidos = (await store.get("seguimiento:conteo") ?? {})[ayer] ?? 0;
+  const nombres = (claves) => claves.slice(0, 6).map(nombreDe).join(", ") + (claves.length > 6 ? ` y ${claves.length - 6} m\xE1s` : "");
+  const texto = [
+    `\u2600\uFE0F Buenos d\xEDas, ${primerNombre(cfg.asesor) || "Mario"}. As\xED va tu d\xEDa:`,
+    citas.length ? `\u{1F4C5} Citas hoy (${citas.length}):
+${citas.map((c) => `\u2022 ${horaDeCita(cfg, c.id).replace(/^a las? /, "")} \xB7 ${c.nombre || nombreDe(`wa:${c.cliente}`)}${c.interes ? ` (${c.interes.replace(/^Honda\s+/i, "")})` : ""}`).join("\n")}` : "\u{1F4C5} Hoy no hay citas agendadas.",
+    esperan.length ? `\u{1F4AC} Esperan respuesta (${esperan.length}): ${nombres(esperan)}` : "",
+    postventa.length ? `\u{1F6E0}\uFE0F Postventa por atender (${postventa.length}): ${nombres(postventa)}` : "",
+    calientes.length ? `\u{1F525} Calientes (${calientes.length}): ${nombres(calientes)}` : "",
+    seguidos ? `\u{1F501} Ayer le di seguimiento a ${seguidos} cliente${seguidos === 1 ? "" : "s"} que se hab\xEDan quedado callados.` : "",
+    "Todo lo ves en Sof\xEDa Web."
+  ].filter(Boolean).join("\n\n");
+  try {
+    await sendMessage(env, store, { channel: "wa", to: mario, text: texto }, { ahora });
+    return true;
+  } catch (e) {
+    await anotarError(store, { canal: "wa", id: "resumen" }, `Resumen del d\xEDa: ${e.message ?? e}`, ahora);
+    return false;
+  }
+}
+var ESQUEMA_FONDO = {
+  type: "object",
+  properties: {
+    tipo: { type: "string", description: "cliente (quiere comprar o cotizar un auto), postventa (ya compr\xF3: tr\xE1mite, entrega, placas, devoluci\xF3n, servicio), personal (amigo, familia, compa\xF1ero de trabajo) u otro (proveedor, publicidad, no se sabe)" },
+    nombre: { type: "string", description: "nombre del contacto si lo dijo o se lo dijeron en el chat; vac\xEDo si no" },
+    modelo: { type: "string", description: "auto que le interesa (ej. CR-V, City); vac\xEDo si no" },
+    forma_pago: { type: "string", description: "contado, credito o vac\xEDo" },
+    calor: { type: "string", description: "frio, tibio o caliente: qu\xE9 tan cerca est\xE1 de comprar" },
+    resumen: { type: "string", description: "1 o 2 frases para Mario: qu\xE9 busca y en qu\xE9 qued\xF3 la pl\xE1tica" },
+    siguiente: { type: "string", description: "lo que Mario debe hacer ahora, en una frase corta; vac\xEDo si nada" }
+  },
+  required: ["tipo", "nombre", "modelo", "forma_pago", "calor", "resumen", "siguiente"],
+  additionalProperties: false
+};
+var FONDO_TOPE_CLOUDFLARE = 40;
+var fondoOcupado = false;
+function paresDeMario(msgs) {
+  const pares = [];
+  for (let i = 1; i < msgs.length; i++) {
+    const m = msgs[i], antes = msgs[i - 1];
+    if (m.dir === "out" && !m.auto && antes.dir === "in" && String(m.text ?? "").trim().length >= 8 && String(antes.text ?? "").trim()) {
+      pares.push(`Cliente: ${String(antes.text).replace(/\s+/g, " ").slice(0, 140)} \u2192 Mario: ${String(m.text).replace(/\s+/g, " ").slice(0, 220)}`);
+    }
+  }
+  return pares;
+}
+function tipoConReglas(tipo, msgs) {
+  const sa3 = (s) => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const todo = sa3(msgs.map((m) => m.text).join(" "));
+  const anuncio = msgs.some((m) => m.dir === "in" && /quiero mas informacion/.test(sa3(m.text)));
+  if (tipo === "postventa" && !TRAMITE_EN_CHAT.test(todo)) return anuncio || VENTA_EN_CHAT.test(todo) ? "cliente" : "otro";
+  if (anuncio && (tipo === "personal" || tipo === "otro")) return "cliente";
+  return tipo;
+}
+async function corregirTiposViejos(store) {
+  if (await store.get("fondo:tiposV1") === true) return 0;
+  const todos = await store.get("leads:index") ?? {};
+  let n = 0;
+  for (const [clave, l2] of Object.entries(todos)) {
+    if (l2.tipoManual || !l2.fondoMotor || l2.fondoMotor === "mario") continue;
+    const msgs = (await store.get(`inbox:c:${clave}`) ?? []).filter((m) => String(m.text ?? "").trim());
+    const nuevo = tipoConReglas(l2.tipo, msgs);
+    if (nuevo === l2.tipo) continue;
+    l2.tipo = nuevo;
+    l2.personal = nuevo === "personal";
+    l2.postventa = nuevo === "postventa";
+    n++;
+  }
+  await store.put("leads:index", todos);
+  await store.put("fondo:tiposV1", true);
+  if (n) console.log(`Fondo: ${n} fichas corregidas con las reglas (la IA chica las hab\xEDa clasificado mal).`);
+  return n;
+}
+async function revisarChat(env, store, cfg, clave, c) {
+  const msgs = (await store.get(`inbox:c:${clave}`) ?? []).filter((m) => String(m.text ?? "").trim());
+  const ultimos = msgs.slice(-24);
+  const quien = (m) => m.dir === "in" ? "Contacto" : m.auto ? "Sof\xEDa (asistente de Mario)" : "Mario";
+  const charla = ultimos.map((m) => `${quien(m)}: ${String(m.text).replace(/\s+/g, " ").slice(0, 300)}`).join("\n").slice(-5e3);
+  let r = null;
+  if (charla) {
+    r = await preguntarIA(env, {
+      system: `Eres el asistente de ${cfg.asesor || "Mario Abarca"}, asesor de ventas de ${cfg.marca || "Honda"} en Monterrey. Lees un chat de su WhatsApp y llenas la ficha del contacto. S\xE9 preciso: si no est\xE1 en el chat, d\xE9jalo vac\xEDo. No inventes nombres, modelos ni cifras.`,
+      messages: [{ role: "user", content: `Contacto en la agenda: ${c.name || "(sin nombre)"}
+
+Chat:
+${charla}` }]
+    }, { tarea: "fondo", esquema: ESQUEMA_FONDO, max: 400 }).catch((e) => {
+      console.warn(`Fondo (${clave.slice(-4)}): ${e.message}`);
+      return null;
+    });
+  }
+  const todos = await store.get("leads:index") ?? {};
+  const l2 = todos[clave] ?? { canal: "wa", id: clave.slice(3), nombre: c.name || "", primerMensaje: String(msgs.find((m) => m.dir === "in")?.text ?? "").slice(0, 300), at: c.lastAt, importado: false };
+  l2.fondoAt = c.lastAt;
+  if (r) {
+    const tipo = l2.tipoManual ? l2.tipo : tipoConReglas(["cliente", "postventa", "personal", "otro"].includes(r.tipo) ? r.tipo : "otro", msgs);
+    if (!l2.tipoManual) {
+      l2.tipo = tipo;
+      l2.personal = tipo === "personal";
+      if (tipo === "postventa") l2.postventa = true;
+      l2.fondoMotor = r._motor;
+    }
+    if (r.resumen?.trim()) l2.resumen = r.resumen.trim().slice(0, 400);
+    if (r.siguiente?.trim()) l2.siguiente = r.siguiente.trim().slice(0, 160);
+    else delete l2.siguiente;
+    if (r.nombre?.trim() && !l2.nombreCliente && r.nombre.trim().length <= 40) l2.nombreCliente = r.nombre.trim();
+    if (r.modelo?.trim() && !l2.interes) l2.interes = `${cfg.marca || "Honda"} ${r.modelo.trim().slice(0, 40)}`.replace(/^(\w+) \1 /i, "$1 ");
+    if (["contado", "credito"].includes(r.forma_pago) && !l2.formaPago) l2.formaPago = r.forma_pago;
+    if (["frio", "tibio", "caliente"].includes(r.calor) && !l2.calorManual && tipo === "cliente") l2.calor = r.calor;
+  }
+  todos[clave] = l2;
+  await store.put("leads:index", todos);
+  const pares = paresDeMario(msgs.slice(-60));
+  if (pares.length && !l2.personal) {
+    const cfgActual = await leerConfig(store);
+    const deChats = [.../* @__PURE__ */ new Set([...pares.reverse(), ...cfgActual.estilo?.deChats ?? []])].slice(0, 40);
+    await store.put("agente:config", normalizarConfig({ ...cfgActual, estilo: { ...cfgActual.estilo, deChats } }));
+  }
+  return { l: l2, r, msgs };
+}
+async function trabajoDeFondo(env, store, ahora = /* @__PURE__ */ new Date(), { max = 1 } = {}) {
+  if (fondoOcupado) return { revisados: 0 };
+  await corregirTiposViejos(store);
+  const cfg = await leerConfig(store);
+  const motores = motoresIA(env, "fondo");
+  if (!cfg.ventas.ia || !motores.length) return { revisados: 0 };
+  const dia = ahora.toISOString().slice(0, 10);
+  const conteo = await store.get("fondo:conteo") ?? {};
+  const usados = conteo.dia === dia ? conteo.n : 0;
+  if (motores[0] === "cloudflare" && usados >= FONDO_TOPE_CLOUDFLARE) return { revisados: 0 };
+  const index = await store.get("inbox:index") ?? {};
+  const leads = await store.get("leads:index") ?? {};
+  const limite = ahora.getTime() - 30 * 864e5;
+  const tocan = Object.entries(index).filter(([k, c]) => k.startsWith("wa:") && Date.parse(c.lastAt) >= limite && (!leads[k]?.fondoAt || leads[k].fondoAt < c.lastAt)).sort((a2, b) => String(b[1].lastAt).localeCompare(String(a2[1].lastAt))).slice(0, motores[0] === "local" ? Math.max(max, 3) : max);
+  if (!tocan.length) return { revisados: 0 };
+  fondoOcupado = true;
+  let revisados = 0;
+  try {
+    for (const [clave, c] of tocan) {
+      const { r } = await revisarChat(env, store, cfg, clave, c);
+      if (r) revisados++;
+    }
+  } finally {
+    fondoOcupado = false;
+  }
+  if (revisados) await store.put("fondo:conteo", { dia, n: usados + revisados });
+  return { revisados };
+}
+var MESES_ES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+var ALIAS_ETIQUETAS = {
+  "no leido": ["no leidos", "sin leer", "nuevo mensaje", "mensajes nuevos"],
+  "cr v": ["crv"],
+  "hr v": ["hrv"],
+  "br v": ["brv"],
+  "postventa": ["post venta", "servicio", "tramite"],
+  "caliente": ["interes caliente", "prioridad"],
+  "cita": ["cita agendada", "visita"],
+  ...Object.fromEntries(MESES_ES.map((m) => [m.toLowerCase(), [m.slice(0, 3).toLowerCase(), `${m.toLowerCase()} 2026`, `leads ${m.toLowerCase()}`, `clientes ${m.toLowerCase()}`]]))
+};
+async function planDeEtiquetas(store, cfg, ahora = /* @__PURE__ */ new Date()) {
+  const [leads, index, citas] = await Promise.all([store.get("leads:index"), store.get("inbox:index"), store.get("agenda:citas")]);
+  const conCita = new Set((citas ?? []).filter((x) => x.estado !== "cancelada" && Date.parse(x.id) > ahora.getTime() - 864e5).map((x) => `${x.canal || "wa"}:${x.cliente}`));
+  const mesDe = (iso) => {
+    const n = Number(new Intl.DateTimeFormat("en-US", { timeZone: cfg.zonaHoraria || "America/Monterrey", month: "numeric" }).format(new Date(iso)));
+    return MESES_ES[n - 1];
+  };
+  const plan = [];
+  for (const [clave, c] of Object.entries(index ?? {})) {
+    if (!clave.startsWith("wa:")) continue;
+    const l2 = leads?.[clave] ?? {};
+    if (l2.personal || l2.tipo === "personal" || l2.tipo === "otro") continue;
+    const msgs = await store.get(`inbox:c:${clave}`) ?? [];
+    const primero = [l2.at, msgs[0]?.at].filter(Boolean).sort()[0];
+    const modelo = modeloEn(l2.interes || "") || modeloEn(msgs.filter((m) => m.dir === "in").map((m) => m.text).join(" "));
+    const etiquetas = [
+      primero && mesDe(primero),
+      modelo,
+      (l2.postventa || l2.tipo === "postventa") && "Postventa",
+      !l2.postventa && l2.calor === "caliente" && "Caliente",
+      conCita.has(clave) && "Cita"
+    ].filter(Boolean);
+    if (etiquetas.length) plan.push({ to: clave.slice(3), etiquetas });
+  }
+  return plan;
+}
+var DIFUSION_TOPE_DIA = 200;
+var DIFUSION_POR_MINUTO = 3;
+var DIFUSION_MAX = 500;
+var difundiendo = false;
+async function audienciaDifusion(store, cfg, filtros = {}, ahora = /* @__PURE__ */ new Date(), { propio = "" } = {}) {
+  const [leads, index, recientes] = await Promise.all([store.get("leads:index"), store.get("inbox:index"), store.get("difusion:recientes")]);
+  const tz = cfg.zonaHoraria || "America/Monterrey";
+  const mesDe = (iso) => Number(new Intl.DateTimeFormat("en-US", { timeZone: tz, month: "numeric" }).format(new Date(iso)));
+  const dias = (iso) => (ahora - new Date(iso)) / DIA_MS;
+  const out = [];
+  for (const [clave, c] of Object.entries(index ?? {})) {
+    if (!clave.startsWith("wa:") || clave.endsWith(":0") || propio && clave.endsWith(propio.slice(-10))) continue;
+    const l2 = leads?.[clave] ?? {};
+    if (l2.personal || l2.tipo === "personal" || l2.tipo === "otro" || l2.noPromociones || l2.pideBorrar || ["cerrado", "perdido"].includes(l2.calor)) continue;
+    if (!filtros.postventa && (l2.postventa || l2.tipo === "postventa")) continue;
+    if (recientes?.[clave] && dias(recientes[clave]) < 3) continue;
+    const msgs = filtros.mes || filtros.modelo ? await store.get(`inbox:c:${clave}`) ?? [] : [];
+    const primero = [l2.at, msgs[0]?.at, c.lastAt].filter(Boolean).sort()[0];
+    if (filtros.mes && (!primero || mesDe(primero) !== Number(filtros.mes))) continue;
+    const modelo = modeloEn(l2.interes || "") || (msgs.length ? modeloEn(msgs.filter((m) => m.dir === "in").map((m) => m.text).join(" ")) : null);
+    if (filtros.modelo && modelo !== filtros.modelo) continue;
+    const calor = l2.calor || "frio";
+    if (filtros.calor && calor !== filtros.calor) continue;
+    if (filtros.situacion === "no-contestaron" && !(c.lastDir === "out" && dias(c.lastAt) > 2)) continue;
+    if (filtros.situacion === "esperan" && c.lastDir !== "in") continue;
+    if (Number(filtros.diasSinHablar) > 0 && dias(c.lastAt) < Number(filtros.diasSinHablar)) continue;
+    out.push({ clave, id: clave.slice(3), nombre: l2.nombreCliente || c.name || l2.nombre || "", modelo, calor, mes: primero ? mesDe(primero) : null, ultimo: c.lastAt });
+  }
+  return out.sort((a2, b) => String(b.ultimo).localeCompare(String(a2.ultimo)));
+}
+var resumenDifusion = (d) => d && { id: d.id, mensaje: d.mensaje, estado: d.estado, total: d.pendientes.length + d.enviados.length + d.fallidos.length, enviados: d.enviados.length, fallidos: d.fallidos.length, creada: d.creada, hoy: d.hoy ?? 0, tope: DIFUSION_TOPE_DIA };
+async function difundirUnos(env, store, ahora = /* @__PURE__ */ new Date()) {
+  if (difundiendo) return 0;
+  let d = await store.get("difusion:actual");
+  if (!d || d.estado !== "enviando" || !env.WA_WEB?.estado?.().ok) return 0;
+  const cfg = await leerConfig(store);
+  if (!horaDeEscribir(cfg, ahora)) return 0;
+  const hoy = relojLocal(cfg, ahora).fecha;
+  difundiendo = true;
+  let n = 0;
+  try {
+    for (let i = 0; i < DIFUSION_POR_MINUTO; i++) {
+      d = await store.get("difusion:actual");
+      if (!d || d.estado !== "enviando") break;
+      if (d.dia !== hoy) Object.assign(d, { dia: hoy, hoy: 0 });
+      if (d.hoy >= DIFUSION_TOPE_DIA) break;
+      const sig = d.pendientes.shift();
+      if (!sig) {
+        d.estado = "terminada";
+        d.terminada = ahora.toISOString();
+        const hist = await store.get("difusion:historial") ?? [];
+        await store.put("difusion:historial", [{ id: d.id, mensaje: d.mensaje, total: d.enviados.length + d.fallidos.length, enviados: d.enviados.length, fallidos: d.fallidos.length, creada: d.creada, terminada: d.terminada }, ...hist].slice(0, 50));
+        await store.put("difusion:actual", d);
+        await avisarAMario(env, store, `\u{1F4E3} Difusi\xF3n terminada: le lleg\xF3 a ${d.enviados.length}${d.fallidos.length ? ` (${d.fallidos.length} no se pudieron)` : ""}.`, ahora);
+        break;
+      }
+      const l2 = (await store.get("leads:index") ?? {})[sig.clave] ?? {};
+      if (l2.noPromociones || l2.pideBorrar || l2.personal) {
+        await store.put("difusion:actual", d);
+        continue;
+      }
+      d.hoy += 1;
+      await store.put("difusion:actual", d);
+      try {
+        await sendMessage(env, store, { channel: "wa", to: sig.id, text: mensajePara(d.mensaje, sig) }, { ahora, autoKey: `difusion:${d.id}` });
+        d.enviados.push(sig.clave);
+        const rec = await store.get("difusion:recientes") ?? {};
+        rec[sig.clave] = ahora.toISOString();
+        await store.put("difusion:recientes", rec);
+        n++;
+      } catch (err) {
+        d.fallidos.push(sig.clave);
+        console.warn(`Difusi\xF3n (\u2026${sig.id.slice(-4)}): ${err.message ?? err}`);
+      }
+      await store.put("difusion:actual", d);
+      if (i < DIFUSION_POR_MINUTO - 1 && !env.SIN_ESPERA) await new Promise((r) => setTimeout(r, 12e3 + Math.random() * 6e3));
+    }
+  } finally {
+    difundiendo = false;
+  }
+  return n;
+}
+var VENTA_EN_CHAT = /\b(city|civic|accord|hr-?v|br-?v|cr-?v|pilot|odyssey|precio|cuanto|credito|financ\w*|enganche|mensualidad\w*|cotiz\w*|informacion|info|auto|carro|camioneta|prueba de manejo|a cuenta|contado|bono|promo\w*)\b/;
+var TRAMITE_EN_CHAT = /\b(devoluci\w*|reembolso|placas|factura|ya lo compre|ya la compre|me lo entregaron|me la entregaron|entrega de mi|tramite|gestor)\b/;
+var reviviendo = false;
+async function candidatosRevivir(store, ahora = /* @__PURE__ */ new Date()) {
+  const [leads, index, citas] = await Promise.all([store.get("leads:index"), store.get("inbox:index"), store.get("agenda:citas")]);
+  const estado = await store.get("revivir:estado") ?? {};
+  const hechos = /* @__PURE__ */ new Set([...estado.enviados ?? [], ...estado.saltados ?? []]);
+  const conCita = new Set((citas ?? []).filter((x) => x.estado !== "cancelada" && Date.parse(x.id) > ahora.getTime() - 7 * 864e5).map((x) => `${x.canal || "wa"}:${x.cliente}`));
+  const sa3 = (s) => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const lista = [];
+  for (const [clave, c] of Object.entries(index ?? {})) {
+    const l2 = leads?.[clave] ?? {};
+    if (!clave.startsWith("wa:") || hechos.has(clave) || conCita.has(clave)) continue;
+    if (l2.personal || ["personal", "postventa", "otro"].includes(l2.tipo) || l2.postventa || l2.noPromociones || l2.pideBorrar || ["cerrado", "perdido"].includes(l2.calor)) continue;
+    if (l2.revividoAt && ahora - new Date(l2.revividoAt) < 14 * 864e5) continue;
+    const dias = (ahora - new Date(c.lastAt)) / 864e5;
+    if (dias < 2 || dias > 90) continue;
+    const msgs = await store.get(`inbox:c:${clave}`) ?? [];
+    const suyo = sa3(msgs.filter((m) => m.dir === "in").map((m) => m.text).join(" "));
+    const deMario = sa3(msgs.filter((m) => m.dir === "out").map((m) => m.text).join(" "));
+    if (TRAMITE_EN_CHAT.test(suyo)) continue;
+    if (!(l2.tipo === "cliente" || VENTA_EN_CHAT.test(suyo) || /\b(honda|corrida|enganche|cotizacion|prueba de manejo|bono)\b/.test(deMario))) continue;
+    const modelo = modeloEn(l2.interes || "") || modeloEn(suyo) || modeloEn(deMario) || "";
+    lista.push({ clave, id: clave.slice(3), nombre: l2.nombreCliente || c.name || l2.nombre || "", modelo, dias: Math.round(dias), esperaba: c.lastDir === "in", clasificado: Boolean(l2.fondoMotor) });
+  }
+  return lista.sort((a2, b) => Number(b.esperaba) - Number(a2.esperaba) || a2.dias - b.dias);
+}
+function mensajeRevivir(d, s1, s2, auto, i) {
+  const pila = primerNombre(d.nombre);
+  const n = /\p{L}{2,}/u.test(pila ?? "") && !/\d/.test(pila) ? pila : "";
+  const { de: de2, lo: lo2 } = conArticulo(d.modelo);
+  const promo = auto?.promo ? ` Este mes ${de2} trae ${auto.promo.replace(/\.$/, "")}.` : "";
+  if (d.esperaba) {
+    return [
+      `Hola${n ? ` ${n}` : ""}, gracias por tu paciencia. Te escribo de Honda para dar seguimiento a tu inter\xE9s en ${de2}.${promo} \xBFTe queda ${s1} o ${s2} para conocerlo y revisar una corrida?`,
+      `Hola${n ? ` ${n}` : ""}, retomo nuestra conversaci\xF3n sobre ${de2}.${promo} Puedo recibirte ${s1} o ${s2} para que lo veas y revisemos opciones. \xBFQu\xE9 horario te acomoda?`
+    ][i % 2];
+  }
+  const v = [
+    `Hola${n ? ` ${n}` : ""}, \xBFsigues buscando ${de2}?${promo} Si te sirve, podemos agendar una prueba de manejo ${s1} o ${s2} y revisar una corrida a tu medida. \xBFCu\xE1l horario prefieres?`,
+    `Hola${n ? ` ${n}` : ""}, doy seguimiento a tu inter\xE9s en ${de2}.${promo} \xBFTe gustar\xEDa verlo y manejarlo? Tengo disponibilidad ${s1} o ${s2}.`,
+    `Hola${n ? ` ${n}` : ""}, \xBFc\xF3mo va tu b\xFAsqueda de ${de2}?${promo} Si a\xFAn te interesa, te puedo recibir ${s1} o ${s2} para revisar opciones y hacer una prueba de manejo.`
+  ];
+  return v[i % v.length];
+}
+function dosHorarios(libres, ahora, i) {
+  const desde = libres.filter((x) => Date.parse(x.id) - ahora.getTime() > 12 * 36e5);
+  if (desde.length < 2) return null;
+  const a2 = desde[i * 3 % Math.min(desde.length, 12)];
+  const b = desde.find((x) => x.fecha !== a2.fecha && Date.parse(x.id) > Date.parse(a2.id)) ?? desde.find((x) => x.id !== a2.id);
+  return [a2, b].sort((x, y2) => x.id.localeCompare(y2.id));
+}
+async function revivirUno(env, store, ahora = /* @__PURE__ */ new Date()) {
+  const estado = await store.get("revivir:estado") ?? {};
+  if (!estado.activa || reviviendo) return 0;
+  const cfg = await leerConfig(store);
+  if (!cfg.activo || !cfg.ventas.activo || !horaDeEscribir(cfg, ahora)) return 0;
+  const hoy = relojLocal(cfg, ahora).fecha;
+  const hechosHoy = estado.dia === hoy ? estado.hoy ?? 0 : 0;
+  if (hechosHoy >= (estado.tope ?? 60)) return 0;
+  reviviendo = true;
+  const actual = async () => await store.get("revivir:estado") ?? {};
+  try {
+    const [d] = await candidatosRevivir(store, ahora);
+    if (!d) {
+      await store.put("revivir:estado", { ...estado, activa: false, terminado: ahora.toISOString() });
+      return 0;
+    }
+    const index = await store.get("inbox:index") ?? {};
+    let modelo = d.modelo;
+    if (!d.clasificado && motoresIA(env, "fondo").length) {
+      const { l: l2, r } = await revisarChat(env, store, cfg, d.clave, index[d.clave] ?? {});
+      if (r && (l2.personal || ["personal", "postventa", "otro"].includes(l2.tipo))) {
+        const ya3 = await actual();
+        await store.put("revivir:estado", { ...ya3, saltados: [...ya3.saltados ?? [], d.clave].slice(-2e3) });
+        return 0;
+      }
+      modelo = modeloEn(l2.interes || "") || modelo;
+      if (!d.nombre && l2.nombreCliente) d.nombre = l2.nombreCliente;
+    }
+    const libres = await libresDe(store, cfg, ahora);
+    const i = (estado.enviados ?? []).length;
+    const par = dosHorarios(libres, ahora, i);
+    if (!par) return 0;
+    const auto = modelo ? disponiblesInv(await store.get("ventas:inventario")).find((a2) => modeloEn(a2.modelo) === modelo) : null;
+    const texto = mensajeRevivir({ ...d, modelo }, par[0].texto, par[1].texto, auto, i);
+    const ya2 = await actual();
+    if (!ya2.activa) return 0;
+    await store.put("revivir:estado", { ...ya2, dia: hoy, hoy: hechosHoy + 1, enviados: [...ya2.enviados ?? [], d.clave].slice(-2e3), ultimo: { nombre: d.nombre, at: ahora.toISOString() } });
+    await sendMessage(env, store, { channel: "wa", to: d.id, text: texto }, { ahora, autoKey: "revivir" });
+    const idx = await store.get("inbox:index") ?? {};
+    if (idx[d.clave]) {
+      idx[d.clave].venta = { ...idx[d.clave].venta ?? {}, paso: "cita", desde: ahora.toISOString(), opciones: [`slot:${par[0].id}`, `slot:${par[1].id}`, "otra-hora"], fallos: 0, silencioHasta: void 0, ...auto ? { autoId: auto.id } : {} };
+      await store.put("inbox:index", idx);
+    }
+    const leads = await store.get("leads:index") ?? {};
+    if (leads[d.clave]) {
+      leads[d.clave].revividoAt = ahora.toISOString();
+      await store.put("leads:index", leads);
+    }
+    return 1;
+  } catch (e) {
+    await anotarError(store, { canal: "wa", id: "revivir" }, `Revivir: ${e.message ?? e}`, ahora);
+    return 0;
+  } finally {
+    reviviendo = false;
+  }
+}
+var disponiblesInv = (inv) => (inv ?? []).filter((a2) => a2 && a2.disponible !== false);
+async function trabajarSola(env, store, ahora) {
+  if (!env.WA_WEB?.estado?.().ok) return {};
+  const cfg = await leerConfig(store);
+  const resumen = await resumenDelDia(env, store, cfg, ahora);
+  const seguimientos = await darSeguimiento(env, store, cfg, ahora);
+  const revividos = await revivirUno(env, store, ahora);
+  difundirUnos(env, store, ahora).catch((e) => console.error("Difusi\xF3n:", e.message));
+  return { resumen, seguimientos, revividos };
+}
 async function runScheduled(envBase, store, ahoraISO = (/* @__PURE__ */ new Date()).toISOString(), baseUrl = "", soloId = null) {
   const env = await conConexion(envBase, store);
   const ahora = new Date(ahoraISO);
   const recordatorios = soloId ? 0 : await recordarCitas(env, store, ahora);
+  if (!soloId) await dispararRecordatorios(env, store, ahora).catch((e) => console.error("Recordatorios de Mario:", e.message));
+  if (!soloId) await trabajarSola(env, store, ahora).catch((e) => console.error("Trabajo solo:", e.message));
+  if (!soloId && env.WA_WEB?.estado?.().ok) trabajoDeFondo(env, store, ahora).catch((e) => console.error("Fondo:", e.message));
   const cola = await store.get("social:cola") ?? [];
   const vencidas = cola.filter((x) => (!soloId || x.id === soloId) && (x.estado === "pendiente" && new Date(x.siguiente ?? x.cuando) <= ahora || x.estado === "publicando" && ahora - new Date(x.bloqueo) > BLOQUEO_MS));
   if (!vencidas.length) return { revisadas: cola.length, publicadas: 0, fallidas: 0, recordatorios };
@@ -6651,7 +8150,7 @@ async function status(env, store, ahora) {
   const cfg = await leerConfig(store);
   const errores = await store.get("agente:errores") ?? [];
   const inventario = await store.get("ventas:inventario") ?? [];
-  out.agente = { activo: cfg.activo, enHorario: enHorario(cfg, ahora), reglas: cfg.reglas.length, ultimoError: errores[0] ?? null, ventas: { activo: cfg.ventas.activo, autos: inventario.filter((a2) => a2.disponible !== false).length, ia: { activa: Boolean(cfg.ventas.ia), motor: motorIA(env), llave: Boolean(motorIA(env)), modelo: motorIA(env) === "claude" ? env.ANTHROPIC_MODEL || MODELO_IA : motorIA(env) === "cloudflare" ? env.CF_AI_MODEL || MODELO_GRATIS : null } } };
+  out.agente = { activo: cfg.activo, enHorario: enHorario(cfg, ahora), reglas: cfg.reglas.length, ultimoError: errores[0] ?? null, ventas: { activo: cfg.ventas.activo, autos: inventario.filter((a2) => a2.disponible !== false).length, ia: { activa: Boolean(cfg.ventas.ia), motor: motorIA(env), motores: motoresIA(env), llave: Boolean(motorIA(env)), modelo: motorIA(env) === "claude" ? env.ANTHROPIC_MODEL || MODELO_IA : motorIA(env) === "cloudflare" ? env.CF_AI_MODEL || MODELO_GRATIS : null } } };
   const nuevos = Object.values(await store.get("leads:index") ?? {}).filter((l2) => !l2.importado);
   out.prospectos = { nuevos: nuevos.length, calientes: nuevos.filter((l2) => l2.cita || l2.quiereAsesor).length };
   const cola = await store.get("social:cola") ?? [];
@@ -6748,9 +8247,99 @@ async function handle(req, envBase, store, opciones = {}) {
       }
       case "POST /api/buzon/sincronizar": {
         if (!env.WA_WEB?.sincronizarPendientes) return fail("La sincronizaci\xF3n de chats pendientes requiere WhatsApp Web vinculado.", 409);
-        const sincronizado = await env.WA_WEB.sincronizarPendientes();
+        const sincronizado = await env.WA_WEB.sincronizarPendientes({ todos: body.todos === true });
         await procesarEventos(sincronizado.body, env, store, ahora, publicBase(env, baseDe(req)), { autoResponder: false });
         return json({ ok: true, chats: sincronizado.chats, mensajes: sincronizado.mensajes, fijados: sincronizado.fijados ?? [], respondidos: 0 });
+      }
+      case "GET /api/whatsapp/etiquetas": {
+        if (!env.WA_WEB?.etiquetas) return fail("Requiere WhatsApp Web vinculado.", 409);
+        return json({ ok: true, etiquetas: await env.WA_WEB.etiquetas() });
+      }
+      case "POST /api/whatsapp/etiquetar-todo": {
+        if (!env.WA_WEB?.etiquetarTodo) return fail("Requiere WhatsApp Web vinculado.", 409);
+        const plan = await planDeEtiquetas(store, await leerConfig(store), ahora);
+        if (body.ver) {
+          const cuenta = {};
+          for (const p of plan) for (const n of p.etiquetas) cuenta[n] = (cuenta[n] ?? 0) + 1;
+          return json({ ok: true, chats: plan.length, cuenta, existentes: (await env.WA_WEB.etiquetas()).map((l2) => l2.nombre) });
+        }
+        return json({ ok: true, ...await env.WA_WEB.etiquetarTodo({ plan, alias: ALIAS_ETIQUETAS, crear: body.crear !== false }) });
+      }
+      case "POST /api/difusion": {
+        const accion = body.accion ?? "estado";
+        const actual = await store.get("difusion:actual");
+        if (accion === "estado") return json({ ok: true, actual: resumenDifusion(actual), historial: (await store.get("difusion:historial") ?? []).slice(0, 10) });
+        if (accion === "parar" || accion === "seguir") {
+          if (!actual || actual.estado === "terminada") return fail("No hay una difusi\xF3n en marcha.", 409);
+          actual.estado = accion === "parar" ? "parada" : "enviando";
+          await store.put("difusion:actual", actual);
+          return json({ ok: true, actual: resumenDifusion(actual) });
+        }
+        const cfg = await leerConfig(store);
+        const propio = String(env.WA_WEB?.estado?.()?.phone ?? "").replace(/\D/g, "");
+        const lista = await audienciaDifusion(store, cfg, body.filtros ?? {}, ahora, { propio });
+        const mensaje = String(body.mensaje ?? "").trim().slice(0, 1500);
+        if (accion === "ver") {
+          return json({ ok: true, total: lista.length, lista: lista.slice(0, DIFUSION_MAX).map(({ clave, nombre, modelo, calor, mes }) => ({ clave, nombre, modelo, calor, mes, final: clave.slice(-4) })), ejemplo: mensaje && lista[0] ? mensajePara(mensaje, lista[0]) : "", actual: resumenDifusion(actual) });
+        }
+        if (accion === "iniciar") {
+          if (actual && ["enviando", "parada"].includes(actual.estado)) return fail("Ya hay una difusi\xF3n en marcha: p\xE1rala o espera a que termine.", 409);
+          if (mensaje.length < 5) return fail("Escribe el mensaje.");
+          if (!env.WA_WEB?.estado?.().ok) return fail("WhatsApp no est\xE1 vinculado en el servidor.", 409);
+          const elegidos = Array.isArray(body.claves) ? new Set(body.claves) : null;
+          const pendientes = lista.filter((x) => !elegidos || elegidos.has(x.clave)).slice(0, DIFUSION_MAX).map(({ clave, id, nombre, modelo }) => ({ clave, id, nombre, modelo }));
+          if (!pendientes.length) return fail("No hay a qui\xE9n mandarle con esos filtros.");
+          const d = { id: `d${ahora.getTime().toString(36)}`, mensaje, filtros: body.filtros ?? {}, pendientes, enviados: [], fallidos: [], estado: "enviando", creada: ahora.toISOString(), dia: relojLocal(cfg, ahora).fecha, hoy: 0 };
+          await store.put("difusion:actual", d);
+          return json({ ok: true, actual: resumenDifusion(d), enHorario: horaDeEscribir(cfg, ahora) });
+        }
+        return fail("Acci\xF3n desconocida.");
+      }
+      case "POST /api/jarvis": {
+        const texto = String(body.texto ?? "").trim().slice(0, 1e3);
+        if (!texto) return fail("Escribe qu\xE9 quieres que haga Sof\xEDa.");
+        return json({ ok: true, ...await ordenJarvis(env, store, texto, ahora) });
+      }
+      case "GET /api/jarvis/recordatorios":
+        return json({ ok: true, recordatorios: await recordatoriosPendientes(store) });
+      case "POST /api/jarvis/recordatorio": {
+        const lista = await store.get("jarvis:recordatorios") ?? [];
+        const r = lista.find((x) => x.id === body.id);
+        if (!r) return fail("No encontr\xE9 ese recordatorio.", 404);
+        if (body.hecho) r.hecho = true;
+        await store.put("jarvis:recordatorios", lista);
+        return json({ ok: true, recordatorio: r });
+      }
+      case "POST /api/revivir": {
+        const estado = await store.get("revivir:estado") ?? {};
+        const accion = String(body.accion ?? "ver");
+        if (accion === "parar") {
+          await store.put("revivir:estado", { ...estado, activa: false });
+          return json({ ok: true, activa: false });
+        }
+        if (accion === "iniciar") {
+          const tope = Math.max(1, Math.min(150, Number(body.tope) || 60));
+          await store.put("revivir:estado", { ...estado, activa: true, tope, inicio: ahora.toISOString() });
+          return json({ ok: true, activa: true, tope });
+        }
+        const cfg = await leerConfig(store);
+        const lista = await candidatosRevivir(store, ahora);
+        const par = dosHorarios(await libresDe(store, cfg, ahora), ahora, 0);
+        const ejemplo = lista[0] && par ? mensajeRevivir(lista[0], par[0].texto, par[1].texto, null, 0) : "";
+        const hoy = relojLocal(cfg, ahora).fecha;
+        return json({
+          ok: true,
+          total: lista.length,
+          muestra: lista.slice(0, 40).map((d) => ({ nombre: d.nombre, modelo: d.modelo, dias: d.dias, esperaba: d.esperaba, final: d.id.slice(-4) })),
+          ejemplo,
+          estado: { activa: Boolean(estado.activa), tope: estado.tope ?? 60, hoy: estado.dia === hoy ? estado.hoy ?? 0 : 0, enviados: (estado.enviados ?? []).length, saltados: (estado.saltados ?? []).length, ultimo: estado.ultimo ?? null, enHorario: horaDeEscribir(cfg, ahora) }
+        });
+      }
+      case "POST /api/resumen/enviar": {
+        if (!env.WA_WEB?.estado?.().ok) return fail("El resumen necesita el WhatsApp de Mario vinculado.", 409);
+        const enviado = await resumenDelDia(env, store, await leerConfig(store), ahora, true);
+        if (!enviado) return fail("No pude mandar el resumen.", 409);
+        return json({ ok: true });
       }
       case "POST /api/buzon/responder": {
         const clave = String(body.clave ?? "");
@@ -6788,6 +8377,16 @@ async function handle(req, envBase, store, opciones = {}) {
         if (!ai2) return fail("Guarda primero el Account ID y el token de Workers AI.", 409);
         await ai2.run(MODELO_GRATIS, { messages: [{ role: "user", content: 'Responde \xFAnicamente con este JSON: {"conectada":true}' }], max_tokens: 32, temperature: 0 });
         return json({ ok: true, motor: "cloudflare", modelo: MODELO_GRATIS });
+      }
+      case "POST /api/ia/local/probar": {
+        if (!/^https?:\/\/\S+$/.test(String(env.LOCAL_AI_URL ?? ""))) return fail("Guarda primero la direcci\xF3n de tu IA local.", 409);
+        const inicio = Date.now();
+        try {
+          await preguntarLocal(env, { system: "Eres una prueba de conexi\xF3n.", messages: [{ role: "user", content: "di hola" }] });
+        } catch (e) {
+          if (!/formato|JSON/i.test(e.message ?? "")) return fail(e.message ?? String(e), 502);
+        }
+        return json({ ok: true, motor: "local", modelo: env.LOCAL_AI_MODEL || MODELO_LOCAL, segundos: Math.round((Date.now() - inicio) / 1e3) });
       }
       case "POST /api/enviar":
         return json({ ok: true, ...await sendMessage(env, store, body, { ahora }) });
@@ -6887,6 +8486,22 @@ async function handle(req, envBase, store, opciones = {}) {
         }
         if (marcados) await store.put("leads:index", leads);
         return json({ ok: true, marcados });
+      }
+      case "POST /api/prospectos/actualizar": {
+        const leads = await store.get("leads:index") ?? {};
+        const clave = String(body.clave ?? "");
+        const l2 = Object.hasOwn(leads, clave) ? leads[clave] : null;
+        if (!l2) return fail("No encontr\xE9 ese cliente", 404);
+        if (body.calor !== void 0) {
+          if (!["caliente", "tibio", "frio", "cerrado", "perdido"].includes(body.calor)) return fail("Temperatura inv\xE1lida");
+          Object.assign(l2, { calor: body.calor, calorManual: true });
+        }
+        if (body.nota !== void 0) l2.nota = String(body.nota).slice(0, 500);
+        if (body.nombreCliente !== void 0) l2.nombreCliente = String(body.nombreCliente).trim().slice(0, 60);
+        if (body.personal !== void 0) Object.assign(l2, { personal: Boolean(body.personal), tipo: body.personal ? "personal" : "cliente", fondoMotor: "mario", tipoManual: true });
+        l2.actualizado = ahora.toISOString();
+        await store.put("leads:index", leads);
+        return json({ ok: true, prospecto: { clave, ...l2 } });
       }
       // Programador de publicaciones
       case "POST /api/social/programar": {

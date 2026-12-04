@@ -255,7 +255,8 @@ function linkDeConexion() {
   const m = location.hash.match(/^#\/conectar\?(.*)$/);
   if (!m) return null;
   const p = new URLSearchParams(m[1]);
-  history.replaceState(null, "", location.pathname + location.search + "#/"); // la clave no se queda en la barra ni en el historial
+  const siguiente = p.get("next") === "auto" ? "/whatsapp?tab=auto" : "/";
+  history.replaceState(null, "", location.pathname + location.search + `#${siguiente}`); // la clave no se queda en la barra ni en el historial
   const u = (p.get("u") ?? "").trim().replace(/\/+$/, "");
   const k = (p.get("k") ?? "").trim();
   if (!/^https:\/\/[\w.-]+(:\d+)?$/.test(u) || k.length < 16) return { error: "El link de conexión está incompleto. Pide uno nuevo." };
@@ -271,20 +272,20 @@ async function despuesDeConectar() {
     const meta = await serverPeek();
     const locales = state.customers?.length ?? 0;
     if (!meta.updatedAt && locales) {
-      modal("Conectada a la Sofía de Mario", h("p", {}, `Este dispositivo tiene ${locales} cliente(s). ¿Los subo a Sofía para que ella los conozca y los veas en todos tus dispositivos?`), [
+      modal("Sofía conectada", h("p", {}, `Este dispositivo tiene ${locales} cliente(s). ¿Los subo a Sofía para que ella los conozca y los veas en todos tus dispositivos?`), [
         { label: "Ahora no" },
         { label: "Subir", kind: "primary", onClick: async () => { try { await serverPush(); toast("Clientes subidos a Sofía"); } catch (e) { toast(e.message, 6000); return false; } } },
       ]);
     } else if (meta.updatedAt && !locales) {
       await serverPull(); toast("Conectada. Traje los clientes de Sofía"); rerender();
     } else if (meta.updatedAt && locales) {
-      modal("Conectada a la Sofía de Mario", h("p", {}, "Sofía ya tiene clientes guardados y este dispositivo también. ¿Qué hago?"), [
+      modal("Sofía conectada", h("p", {}, "Sofía ya tiene clientes guardados y este dispositivo también. ¿Qué hago?"), [
         { label: "Traer los de Sofía", onClick: async () => { try { await serverPull(); toast("Datos actualizados"); rerender(); } catch (e) { toast(e.message, 6000); return false; } } },
         { label: "Subir los de aquí", kind: "primary", onClick: async () => { try { await serverPush(); toast("Clientes subidos a Sofía"); } catch (e) { toast(e.message, 6000); return false; } } },
       ]);
-    } else toast("Conectada a la Sofía de Mario");
+    } else toast("Sofía conectada");
   } catch (e) {
-    toast("No pude hablar con la computadora de Mario: " + e.message, 7000);
+    toast("No pude hablar con el conector de WhatsApp: " + e.message, 7000);
   }
 }
 

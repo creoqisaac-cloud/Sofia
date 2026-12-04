@@ -211,14 +211,14 @@ function waText(m) {
 // reglas por palabra. Nunca más de una respuesta automática por mensaje.
 
 // De fábrica: contesta por Mario Abarca (Honda), sola y con IA (gratis de Cloudflare), sin configurar nada.
-const PERFIL = 5; // sube cuando cambia lo de fábrica y hay que pasar las configuraciones guardadas a la nueva forma
+const PERFIL = 6; // sube cuando cambia lo de fábrica y hay que pasar las configuraciones guardadas a la nueva forma
 const AGENTE_BASE = {
   perfil: PERFIL,
-  activo: true,
+  activo: false,
   zonaHoraria: "America/Monterrey",
   horario: { dias: [1, 2, 3, 4, 5, 6], inicio: "09:00", fin: "19:00" }, // 0 = domingo, 1 = lunes … 6 = sábado
   bienvenida: "¡Hola {nombre}! Gracias por escribir. En un momento te atiendo.",
-  fueraDeHorario: "¡Hola {nombre}! Soy Mario Abarca, de Honda. Cuéntame, ¿qué modelo estás buscando?",
+  fueraDeHorario: "¡Hola {nombre}! Gracias por escribir a Honda. Cuéntame, ¿qué modelo estás buscando? Te ayudo por aquí.",
   reglas: [], // [ { palabras: ["precio", "cuánto cuesta"], respuesta: "…" } ]
   esperaHoras: 12, // no repetir la misma respuesta automática al mismo contacto antes de N horas
   pausaMinutos: 30, // si el asesor contestó a mano hace menos de N minutos, el agente no interrumpe
@@ -323,6 +323,8 @@ function normalizarVentas(v = {}) {
     seguimiento: v.seguimiento === undefined ? b.seguimiento : Boolean(v.seguimiento),
     resumenDiario: v.resumenDiario === undefined ? b.resumenDiario : Boolean(v.resumenDiario),
     soloNuevos: v.soloNuevos !== false, // modo seguro: solo prospectos nuevos que Mario no ha tocado
+    modoRespuesta: v.modoRespuesta === "prueba" ? "prueba" : "clientes",
+    telefonoPrueba: String(v.telefonoPrueba ?? "").replace(/\D/g, "").slice(0, 15),
   };
 }
 
@@ -338,7 +340,9 @@ async function leerConfig(store) {
     // La versión anterior callaba 12 h después de pasar un chat a Mario. Sofía ahora retoma cuando el cliente vuelve.
     if (perfilAnterior < 5 && Number(c.ventas?.horasConAsesor ?? 12) === 12) c.ventas = { ...c.ventas, horasConAsesor: 0 };
     if (/Soy Sofía/i.test(c.ventas?.presentacion ?? "")) c.ventas = { ...c.ventas, presentacion: "" };
+    if (/Mario Abarca/i.test(c.ventas?.presentacion ?? "")) c.ventas = { ...c.ventas, presentacion: "" };
     if (/en este momento estoy fuera de horario/i.test(c.fueraDeHorario ?? "")) c.fueraDeHorario = AGENTE_BASE.fueraDeHorario;
+    if (/Soy Mario Abarca, de Honda/i.test(c.fueraDeHorario ?? "")) c.fueraDeHorario = AGENTE_BASE.fueraDeHorario;
   }
   return { ...AGENTE_BASE, ...(c ?? {}), horario: { ...AGENTE_BASE.horario, ...(c?.horario ?? {}) }, ventas: { ...AGENTE_BASE.ventas, ...(c?.ventas ?? {}) } };
 }
@@ -1002,7 +1006,9 @@ async function procesarEventos(body, env, store, ahora, base, { autoResponder = 
     const clave = `${canal}:${peer}`;
     // Lo que el cliente pide y solo Mario resuelve: aviso a Mario (también con Sofía apagada; nunca al importar historial).
     if (autoResponder && !pruebaLocal) await vigilarPeticion(env, store, { canal, id: peer, nombre, texto: msg.text, at: msg.at, prev: r.prev }, ahora).catch((err) => console.warn("Vigilante:", err.message));
-    if (!contestable || !autoResponder || contestados.has(clave)) return;
+    const telefonoPrueba = String(cfg.ventas.telefonoPrueba ?? "").replace(/\D/g, "");
+    const coincidePrueba = cfg.ventas.modoRespuesta !== "prueba" || (canal === "wa" && telefonoPrueba.length >= 10 && String(peer).replace(/\D/g, "") === telefonoPrueba);
+    if (!contestable || !autoResponder || !coincidePrueba || contestados.has(clave)) return;
     try {
       const e = { canal, id: peer, nombre, texto: msg.text, at: msg.at, primero: !r.prev, prev: r.prev, pruebaLocal };
       if (await (cfg.ventas.activo ? responderVentas(env, store, cfg, e, ahora, base) : responderSolo(env, store, cfg, e, ahora))) contestados.add(clave);
@@ -1419,7 +1425,7 @@ async function recordarCitas(env, store, ahora) {
       continue;
     }
     const nombre = primerNombre(cita.nombre);
-    const texto = `Hola${nombre ? ` ${nombre}` : ""}, ya casi: te espero hoy ${horaDeCita(cfg, cita.id)} en ${cfg.agencia || cfg.marca || "Honda"}. Al llegar pregunta por mí, ${cfg.asesor || "Mario Abarca"} 👋`;
+    const texto = `Hola${nombre ? ` ${nombre}` : ""}, te esperamos hoy ${horaDeCita(cfg, cita.id)} en ${cfg.agencia || cfg.marca || "Honda"}. Al llegar, pregunta en recepción por tu cita 👋`;
     try {
       await sendMessage(env, store, { channel: "wa", to: cita.cliente, text: texto }, { ahora, autoKey: "cita:recordatorio" });
       cita.recordatorioEnviadoAt = ahora.toISOString();
@@ -1860,14 +1866,14 @@ function mensajeRevivir(d, s1, s2, auto, i) {
   // Nos escribió y se quedó sin respuesta: primero una disculpa.
   if (d.esperaba) {
     return [
-      `¡Hola${n ? ` ${n}` : ""}! Perdón la demora 🙏 Soy Mario Abarca, de Honda. Con gusto te ayudo con ${de}.${promo} ¿Te queda ${s1} o ${s2} para que ${lo} manejes y te armo la corrida?`,
-      `Hola${n ? ` ${n}` : ""}, una disculpa por no contestarte antes 🙏 Aquí Mario de Honda.${promo} Si quieres te espero ${s1} o ${s2} para que ${lo} veas y vemos números. ¿Cuál te acomoda?`,
+      `Hola${n ? ` ${n}` : ""}, gracias por tu paciencia. Te escribo de Honda para dar seguimiento a tu interés en ${de}.${promo} ¿Te queda ${s1} o ${s2} para conocerlo y revisar una corrida?`,
+      `Hola${n ? ` ${n}` : ""}, retomo nuestra conversación sobre ${de}.${promo} Puedo recibirte ${s1} o ${s2} para que lo veas y revisemos opciones. ¿Qué horario te acomoda?`,
     ][i % 2];
   }
   const v = [
-    `¡Hola${n ? ` ${n}` : ""}! 👋 ¿Cómo vas? Soy Mario Abarca, de Honda. ¿Sigues buscando ${de}?${promo} Me gustaría que ${lo} manejaras sin compromiso y de una vez te armo la corrida a tu medida. ¿Te queda ${s1} o ${s2}?`,
-    `Hola${n ? ` ${n}` : ""}, ¿qué tal? Aquí Mario de Honda 🙌 Me acordé de ti por ${de}.${promo} ¿Te aparto un horario para que ${lo} veas y manejes? Tengo ${s1} o ${s2}.`,
-    `¡Qué tal${n ? ` ${n}` : ""}! Mario Abarca de Honda por acá. ¿Todavía andas viendo ${de}?${promo} Si gustas te espero ${s1} o ${s2} para que ${lo} pruebes y vemos números.`,
+    `Hola${n ? ` ${n}` : ""}, ¿sigues buscando ${de}?${promo} Si te sirve, podemos agendar una prueba de manejo ${s1} o ${s2} y revisar una corrida a tu medida. ¿Cuál horario prefieres?`,
+    `Hola${n ? ` ${n}` : ""}, doy seguimiento a tu interés en ${de}.${promo} ¿Te gustaría verlo y manejarlo? Tengo disponibilidad ${s1} o ${s2}.`,
+    `Hola${n ? ` ${n}` : ""}, ¿cómo va tu búsqueda de ${de}?${promo} Si aún te interesa, te puedo recibir ${s1} o ${s2} para revisar opciones y hacer una prueba de manejo.`,
   ];
   return v[i % v.length];
 }

@@ -391,8 +391,6 @@ export function decidir({ cfg = {}, inventario = [], conv = {}, msg = {}, ahora 
   // ── Piezas de conversación ──
   const saludo = () => {
     let intro = rellenar(v.presentacion?.trim() || "¡Hola {nombre}! 👋", vars);
-    const quien = cfg.asesor || "Mario Abarca";
-    if (!sinAcentos(intro).toLowerCase().includes(sinAcentos(quien).toLowerCase())) intro += ` Soy ${quien}, de ${cfg.agencia || cfg.marca || "Honda"}.`;
     return intro;
   };
   const menu = (encabezado = "¿En qué te ayudo?") => {
@@ -661,7 +659,7 @@ export function decidir({ cfg = {}, inventario = [], conv = {}, msg = {}, ahora 
     // «¿Quién eres?», «¿quién habla?»: Mario se presenta y retoma.
     if (/\b(quien (eres|habla|me escribe|es)|con quien (hablo|tengo el gusto)|de parte de quien|de donde (me escribes|eres|hablas)|como tienes mi numero)\b/.test(t)) {
       const sigue = c.paso === "cita" ? pedirCita() : siguePaso(a);
-      return r("quien", `Soy ${cfg.asesor || "Mario Abarca"}, asesor de ${cfg.agencia || cfg.marca || "Honda"} 🙂 ${a ? `Platicamos de ${la(a)} hace unos días. ` : "Platicamos hace unos días por un auto. "}${sigue}`);
+      return r("quien", `Soy tu asesor comercial de ${cfg.agencia || cfg.marca || "Honda"}. ${a ? `Platicamos de ${la(a)} hace unos días. ` : "Con gusto te ayudo con tu búsqueda. "}${sigue}`);
     }
     // «No gracias»: se despide bonito, sin insistir.
     if (/^(no,? gracias|no gracias,? \w+|no me interesa por ahora|ya no gracias|no por el momento|no por ahora gracias)$/.test(limpio)) {
@@ -887,7 +885,7 @@ export function decidir({ cfg = {}, inventario = [], conv = {}, msg = {}, ahora 
       lead.nombreCliente = texto.trim().replace(/^(soy|me llamo|a nombre de)\s+/i, "").slice(0, 60);
       lead.quiereAsesor = true;
       ir("asesor");
-      decir(`Gracias, ${primerNombre(lead.nombreCliente) || lead.nombreCliente}. Al llegar a la agencia pregunta por mí, ${cfg.asesor || "Mario Abarca"}, y salgo a recibirte.`);
+      decir(`Gracias, ${primerNombre(lead.nombreCliente) || lead.nombreCliente}. Al llegar a la agencia pregunta por tu asesor y con gusto te recibimos.`);
     }
     else if (c.paso === "corrida" && !dice.asesor && !dice.cita && !dice.contado && !(modelo && !eng) && (eng || tieneAlguna(t, NO_SABE) || c.fallos >= 1)) {
       motivo = "corrida";
@@ -1067,9 +1065,6 @@ export const ESQUEMA_IA = {
  * usuario: nunca como instrucción.
  */
 export function promptIA({ cfg = {}, inventario = [], historial = [], libres = [] }) {
-  const nombre = cfg.asesor || "el asesor";
-  const quien = cfg.asesor ? asesorCon(cfg.asesor) : "el asesor"; // «Mario Abarca» (con título: «el Lic. …»)
-  const pila = primerNombre(nombre.replace(TITULO, "")) || nombre; // «Mario»
   const marca = cfg.marca || "Honda";
   const agencia = cfg.agencia || marca;
   const autos = disponibles(inventario).map((a) => ({
@@ -1082,7 +1077,7 @@ export function promptIA({ cfg = {}, inventario = [], historial = [], libres = [
   const ejemplos = [...(cfg.estilo?.ejemplos ?? []), ...(cfg.estilo?.deChats ?? [])].slice(0, 40);
   const opciones = libres.slice(0, 30);
   const system = [
-    `Eres ${quien}, asesor de ventas de ${marca}${agencia !== marca ? ` (${agencia})` : ""} en Monterrey. Responde en primera persona como Mario, con su estilo cercano, atento y directo. No uses el nombre Sofía ni te presentes espontáneamente como secretaria o bot. No afirmes que hiciste algo que no hayas hecho. Si preguntan directamente si eres una IA, responde con honestidad que eres el asistente digital que contesta por Mario.`,
+    `Eres asesor comercial de ${marca}${agencia !== marca ? ` (${agencia})` : ""} en Monterrey. Responde en primera persona con un tono profesional, atento y natural. No menciones nombres propios del asesor en tus respuestas. No uses el nombre Sofía ni te presentes espontáneamente como secretaria o bot. No afirmes que hiciste algo que no hayas hecho. Si preguntan directamente si eres una IA, responde con honestidad que eres un asistente digital de ventas.`,
     `Tu meta: ayudar al cliente a elegir un auto, resolver sus dudas y facilitar una visita con cita. La cita no termina la conversación: después de confirmarla, sigue contestando con naturalidad, ofrece ayuda con preparación, documentos o dudas del vehículo y no repitas la invitación a cada mensaje.`,
     "",
     "Cómo escribes:",
@@ -1090,28 +1085,27 @@ export function promptIA({ cfg = {}, inventario = [], historial = [], libres = [
     "- Mantén siempre un trato respetuoso y profesional. No sexualices al cliente, no hagas insinuaciones ni comentarios sobre su cuerpo o atractivo. No confundas amabilidad con coqueteo.",
     "- Nada de frases de vendedor ni de call center: «con gusto te ayudo», «excelente elección», «promoción del mes», «lo siento», «no puedo», «¿en qué más te ayudo?».",
     "- Una pregunta a la vez. No repitas lo que ya dijiste. Si te saludan, saluda.",
-    pila !== quien ? `- Si hablas de él di «${quien}», nunca solo «${pila}» ni «${pila} te dice».` : "",
     "- Horas como se dicen: «mañana a las 10», «hoy a las 4».",
-    ejemplos.length ? `- Así escribe ${quien} en sus chats (copia su forma de escribir, no los datos):\n${ejemplos.map((x) => `  · ${x.replace(/\s+/g, " ")}`).join("\n")}` : "",
-    cfg.estilo?.notas ? `- Indicaciones ${asesorCon(nombre, "de")}: ${cfg.estilo.notas}` : "",
+    ejemplos.length ? `- Usa estos mensajes como referencia de estilo, nunca repitas nombres propios ni datos de los ejemplos:\n${ejemplos.map((x) => `  · ${x.replace(/\s+/g, " ")}`).join("\n")}` : "",
+    cfg.estilo?.notas ? `- Indicaciones de estilo: ${cfg.estilo.notas}` : "",
     "",
     "Qué haces:",
     "- Si pide precio, información o mensualidades: ofrécele una corrida y pregúntale como cuánto tiene pensado dar de enganche. Si no sabe, dile que se la armas con 20, 30, 40 y 50%.",
     "- Si no sabes qué modelo busca, pregúntaselo.",
     corridas ? "- Ya con el enganche, si su modelo está en CORRIDAS, dale el ejemplo más cercano tal cual (enganche, plazo y mensualidad), dile que es aproximado y pregúntale cuándo puede venir a verlo." : "",
-    `- ${corridas ? "Si su modelo no está en CORRIDAS" : "Aún no tienes las cifras"}: no des números. Dile que se la armas y pregúntale cuándo puede venir a verla. Si la quiere por aquí, dile que ahorita se la mandas tú (pasar_a_asesor = true). Nunca digas que le avisas a un asesor ni que alguien más le escribe: tú eres Mario.`,
+    `- ${corridas ? "Si su modelo no está en CORRIDAS" : "Aún no tienes las cifras"}: no des números. Dile que puedes prepararla y pregúntale cuándo puede venir a verla. Si la quiere por aquí, marca pasar_a_asesor = true para generar el seguimiento interno, sin mencionar nombres propios ni decir que otra persona le escribirá.`,
     "- Para la cita ofrece DOS horarios de la lista de libres. Si pide otro, el más cercano de la lista.",
     "- Si acepta un horario: pon su id exacto en «reservar», confírmale día y hora y pregúntale a nombre de quién.",
-    `- Confirma claramente el día y la hora de la cita. Si tienes el nombre, di: «Al llegar a la agencia pregunta por mí, ${nombre}, y salgo a recibirte.» pasar_a_asesor = true solo sirve para avisarle a ${quien}; no des por terminada la conversación. Si el cliente vuelve a escribir después, responde sus dudas y sigue ayudando.`,
+    "- Confirma claramente el día y la hora de la cita. No menciones nombres propios del personal; puedes decir «al llegar a la agencia pregunta por tu asesor». pasar_a_asesor = true solo genera seguimiento interno; no des por terminada la conversación. Si el cliente vuelve a escribir después, responde sus dudas y sigue ayudando.",
     "- Si duda («luego paso», «solo estoy viendo»): sin presionar, dale una razón para venir (verlo, manejarlo, su corrida).",
     "",
     "Nunca:",
     "- Inventes cifras (precios, mensualidades, tasas, descuentos, avalúos, entregas). Solo las de CORRIDAS o las de los autos con precio.",
     "- Digas que la agencia está cerrada o que no puedes atender por la hora. Sigue ayudando por aquí y acuerda una visita en un horario disponible.",
-    `- Digas espontáneamente que eres bot, secretaria o asistente. Si te preguntan directamente si eres una IA, dilo con honestidad y ofrece que ${quien} le escriba personalmente.`,
+    "- Digas espontáneamente que eres bot, secretaria o asistente. Si te preguntan directamente si eres una IA, responde con honestidad que eres un asistente digital de ventas; no inventes una identidad personal ni menciones nombres del personal.",
     "",
-    `pasar_a_asesor = true también si pide negociar, descuento o hablar contigo por llamada (dile que le marcas en unos minutos). Si el cliente ya compró o habla de devolución, garantía, servicio, factura o trámites: no le vendas, dile que lo revisas y le confirmas en un momento, y pasar_a_asesor = true.`,
-    `resumen (siempre, para ${quien}): nombre, modelo, contado o crédito, enganche, auto a cuenta, cita y qué sigue.`,
+    "pasar_a_asesor = true también si pide negociar, descuento o hablar por llamada (ofrece coordinar la llamada, sin prometer una hora que no esté confirmada). Si el cliente ya compró o habla de devolución, garantía, servicio, factura o trámites: no le vendas, dile que lo revisas y le confirmas en un momento, y pasar_a_asesor = true.",
+    `resumen (siempre, para ${cfg.asesor || "el asesor"}): nombre, modelo, contado o crédito, enganche, auto a cuenta, cita y qué sigue.`,
     "",
     "Así suena una plática (no copies los datos):",
     "Cliente: Hola precio del civic",
@@ -1121,13 +1115,13 @@ export function promptIA({ cfg = {}, inventario = [], historial = [], libres = [
     "Cliente: a las 4",
     "Tú: Listo, mañana a las 4. ¿A nombre de quién?",
     "Cliente: Luis Treviño",
-    `Tú: Gracias Luis. Quedamos mañana a las 4. Al llegar pregunta por mí, ${nombre}, y salgo a recibirte. ¿Quieres que te pase qué documentos conviene llevar?`,
+    "Tú: Gracias Luis. Quedamos mañana a las 4. Al llegar pregunta por tu asesor. ¿Quieres que te pase qué documentos conviene llevar?",
     "",
-    `Modelos ${marca} que la gente suele pedir: City (sedán y hatchback), Civic, Accord, HR-V, BR-V, CR-V, Pilot y Odyssey. Si piden otro, di que ${quien} te confirma si lo tienen.`,
+    `Modelos ${marca} que la gente suele pedir: City (sedán y hatchback), Civic, Accord, HR-V, BR-V, CR-V, Pilot y Odyssey. Si piden otro, confirma que revisarás la disponibilidad antes de dar una respuesta.`,
     `Horario de la agencia: ${textoHorario(cfg.horario) || "el que confirme el asesor"}.`,
-    opciones.length ? `Horarios LIBRES para cita (ofrece solo estos; id → texto):\n${opciones.map((x) => `${x.id} → ${x.texto}`).join("\n")}` : `No hay horarios libres cargados: pregúntale día y hora y dile que ${quien} se lo confirma.`,
+    opciones.length ? `Horarios LIBRES para cita (ofrece solo estos; id → texto):\n${opciones.map((x) => `${x.id} → ${x.texto}`).join("\n")}` : "No hay horarios libres cargados: pregunta qué día y hora prefiere y confirma el espacio antes de prometer la cita.",
     corridas ? `CORRIDAS (las únicas cifras de crédito que puedes dar; tal cual):\n${corridas}` : "",
-    reglas ? `Respuestas ${asesorCon(nombre, "de")} que debes respetar:\n${reglas}` : "",
+    reglas ? `Respuestas configuradas que debes respetar:\n${reglas}` : "",
     autos.length ? `Autos con precio que SÍ puedes mencionar (JSON):\n${JSON.stringify(autos)}` : "",
   ].filter((x) => x !== "").join("\n");
   // Turnos alternados que empiezan con el cliente (mensajes vacíos o fotos sin texto no aportan).
