@@ -1107,7 +1107,7 @@ function Fu(r, s) {
     }
   } };
 }
-var Fa, vs, Ha, Da, Ba, Wa, Qt, Yr, Di, Ua, qa, Fe, He, y, D, J, Ae, Zt, Gr, er, tr, rr, nr, sr, ir, or, ar, L, we, tc, rc, nc, sc, ic, oc, ac, be, Uo, jo, Ko, Yo, la, Wn, ni, da, ml, _l, si, ii, oi, ai, ha, za, Bi, Y, As, Xr, Qr, X, fe, ae, zi, Va, Ui, qi, ji, lr, Zr, Ki, Xi, Is, Ts, Ms, Qi, tn, ge, Os, Zi, ro, no, to, K, $s, co, lo, rn, Be, uo, ho, tt, fo, ao, Ns, cc, O, cn, P, po, mo, go, fr, un, dn, uc, wo, bo, Ls, dc, hn, fn, hc, So, xo, Hs, fc, vo, te, re, pr, mr, ke, Ws, Oo, gr, mn, _n, js, $o, q, S, gn, Ks, Vs, ce, No, vc, zs, Lo, Ac, Rc, w, Fo, wn, Tc, Mc, l, Ho, Oc, h, nt, st, it, Ue, bn, ot, at, ct, lt, Go, dt, ht, vn, ft, Pn, le, In, Tn, Mn, Sr, xr, pt, mt, On, _t, vr, Xc, Qc, Zc, el, Ar, rl, gt, Te, wt, Qo, bt, Rr, Cn, yt, je, me, B, $n, V, Nn, Er, Dn, z, St, se, xt, Me, kt, Re, Bn, Pr, ue, Ln, oa, ea, ta, ra, ti, na, Fn, Hn, ri, sa2, aa, ia, il, ol, al, cl, ll, ul, dl, hl, Ir, Un, Tr, ci, Mr, vt, fa, El, Pl, li, Ol, qn, jn, At, Rt, zn, Kn, Et, Vn, Ul, Pt, ql, jl, _a, Oe, Z, Ce, It, Or, Yn, Cr, $r, Gn, Nr, Se, Lr, Xn, Qn, ze, Zn, es, ts, Fr, hi, ga, Hr, fi, pi, mi, wa, _i, ba, ya, U, Tt, Ke, C, ee, G, Ve, xe, $e, Dr, ie, Je, Mt, Ye, ka, bi, yi, rs, ki, Si, xi, vi, Sa, Ai, Ei, Ra, Xl, ns, Ot, Ct, $t, Nt, Lt, Ft, Ht, Dt, ss, is, Bt, os, Wt, Ut, qt, as, cs, ls, jt, zt, us, ds, Kt, hs, Vt, fs, Jt, ps, Br, Ge, Xe, de, Ne, Yt, Wr, ms, Ur, qr, _s, jr, ve, zr, gs, ws, Qe, bs, ys, ks, Kr, Ti, Ia, Mi, Oi, Ci, $i, Ta, Ma, Gt, Vr, Oa, Iu, Ze, Xt, Jr, Li, Fi, Ss, Ca, Ou, Cu, $u, $a, Nu;
+var Fa, vs, Ha, Da, Ba, Wa, Qt, Yr, Di, Ua, qa, Fe, He, y, D, J, Ae, Zt, Gr, er, tr, rr, nr, sr, ir, or, ar, L, we, tc, rc, nc, sc, ic, oc, ac, be, Uo, jo, Ko, Yo, la, Wn, ni, da, ml, _l, si, ii, oi, ai, ha, za, Bi, Y, As, Xr, Qr, X, fe, ae, zi, Va, Ui, qi, ji, lr, Zr, Ki, Xi, Is, Ts, Ms, Qi, tn, ge, Os, Zi, ro, no, to, K, $s, co, lo, rn, Be, uo, ho, tt, fo, ao, Ns, cc, O, cn, P, po, mo, go, fr, un, dn, uc, wo, bo, Ls, dc, hn, fn, hc, So, xo, Hs, fc, vo, te, re, pr, mr, ke, Ws, Oo, gr, mn, _n, js, $o, q, S, gn, Ks, Vs, ce, No, vc, zs, Lo, Ac, Rc, w, Fo, wn, Tc, Mc, l, Ho, Oc, h, nt, st, it, Ue, bn, ot, at, ct, lt, Go, dt, ht, vn, ft, Pn, le, In, Tn, Mn, Sr, xr, pt, mt, On, _t, vr, Xc, Qc, Zc, el, Ar, rl, gt, Te, wt, Qo, bt, Rr, Cn, yt, je, me, B, $n, V, Nn, Er, Dn, z, St, se, xt, Me, kt, Re, Bn, Pr, ue, Ln, oa, ea, ta, ra, ti, na, Fn, Hn, ri, sa3, aa, ia, il, ol, al, cl, ll, ul, dl, hl, Ir, Un, Tr, ci, Mr, vt, fa, El, Pl, li, Ol, qn, jn, At, Rt, zn, Kn, Et, Vn, Ul, Pt, ql, jl, _a, Oe, Z, Ce, It, Or, Yn, Cr, $r, Gn, Nr, Se, Lr, Xn, Qn, ze, Zn, es, ts, Fr, hi, ga, Hr, fi, pi, mi, wa, _i, ba, ya, U, Tt, Ke, C, ee, G, Ve, xe, $e, Dr, ie, Je, Mt, Ye, ka, bi, yi, rs, ki, Si, xi, vi, Sa, Ai, Ei, Ra, Xl, ns, Ot, Ct, $t, Nt, Lt, Ft, Ht, Dt, ss, is, Bt, os, Wt, Ut, qt, as, cs, ls, jt, zt, us, ds, Kt, hs, Vt, fs, Jt, ps, Br, Ge, Xe, de, Ne, Yt, Wr, ms, Ur, qr, _s, jr, ve, zr, gs, ws, Qe, bs, ys, ks, Kr, Ti, Ia, Mi, Oi, Ci, $i, Ta, Ma, Gt, Vr, Oa, Iu, Ze, Xt, Jr, Li, Fi, Ss, Ca, Ou, Cu, $u, $a, Nu;
 var init_anthropic_sdk = __esm({
   "prueba/vendor/anthropic-sdk.mjs"() {
     "use strict";
@@ -2666,13 +2666,13 @@ ${f}`);
           } finally {
             clearTimeout(p), u();
           }
-          let f = fl(s, c, pl(o)), m = await a(this, B, "m", sa2).call(this, f, s.id);
+          let f = fl(s, c, pl(o)), m = await a(this, B, "m", sa3).call(this, f, s.id);
           a(this, B, "m", Hn).call(this, { event: s, result: f, toolUseId: s.id, name: s.name, isError: c, posted: m, confirmation: e });
         } finally {
           _(this, Re, (n = a(this, Re, "f"), n--, n), "f"), a(this, Re, "f") === 0 && a(this, Pr, "f")?.call(this);
         }
       }
-    }, sa2 = async function(s, e) {
+    }, sa3 = async function(s, e) {
       let t = a(this, V, "f"), n = Date.now(), i, o = 0;
       for (; ; ) {
         o++, t.signal.throwIfAborted();
@@ -4998,8 +4998,8 @@ function local(fecha, zona) {
   const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: zona, weekday: "short", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(fecha).map((x) => [x.type, x.value]));
   return { dia: DIAS_EN[p.weekday], fecha: `${p.year}-${p.month}-${p.day}`, min: Number(p.hour) * 60 + Number(p.minute), diaMes: Number(p.day) };
 }
-function textoCita(iso, zona = "America/Monterrey", ahora = /* @__PURE__ */ new Date()) {
-  const t = new Date(iso);
+function textoCita(iso2, zona = "America/Monterrey", ahora = /* @__PURE__ */ new Date()) {
+  const t = new Date(iso2);
   const l2 = local(t, zona);
   const hoy = local(ahora, zona).fecha;
   const manana = local(new Date(ahora.getTime() + 24 * HORA), zona).fecha;
@@ -6328,9 +6328,1164 @@ var AYUDA_JARVIS = [
   "\u{1F50E} *sofia qu\xE9 onda con Ana* \u2014 resumen del cliente \xB7 *sofia citas ma\xF1ana*",
   "\u{1F465} *sofia Pedro es mi amigo* \u2014 no le contesta m\xE1s \xB7 *sofia Pedro s\xED es cliente*",
   "\u23F8\uFE0F *sofia ap\xE1gate* / \u25B6\uFE0F *sofia pr\xE9ndete* \u2014 respuestas autom\xE1ticas",
-  "\u{1F5E3}\uFE0F *sofia h\xE1blale a los interesados en CR-V de octubre* \u2014 te ense\xF1o a qui\xE9n y qu\xE9 antes de mandar (*sofia s\xED* / *sofia no*)",
+  "\u{1F50E} *sofia interesados en CR-V* \xB7 \xABclientes de octubre\xBB \xB7 \xABcalientes que pidieron cr\xE9dito\xBB \xB7 \xABlos que no me contestan\xBB \xB7 luego \xABy de esos solo los calientes\xBB",
+  "\u{1F3AF} *sofia a qui\xE9n le hablo hoy* \u2014 los 10 con m\xE1s chance y por qu\xE9",
+  "\u{1F5E3}\uFE0F *sofia m\xE1ndales a los interesados en CR-V de octubre: ya lleg\xF3 la promo* \u2014 te ense\xF1o a qui\xE9n y qu\xE9 antes de mandar (*sofia s\xED* / *sofia no*)",
+  "\u{1F4E3} *sofia c\xF3mo va la difusi\xF3n* \xB7 \xABpausa la difusi\xF3n\xBB \xB7 \xABsigue con la difusi\xF3n\xBB \xB7 \xABcancela la difusi\xF3n\xBB",
+  "\u{1F4DA} *sofia lee todos los chats* \u2014 los leo sin contestarle a nadie \xB7 \xABcu\xE1ntos chats conoces\xBB",
   "\u{1F514} Te aviso solo cuando un cliente pide algo que yo no puedo dar: reembolsos, valuaciones, factura/placas, su cr\xE9dito, que le marques, descuentos, su entrega, quejas o cambio de cita."
 ].join("\n");
+
+// prueba/js/lector.js
+var VERSION_LECTOR = 1;
+var DIA3 = 864e5;
+var sa2 = (s) => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+var plano = (s) => ` ${sa2(s).replace(/([a-z])(\d)/g, "$1 $2").replace(/(\d)([a-z])/g, "$1 $2").replace(/[^a-z0-9]+/g, " ").trim()} `;
+var isoMax = (...xs) => xs.filter(Boolean).sort().at(-1) ?? null;
+var isoMin = (...xs) => xs.filter(Boolean).sort()[0] ?? null;
+var MODELOS2 = [
+  ["City", ["city", "siti", "cyti"]],
+  ["Civic", ["civic", "sivic", "civik", "sivik", "civick", "type r"]],
+  ["Accord", ["accord", "acord", "accor"]],
+  ["HR-V", ["hrv", "hr v", "jrv", "jr v", "hrb", "hr b", "h r v"]],
+  ["BR-V", ["brv", "br v", "brb", "br b", "b r v"]],
+  ["CR-V", ["crv", "cr v", "crb", "cr b", "c r v"]],
+  ["Pilot", ["pilot", "pailot", "paylot"]],
+  ["Odyssey", ["odyssey", "odisey", "odisei", "odysey", "odyssei", "odissey", "odysei"]]
+];
+function aliasModelos(extra = []) {
+  const lista = MODELOS2.map(([m, a2]) => [m, a2]);
+  for (const nombre of extra) {
+    const n = String(nombre ?? "").trim();
+    const p = plano(n).trim();
+    if (!p || p.length < 3 || lista.some(([m, a2]) => m.toLowerCase() === n.toLowerCase() || a2.includes(p))) continue;
+    lista.push([n, [.../* @__PURE__ */ new Set([p, p.replace(/ /g, "")])]]);
+  }
+  return lista;
+}
+var ALIAS_BASE = aliasModelos();
+function modelosEn(t, alias = ALIAS_BASE) {
+  const out = [];
+  for (const [modelo, nombres] of alias) {
+    let pos = -1;
+    for (const a2 of nombres) {
+      const i = t.lastIndexOf(` ${a2} `);
+      if (i > pos) pos = i;
+    }
+    if (pos >= 0) out.push({ modelo, pos });
+  }
+  return out.sort((a2, b) => a2.pos - b.pos);
+}
+var SENALES = [
+  ["precio", /\b(precio|precios|cuanto (cuesta|cuestan|sale|salen|esta|vale|valen|es|seria|me sale)|costo|cotiza\w*|corrida|lista de precios)\b/],
+  ["credito", /\b(credito|financ\w*|mensualidad\w*|a meses|meses sin intereses|plan de pagos|pagos mensuales|buro)\b/],
+  ["contado", /\b(de contado|al contado|pago de contado|en efectivo|cash)\b/],
+  ["enganche", /\b(enganche|anticipo|cuanto (de|para el) enganche)\b/],
+  ["aCuenta", /\b(a cuenta|toma de (mi )?(auto|carro|coche|camioneta)|toman (mi |el )?(auto|carro|coche|camioneta)|reciben (mi |el )?(auto|carro|coche)|valua\w*|avaluo|mi (auto|carro|coche|camioneta) (como|a) (parte|cuenta))\b/],
+  ["prueba", /\b(prueba de manejo|manejarl[oa]|probarl[oa]|test drive|darle una vuelta|hacer la prueba)\b/],
+  ["cita", /\b(cita|agendar|agendo|visitarl[oa]s|ir a (la )?agencia|paso a (la )?agencia|voy a (ir|pasar)|puedo (ir|pasar)|nos vemos (el|manana|hoy|en la)|ir a verl[oa]|pasar a verl[oa])\b/],
+  ["aparta", /\b(apartar\w*|aparto|apartarl[oa]|lo aparto|la aparto|me l[oa] llevo|quiero cerrar|cerramos|cerrar el trato|firmar)\b/],
+  ["disponibilidad", /\b(disponib\w*|existencia|en stock|colores|que color|en blanco|en negro|en gris|en rojo|entrega inmediata|cuando (llega|llegan|me la entregan))\b/],
+  ["ubicacion", /\b(donde (estan|se ubican|queda|los encuentro)|ubicacion|direccion|como llego)\b/]
+];
+var CALIENTES = ["cita", "prueba", "enganche", "aparta"];
+var TIBIAS = ["precio", "credito", "contado", "aCuenta"];
+var NOMBRE_SENAL = { precio: "precio", credito: "cr\xE9dito", contado: "pago de contado", enganche: "enganche", aCuenta: "dar su auto a cuenta", prueba: "prueba de manejo", cita: "cita o visita", aparta: "apartarlo", disponibilidad: "disponibilidad o colores", ubicacion: "la ubicaci\xF3n" };
+var ANUNCIO = /\b(quiero mas informacion|quisiera mas informacion|me interesa (el|la|este|esta|su)|vi (su|tu) (anuncio|publicacion)|informacion (del|de la|sobre)|mas info|me pueden dar informacion|me das informacion)\b/;
+var PERDIDO = /\b(ya (lo |la |me )?compre|ya (adquiri|saque|me decidi por)|compre en otra|en otra agencia|con otra agencia|me fui (por|con) otr[oa]|ya tengo (auto|carro|camioneta|coche)|ya no me interesa|ya no estoy interesad[oa]|ya no (lo|la) (busco|quiero|necesito)|ya no busco|siempre no|ya no (voy a|vamos a) comprar)\b/;
+var NO_ESCRIBIR = /\b(no me (escribas|escriban|mandes|manden|envies|envien|molestes|molesten|contactes|contacten)|ya no me (escribas|escriban|mandes|manden)|dame de baja|darme de baja|denme de baja|me (des|den) de baja|dejen de (escribirme|mandarme)|deja de (escribirme|mandarme)|numero equivocado|se equivoco de numero|se equivocaron de numero|borra(r|n)? mi (numero|contacto|telefono)|eliminen mi (numero|contacto)|no soy (el|la) (persona|senor|senora)|no conozco (a )?ningun|unsubscribe)\b/;
+var NO_ESCRIBIR_SOLO = /^ (stop|baja|alto|no gracias no me escriban) $/;
+var POSTVENTA2 = /\b(placas|factura|refactur\w*|tarjeta de circulacion|servicio de (los )?\d+|cita de servicio|mantenimiento|afinacion|tramite|gestor|entrega de mi|me (lo|la) entregaron|ya me (lo|la) entregaron|devoluci\w*|reembolso|carta factura|pedimento|valer la garantia|por garantia)\b/;
+var ACUSE = /^ (ok|okay|okey|oki|va|vale|sale|si|sip|gracias|muchas gracias|mil gracias|perfecto|excelente|muy bien|listo|de nada|igualmente|bendiciones|saludos|buen dia|buenas noches|ok gracias|si gracias|gracias igualmente|enterado|entendido)( (gracias|igualmente|saludos|bendiciones))* $/;
+var CORRIDA = /\b(corrida|mensualidad\w*|enganche|cotizacion|precio de lista|plazo de \d+|a \d+ meses|tasa|bono de|descuento de)\b/;
+var CIFRA = /\$\s?\d|\b\d{2,3}[,.]\d{3}\b|\b\d{3} ?mil\b/;
+var MESES2 = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+var MES_CORTO = { ene: 1, feb: 2, abr: 4, jun: 6, jul: 7, sep: 9, sept: 9, set: 9, oct: 10, nov: 11, dic: 12, setiembre: 9 };
+var ETQ = {
+  caliente: /\b(caliente|calientes|prioridad|urgente|hot)\b/,
+  prospecto: /\b(prospectos?|clientes?|cliente potencial|seguimiento|interesad[oa]s?|leads?|cotizacion|nuevo)\b/,
+  postventa: /\b(post ?venta|servicio|tramite|entregad[oa]s?|placas)\b/,
+  personal: /\b(personal|amig[oa]s?|familia|familiares?|compas?)\b/,
+  cerrado: /\b(vendid[oa]s?|cerrad[oa]s?|venta cerrada|ya compro|facturad[oa]s?)\b/,
+  perdido: /\b(perdid[oa]s?|no interesad[oa]s?|descartad[oa]s?|no contesta)\b/,
+  cita: /\b(cita|citas|visita|agendad[oa])\b/
+};
+function mesesEnTexto(t, { cortos = true } = {}) {
+  const out = [];
+  const palabras = t.trim().split(" ");
+  for (let i = 0; i < palabras.length; i++) {
+    const w2 = palabras[i];
+    let mes = MESES2.indexOf(w2) + 1;
+    if (!mes && cortos) mes = MES_CORTO[w2] ?? 0;
+    if (!mes) continue;
+    const sig = palabras[i + 1] === "de" || palabras[i + 1] === "del" ? palabras[i + 2] : palabras[i + 1];
+    const anio = /^(19|20)\d{2}$/.test(sig ?? "") ? Number(sig) : /^\d{2}$/.test(sig ?? "") && palabras[i + 1] !== "de" ? 2e3 + Number(sig) : null;
+    out.push({ mes, anio });
+  }
+  return out;
+}
+function mesLocal(iso2, tz = "America/Monterrey") {
+  try {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: tz, year: "numeric", month: "2-digit" }).formatToParts(new Date(iso2)).map((x) => [x.type, x.value]));
+    return `${p.year}-${p.month}`;
+  } catch {
+    return String(iso2 ?? "").slice(0, 7);
+  }
+}
+function leerChat({ msgs = [], conv = {}, lead = {}, etiquetas = [], contacto = null, difusionAt = null, modelosExtra = [], tz = "America/Monterrey" } = {}) {
+  conv = conv ?? {};
+  lead = lead ?? {};
+  const alias = modelosExtra.length ? aliasModelos(modelosExtra) : ALIAS_BASE;
+  const difusionMs = difusionAt ? Date.parse(difusionAt) : NaN;
+  const ignorado = (m) => m.auto || m.broadcast || m.dir === "out" && Number.isFinite(difusionMs) && Math.abs(Date.parse(m.at) - difusionMs) <= 3 * 6e4;
+  const puntos = {};
+  const suma = (modelo2, p) => {
+    puntos[modelo2] = (puntos[modelo2] ?? 0) + p;
+  };
+  const senales = {};
+  let ultimoModeloCliente = null, positivoAt = null, compraAt = null, perdidoAt = null, postventaAt = null, corridaAt = null, noEscribir = false;
+  let primerIn = null, ultimo = null, ultimoInAt = null, ultimoManualAt = null, ultimoOutAt = null, deMario = 0, delCliente = 0;
+  const meses = /* @__PURE__ */ new Set();
+  for (const m of msgs) {
+    if (!m || !m.at) continue;
+    meses.add(mesLocal(m.at, tz));
+    if (!ultimo || String(m.at) >= String(ultimo.at)) ultimo = m;
+    if (m.dir === "in") ultimoInAt = isoMax(ultimoInAt, m.at);
+    else ultimoOutAt = isoMax(ultimoOutAt, m.at);
+    if (ignorado(m)) continue;
+    const t = plano(m.text);
+    if (m.dir === "in") {
+      delCliente++;
+      if (!primerIn && t.trim()) primerIn = m;
+      if (!t.trim()) continue;
+      const vistos = modelosEn(t, alias);
+      for (const x of vistos) suma(x.modelo, 2);
+      if (vistos.length) {
+        ultimoModeloCliente = vistos.at(-1).modelo;
+        positivoAt = isoMax(positivoAt, m.at);
+      }
+      for (const [nombre2, re2] of SENALES) if (re2.test(t)) {
+        senales[nombre2] = isoMax(senales[nombre2], m.at);
+        if (nombre2 !== "ubicacion") {
+          positivoAt = isoMax(positivoAt, m.at);
+          compraAt = isoMax(compraAt, m.at);
+        }
+      }
+      if (PERDIDO.test(t)) perdidoAt = isoMax(perdidoAt, m.at);
+      if (NO_ESCRIBIR.test(t) || NO_ESCRIBIR_SOLO.test(t)) noEscribir = true;
+      if (POSTVENTA2.test(t)) postventaAt = isoMax(postventaAt, m.at);
+    } else {
+      deMario++;
+      ultimoManualAt = isoMax(ultimoManualAt, m.at);
+      if (!t.trim()) continue;
+      const distintos = [...new Set(modelosEn(t, alias).map((x) => x.modelo))];
+      if (distintos.length >= 3) continue;
+      for (const modelo2 of distintos) suma(modelo2, 1);
+      if (CORRIDA.test(t) || CIFRA.test(String(m.text ?? ""))) corridaAt = isoMax(corridaAt, m.at);
+      if (POSTVENTA2.test(t) && /\b(placas|factura|entrega|tramite|servicio|garantia)\b/.test(t)) postventaAt = isoMax(postventaAt, m.at);
+    }
+  }
+  const mesesEtiqueta = [];
+  const etq = { caliente: false, prospecto: false, postventa: false, personal: false, cerrado: false, perdido: false, cita: false };
+  let modeloEtiqueta = null;
+  for (const nombre2 of etiquetas ?? []) {
+    const t = plano(nombre2);
+    for (const x of mesesEnTexto(t)) mesesEtiqueta.push(x);
+    for (const x of modelosEn(t, alias)) {
+      suma(x.modelo, 3);
+      modeloEtiqueta = modeloEtiqueta ?? x.modelo;
+    }
+    for (const [k, re2] of Object.entries(ETQ)) if (re2.test(t)) etq[k] = true;
+  }
+  let pistaDeNombre = false;
+  if (contacto?.guardado) {
+    const t = plano(contacto.guardado);
+    for (const x of modelosEn(t, alias)) {
+      suma(x.modelo, 2);
+      pistaDeNombre = true;
+    }
+    for (const x of mesesEnTexto(t)) {
+      mesesEtiqueta.push({ ...x, deNombre: true });
+      pistaDeNombre = true;
+    }
+    if (/\b(cliente|prospecto|honda)\b/.test(t)) pistaDeNombre = true;
+  }
+  let modeloLead = null;
+  if (lead.interes) for (const x of modelosEn(plano(lead.interes), alias)) {
+    suma(x.modelo, 2);
+    modeloLead = modeloLead ?? x.modelo;
+  }
+  if (lead.formaPago === "credito") senales.credito = isoMax(senales.credito, lead.actualizado);
+  if (lead.formaPago === "contado") senales.contado = isoMax(senales.contado, lead.actualizado);
+  if (lead.cita) senales.cita = isoMax(senales.cita, lead.actualizado);
+  const anuncio = Boolean(lead.anuncio) || ANUNCIO.test(plano(primerIn?.text)) || ANUNCIO.test(plano(lead.primerMensaje));
+  if (lead.postventa || lead.tipo === "postventa") postventaAt = isoMax(postventaAt, lead.actualizado || lead.at || "1970-01-01T00:00:00.000Z");
+  const modelos = Object.entries(puntos).sort((a2, b) => b[1] - a2[1]).map(([m]) => m);
+  const modelo = ultimoModeloCliente ?? modeloEtiqueta ?? modeloLead ?? modelos[0] ?? null;
+  const perdido = perdidoAt && !(positivoAt && positivoAt > perdidoAt) ? perdidoAt : null;
+  const hayVenta = Boolean(modelos.length || Object.keys(senales).some((k) => k !== "ubicacion") || corridaAt || anuncio || etq.prospecto || etq.caliente || etq.cita || etq.cerrado || modeloEtiqueta || mesesEtiqueta.some((x) => !x.deNombre) || pistaDeNombre || lead.interes || ["caliente", "tibio"].includes(lead.calor) || lead.cita || lead.quiereAsesor || lead.formaPago);
+  let tipo;
+  if (lead.tipoManual) tipo = lead.personal ? "personal" : lead.tipo === "postventa" ? "postventa" : "cliente";
+  else if (etq.personal) tipo = "personal";
+  else if (etq.postventa || postventaAt && !(compraAt && compraAt >= postventaAt)) tipo = "postventa";
+  else if (hayVenta) tipo = "cliente";
+  else if (lead.personal || lead.tipo === "personal") tipo = "personal";
+  else tipo = "desconocido";
+  const nombre = String(lead.nombreCliente || contacto?.guardado || conv.name || lead.nombre || contacto?.push || "").trim().slice(0, 60);
+  const ultTexto = String(ultimo?.text || (ultimo?.type && ultimo.type !== "text" ? `(${ultimo.type})` : "")).replace(/\s+/g, " ").trim();
+  return {
+    v: VERSION_LECTOR,
+    tipo,
+    modelos,
+    modelo,
+    senales,
+    anuncio,
+    perdidoAt: perdido,
+    noEscribir: noEscribir || Boolean(lead.noPromociones || lead.pideBorrar),
+    postventaAt,
+    corridaAt,
+    primerAt: isoMin(conv.primerAt, ...msgs.map((m) => m?.at), lead.at),
+    ultimoAt: isoMax(conv.lastAt, ultimo?.at),
+    ultimoDir: ultimo?.dir ?? conv.lastDir ?? null,
+    ultimoTexto: ultTexto.slice(0, 120) || String(conv.lastText ?? "").slice(0, 120),
+    ultimoAcuse: ultimo?.dir === "in" && (ACUSE.test(plano(ultimo.text)) || Boolean(ultTexto) && !/[\p{L}\p{N}]/u.test(ultTexto)),
+    ultimoInAt: isoMax(ultimoInAt, conv.lastInAt),
+    ultimoManualAt: isoMax(ultimoManualAt, conv.lastManualAt),
+    ultimoOutAt,
+    mensajes: { cliente: delCliente, mario: deMario },
+    meses: [...meses].sort(),
+    mesesEtiqueta,
+    etiquetas: { ...etq, modelo: modeloEtiqueta, nombres: (etiquetas ?? []).map(String).slice(0, 20) },
+    nombre,
+    negocio: Boolean(contacto?.negocio),
+    lead: { calor: lead.calor ?? null, calorManual: Boolean(lead.calorManual), actualizado: lead.actualizado ?? null, quiereAsesor: Boolean(lead.quiereAsesor) }
+  };
+}
+function haceTexto(iso2, ahora = Date.now()) {
+  const d = Math.floor((Number(ahora) - Date.parse(iso2)) / DIA3);
+  if (!Number.isFinite(d)) return "";
+  if (d <= 0) return "hoy";
+  if (d === 1) return "ayer";
+  if (d < 14) return `hace ${d} d`;
+  if (d < 60) return `hace ${Math.round(d / 7)} sem`;
+  if (d < 365) return `hace ${Math.round(d / 30)} meses`;
+  const a2 = Math.round(d / 365);
+  return `hace ${a2} a\xF1o${a2 === 1 ? "" : "s"}`;
+}
+function evaluar(f, ahora = Date.now(), { conCita = false } = {}) {
+  const t = typeof ahora === "number" ? ahora : new Date(ahora).getTime();
+  const hace = (iso2) => iso2 ? (t - Date.parse(iso2)) / DIA3 : Infinity;
+  const s = f.senales ?? {};
+  const dias = Number.isFinite(hace(f.ultimoAt)) ? Math.max(0, Math.floor(hace(f.ultimoAt))) : null;
+  let situacion = "activo";
+  if (f.ultimoDir === "in" && !f.ultimoAcuse) situacion = "te-espera";
+  else if (f.ultimoDir === "out" && hace(f.ultimoAt) >= 2) situacion = "no-contesta";
+  const calorLead = f.lead?.calor;
+  let calor, por;
+  const caliente = CALIENTES.filter((k) => hace(s[k]) <= 14).sort((a2, b) => String(s[b]).localeCompare(String(s[a2])))[0] ?? null;
+  const tibia = TIBIAS.filter((k) => hace(s[k]) <= 30).sort((a2, b) => String(s[b]).localeCompare(String(s[a2])))[0] ?? null;
+  if (f.lead?.calorManual && calorLead) {
+    calor = calorLead;
+    por = "mario";
+  } else if (["cerrado", "perdido"].includes(calorLead)) {
+    calor = calorLead;
+    por = "sofia";
+  } else if (f.etiquetas?.cerrado) {
+    calor = "cerrado";
+    por = "etiqueta";
+  } else if (f.perdidoAt || f.noEscribir || f.etiquetas?.perdido) {
+    calor = "perdido";
+    por = "chat";
+  } else if (f.etiquetas?.caliente) {
+    calor = "caliente";
+    por = "etiqueta";
+  } else if (conCita || caliente) {
+    calor = "caliente";
+    por = "reglas";
+  } else {
+    calor = tibia ? "tibio" : "frio";
+    por = "reglas";
+    if (["caliente", "tibio"].includes(calorLead) && hace(f.lead?.actualizado) <= 14 && (calorLead === "caliente" || calor === "frio")) {
+      calor = calorLead;
+      por = "sofia";
+    }
+  }
+  const cuando = (iso2) => haceTexto(iso2, t);
+  let motivo;
+  if (situacion === "te-espera") motivo = `te escribi\xF3 ${cuando(f.ultimoAt)}${f.ultimoTexto ? `: \xAB${f.ultimoTexto.slice(0, 70)}\xBB` : ""}`;
+  else if (conCita) motivo = "tiene cita";
+  else if (caliente) motivo = `pidi\xF3 ${NOMBRE_SENAL[caliente]} ${cuando(s[caliente])}`;
+  else if (f.corridaAt && hace(f.corridaAt) <= 30 && situacion === "no-contesta") motivo = `le mandaste precio o corrida ${cuando(f.corridaAt)} y no contest\xF3`;
+  else if (tibia) motivo = `pregunt\xF3 ${NOMBRE_SENAL[tibia]} ${cuando(s[tibia])}`;
+  else if (calor === "perdido") motivo = f.noEscribir ? "pidi\xF3 que no le escribas" : "dijo que ya compr\xF3 o ya no le interesa";
+  else if (situacion === "no-contesta") motivo = `no contesta desde ${cuando(f.ultimoAt)}`;
+  else motivo = f.ultimoAt ? `\xFAltima pl\xE1tica ${cuando(f.ultimoAt)}` : "";
+  return { calor, por, situacion, dias, motivo, senalCaliente: caliente, senalTibia: tibia };
+}
+var ICONO_CALOR = { caliente: "\u{1F525}", tibio: "\u{1F324}\uFE0F", frio: "\u2744\uFE0F", cerrado: "\u2705", perdido: "\u2716\uFE0F" };
+
+// prueba/js/consulta.js
+var DIA4 = 864e5;
+var MESES3 = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+var MES_CORTO2 = { ene: 1, feb: 2, abr: 4, jun: 6, jul: 7, sep: 9, sept: 9, set: 9, oct: 10, nov: 11, dic: 12, setiembre: 9, setiempre: 9 };
+var MESES_ADIVINABLES = ["septiembre", "octubre", "noviembre", "diciembre", "febrero"];
+var NUM2 = { un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, quince: 15, veinte: 20, treinta: 30 };
+function distancia(a2, b) {
+  if (Math.abs(a2.length - b.length) > 2) return 9;
+  let prev = Array.from({ length: b.length + 1 }, (_2, j) => j);
+  for (let i = 1; i <= a2.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a2[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+function mesDe(w2) {
+  const i = MESES3.indexOf(w2);
+  if (i >= 0) return i + 1;
+  if (MES_CORTO2[w2]) return MES_CORTO2[w2];
+  if (w2.length >= 5) {
+    for (const m of MESES_ADIVINABLES) if (distancia(w2, m) <= (m.length >= 8 ? 2 : 1)) return MESES3.indexOf(m) + 1;
+  }
+  return 0;
+}
+function local3(ms2, tz) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", weekday: "short" }).formatToParts(new Date(ms2)).map((x) => [x.type, x.value]));
+  return { y: +p.year, m: +p.month, d: +p.day, h: +p.hour % 24, min: +p.minute, dow: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(p.weekday) };
+}
+function medianoche(y2, m, d, tz) {
+  const guess = Date.UTC(y2, m - 1, d, 0, 0);
+  const l2 = local3(guess, tz);
+  return guess - (Date.UTC(l2.y, l2.m - 1, l2.d, l2.h, l2.min) - guess);
+}
+var iso = (ms2) => new Date(ms2).toISOString();
+var rangoMes = (anio, mes, tz) => ({ desde: iso(medianoche(anio, mes, 1, tz)), hasta: iso(medianoche(anio, mes + 1, 1, tz)), meses: [{ mes, anio }] });
+function separarMensaje(texto) {
+  let orden = String(texto ?? "").trim();
+  let mensaje = "";
+  const comillas = /[«"“]([^»"”]{3,})[»"”]/.exec(orden);
+  if (comillas) {
+    mensaje = comillas[1];
+    orden = (orden.slice(0, comillas.index) + " " + orden.slice(comillas.index + comillas[0].length)).trim();
+  }
+  if (!mensaje) {
+    const verbo = /\b(diles|dile|decirles|d[ií]ganles|m[aá]ndales|m[aá]ndale|escr[ií]beles|escr[ií]bele|av[ií]sales|av[ií]sale|env[ií]ales|env[ií]ale|com[eé]ntales|recu[eé]rdales|inf[oó]rmales)\s+que\s+([\s\S]{3,})$/i.exec(orden);
+    const dicho = /\b(?:con el mensaje|que diga|el mensaje|este mensaje|mensaje)\s*:?\s+(?:de\s+)?(?=\S)([\s\S]{3,})$/i.exec(orden);
+    if (verbo) {
+      mensaje = verbo[2];
+      orden = orden.slice(0, verbo.index + verbo[1].length).trim();
+    } else if (dicho && !/^(a|para|de)\s/i.test(dicho[1])) {
+      mensaje = dicho[1];
+      orden = orden.slice(0, dicho.index).trim();
+    }
+  }
+  if (!mensaje) {
+    const i = [...orden].findIndex((c, k, a2) => c === ":" && !(/\d/.test(a2[k - 1] ?? "") && /\d/.test(a2[k + 1] ?? "")));
+    if (i >= 0 && orden.slice(i + 1).trim().length >= 3) {
+      mensaje = orden.slice(i + 1).trim();
+      orden = orden.slice(0, i).trim();
+    }
+  }
+  mensaje = mensaje.trim().replace(/^["«“']+|["»”']+$/g, "").trim();
+  if (mensaje) mensaje = mensaje.charAt(0).toUpperCase() + mensaje.slice(1);
+  return { orden, mensaje };
+}
+var RE = {
+  difParar: / (para|pausa|pausar|parar|deten|detener|frena|frenar|pon en pausa) (la |esa |mi )?difusion | ya no mandes | deja de mandar | no mandes mas | para de mandar /,
+  difSeguir: / (sigue|seguir|continua|continuar|reanuda|reanudar|arranca) (con )?(la |esa |mi )?difusion /,
+  difCancelar: / (cancela|cancelar|termina|terminar|borra|borrar|quita|quitar|elimina) (la |esa |mi )?difusion /,
+  difEstado: / (como va|estado de|que paso con|como vamos con|cuantos van en|como vas con) (la |esa |mi )?difusion /,
+  leer: / (lee|leer|leete|lean|revisa|revisar|analiza|analizar|escanea|escanear|aprende|aprendete|estudia) (todos |todas )?(los |mis |las |todo el )?(chats|conversaciones|mensajes|whatsapp|historial) | (lee|leete) todo /,
+  lecturaEstado: / (como va|como vas con) (la )?lectura | cuantos chats (conoces|tienes|has leido|leiste|llevas|sabes) | que tanto (sabes|conoces|has leido) | cuantos clientes conoces /,
+  olvidar: /^ (olvida|olvidalo|olvidate|limpia|borra|quita|reinicia) (el |los |la |las |ese |esos )?(filtro|filtros|busqueda|lista|contexto|todo)? $|^ (empieza|empezar|empecemos) de nuevo |^ desde cero $/,
+  oportunidades: / (a )?quien(es)? (le |les )?(hablo|escribo|marco|llamo|doy seguimiento|contesto primero|atiendo|busco) | que hago hoy | prioridades | oportunidades | con quien (empiezo|sigo) | quien(es)? me (conviene|urge|urgen|convienen) | a quien(es)? (debo|deberia|tengo que) (hablar|escribir|marcar|llamar|contestar) | quien(es)? (estan|esta) mas caliente/,
+  masivo: / (mandale|mandales|mandarles|mandarle|enviale|enviales|enviarles|escribele|escribeles|escribirles|hablale|hablales|diles|dile|decirles|avisales|avisale|recuerdales|invitales|ofreceles|comentales|felicitales|contactales|revive|revivelos|reactiva|reactivalos|difusion a|difundir|haz una difusion|manda (un )?mensaje|mandar (un )?mensaje|envia (un )?mensaje|mensaje a (todos|todas|los|las|mis|esos)) /,
+  pregunta: / (dame|dime|quien|quienes|cuantos|cuantas|lista|listado|busca|buscame|muestrame|ensename|ver|filtra|cuales|interesados|interesadas|clientes|prospectos|tengo|hay|traeme|saca|sacame) /,
+  referencia: / (esos|esas|ellos|ellas|de ahi|esa lista|los mismos|las mismas|estos|estas|de esa busqueda) /,
+  siguiente: /^ (y|ahora|tambien|y ahora|pero|ahora solo) /,
+  solo: /^ (solo|nada mas|nomas|unicamente|solamente) /,
+  todos: / (todos|todas|todo el mundo|a todo mundo) /,
+  desconocidos: / (todos (mis|los) (contactos|chats)|todo el mundo|a todo mundo|aunque no sean clientes|incluye(ndo)? desconocidos|sin datos de venta|incluye(ndo)? a todos) /,
+  foto: / (foto|fotos|imagen|imagenes) /,
+  confirmarCita: / (confirma|confirmales|recuerdales|recordatorio)\w* .*\bcita/
+};
+function filtrosDe(t, { ahora, tz, alias }) {
+  const f = {};
+  for (const { modelo, pos } of modelosEn(t, alias)) {
+    const antes = t.slice(Math.max(0, pos - 26), pos + 1);
+    if (/ (que no sean?|no sean|sin|menos|excepto|salvo|ni|no)( (de|del|la|el|los|las|en))? $/.test(antes)) (f.sinModelos ??= []).push(modelo);
+    else (f.modelos ??= []).push(modelo);
+  }
+  const ahoraL = local3(ahora, tz);
+  const palabras = t.trim().split(" ");
+  const meses = [];
+  palabras.forEach((w2, i) => {
+    const m = mesDe(w2);
+    if (m) meses.push({ mes: m, i });
+  });
+  const anioDe = (i) => {
+    const sig = palabras[i + 1] === "de" || palabras[i + 1] === "del" ? palabras[i + 2] : palabras[i + 1];
+    if (/^(19|20)\d{2}$/.test(sig ?? "")) return Number(sig);
+    const resto = ` ${palabras.slice(i + 1, i + 5).join(" ")} `;
+    if (/^ (del |de )?(ano|anio) pasado /.test(resto)) return ahoraL.y - 1;
+    if (/^ (de |del )?(este|esta) (ano|anio) /.test(resto)) return ahoraL.y;
+    return null;
+  };
+  const anioPorDefecto = (mes) => mes <= ahoraL.m ? ahoraL.y : ahoraL.y - 1;
+  let fechaTexto = "";
+  if (meses.length) {
+    const a2 = meses[0], b = meses.at(-1);
+    const entre = meses.length >= 2 && new RegExp(` (de|desde|entre) ${palabras[a2.i]} (a|al|hasta|y) (el mes de )?${palabras[b.i]} `).test(t);
+    if (entre) {
+      const anioB = anioDe(b.i) ?? anioDe(a2.i) ?? anioPorDefecto(b.mes);
+      const anioA = b.mes >= a2.mes ? anioB : anioB - 1;
+      const lista = [];
+      for (let y2 = anioA, m = a2.mes; y2 < anioB || y2 === anioB && m <= b.mes; m === 12 ? (m = 1, y2++) : m++) lista.push({ mes: m, anio: y2 });
+      f.fechas = [{ desde: iso(medianoche(anioA, a2.mes, 1, tz)), hasta: iso(medianoche(anioB, b.mes + 1, 1, tz)), meses: lista, anioDicho: Boolean(anioDe(b.i) ?? anioDe(a2.i)) }];
+      fechaTexto = `de ${MESES3[a2.mes - 1]} a ${MESES3[b.mes - 1]} ${anioB}`;
+    } else if (/ desde /.test(t) && new RegExp(` desde ${palabras[a2.i]} `).test(t)) {
+      const anio = anioDe(a2.i) ?? anioPorDefecto(a2.mes);
+      f.fechas = [{ desde: iso(medianoche(anio, a2.mes, 1, tz)), hasta: iso(ahora + DIA4) }];
+      fechaTexto = `desde ${MESES3[a2.mes - 1]} ${anio}`;
+    } else {
+      f.fechas = meses.map(({ mes, i }) => {
+        const dicho = anioDe(i);
+        return { ...rangoMes(dicho ?? anioPorDefecto(mes), mes, tz), mes, anio: dicho ?? anioPorDefecto(mes), anioDicho: Boolean(dicho) };
+      });
+      fechaTexto = `en ${f.fechas.map((r) => `${MESES3[r.mes - 1]} ${r.anio}`).join(" o ")}`;
+    }
+  } else {
+    const anio = / (de|del|en|desde) (19|20)(\d{2}) /.exec(t);
+    const inicioHoy = medianoche(ahoraL.y, ahoraL.m, ahoraL.d, tz);
+    const ultimos = / (ultimos|ultimas|los ultimos|las ultimas|en los ultimos|en las ultimas) (\d{1,3}|un|una|dos|tres|cuatro|cinco|seis|siete|ocho|diez|quince|veinte|treinta) (dias|semanas|meses) /.exec(t);
+    if (anio) {
+      const y2 = Number(`${anio[2]}${anio[3]}`);
+      f.fechas = [{ desde: iso(medianoche(y2, 1, 1, tz)), hasta: iso(medianoche(y2 + 1, 1, 1, tz)), meses: Array.from({ length: 12 }, (_2, i) => ({ mes: i + 1, anio: y2 })), anioDicho: true }];
+      fechaTexto = `en ${y2}`;
+    } else if (/ (del|el|de este) (ano|anio) pasado /.test(t) && !/ hace /.test(t)) {
+      const y2 = ahoraL.y - 1;
+      f.fechas = [{ desde: iso(medianoche(y2, 1, 1, tz)), hasta: iso(medianoche(y2 + 1, 1, 1, tz)), meses: Array.from({ length: 12 }, (_2, i) => ({ mes: i + 1, anio: y2 })), anioDicho: true }];
+      fechaTexto = `en ${y2}`;
+    } else if (ultimos) {
+      const n = NUM2[ultimos[2]] ?? Number(ultimos[2]);
+      const u = ultimos[3] === "dias" ? 1 : ultimos[3] === "semanas" ? 7 : 30;
+      f.fechas = [{ desde: iso(ahora - n * u * DIA4), hasta: iso(ahora + 6e4) }];
+      fechaTexto = `en los \xFAltimos ${n} ${ultimos[3] === "dias" ? "d\xEDas" : ultimos[3]}`;
+    } else if (/ (ultima semana|ultimo mes) /.test(t)) {
+      const n = / ultima semana /.test(t) ? 7 : 30;
+      f.fechas = [{ desde: iso(ahora - n * DIA4), hasta: iso(ahora + 6e4) }];
+      fechaTexto = n === 7 ? "en la \xFAltima semana" : "en el \xFAltimo mes";
+    } else if (/ (de|del|desde|en|que llegaron|que escribieron|que me escribieron|escribieron) hoy | hoy $/.test(t) && !RE.oportunidades.test(t)) {
+      f.fechas = [{ desde: iso(inicioHoy), hasta: iso(inicioHoy + DIA4 + 36e5) }];
+      fechaTexto = "hoy";
+    } else if (/ ayer /.test(t)) {
+      f.fechas = [{ desde: iso(medianoche(ahoraL.y, ahoraL.m, ahoraL.d - 1, tz)), hasta: iso(inicioHoy) }];
+      fechaTexto = "ayer";
+    } else if (/ esta semana /.test(t)) {
+      f.fechas = [{ desde: iso(medianoche(ahoraL.y, ahoraL.m, ahoraL.d - (ahoraL.dow + 6) % 7, tz)), hasta: iso(ahora + 6e4) }];
+      fechaTexto = "esta semana";
+    } else if (/ (semana pasada|la otra semana) /.test(t)) {
+      const lunes = ahoraL.d - (ahoraL.dow + 6) % 7;
+      f.fechas = [{ desde: iso(medianoche(ahoraL.y, ahoraL.m, lunes - 7, tz)), hasta: iso(medianoche(ahoraL.y, ahoraL.m, lunes, tz)) }];
+      fechaTexto = "la semana pasada";
+    } else if (/ (este mes|del mes) /.test(t)) {
+      f.fechas = [{ ...rangoMes(ahoraL.y, ahoraL.m, tz), mes: ahoraL.m, anio: ahoraL.y }];
+      fechaTexto = "este mes";
+    } else if (/ (mes pasado|el otro mes) /.test(t)) {
+      const y2 = ahoraL.m === 1 ? ahoraL.y - 1 : ahoraL.y, m = ahoraL.m === 1 ? 12 : ahoraL.m - 1;
+      f.fechas = [{ ...rangoMes(y2, m, tz), mes: m, anio: y2 }];
+      fechaTexto = `el mes pasado (${MESES3[m - 1]})`;
+    }
+  }
+  if (f.fechas) {
+    f.fechaTexto = fechaTexto;
+    f.fechaDe = / (escribieron|escribio|me escribieron|hablaron|hablamos|platicaron|platicamos|platique|contestaron|activos|activas|movimiento|mensajes|escribe|hablo|platico) /.test(t) ? "actividad" : "llegada";
+  }
+  const calor = [];
+  if (/ (caliente|calientes|hot) /.test(t)) calor.push("caliente");
+  if (/ (tibio|tibios|tibia|tibias) /.test(t)) calor.push("tibio");
+  if (/ (frio|frios|fria|frias) /.test(t)) calor.push("frio");
+  if (/ (perdido|perdidos|perdida|perdidas|descartados) /.test(t)) calor.push("perdido");
+  if (/ (vendido|vendidos|vendidas|cerrados|cerradas|ya compraron|compraron conmigo|ventas cerradas) /.test(t)) calor.push("cerrado");
+  if (calor.length) f.calor = calor;
+  if (/ (no (me )?(contestan|contestaron|responden|respondieron|contesta|responde|han contestado|han respondido)|dejaron de contestar|ya no contestan|me dejaron en visto|en visto|se enfriaron|sin contestarme|no me pelan|ghostearon) /.test(t)) f.situacion = "no-contesta";
+  else if (/ (me esperan|esperan respuesta|estan esperando|esperando respuesta|no les he contestado|no he contestado|pendientes|les debo respuesta|debo respuesta|sin respuesta|me escribieron y no) /.test(t)) f.situacion = "te-espera";
+  const hace = / (desde hace|hace mas de|mas de|hace|en) (\d{1,3}|un|una|dos|tres|cuatro|cinco|seis|siete|ocho|diez|quince|veinte|treinta) (dia|dias|semana|semanas|mes|meses) /.exec(t);
+  if (hace && (f.situacion || / (sin hablar|no he hablado|no hablamos|no platicamos|no les he escrito|no le he escrito|sin escribir|olvidados) /.test(t) || / desde hace | hace mas de /.test(t))) {
+    const n = NUM2[hace[2]] ?? Number(hace[2]);
+    f.diasSinHablar = n * (/^d/.test(hace[3]) ? 1 : /^s/.test(hace[3]) ? 7 : 30);
+    if (f.fechas && !meses.length && f.fechaTexto?.startsWith("en los \xFAltimos")) {
+      delete f.fechas;
+      delete f.fechaTexto;
+      delete f.fechaDe;
+    }
+  }
+  const senales = [];
+  if (/ (credito|financiamiento|financiado|financiar|a meses|mensualidades|mensualidad) /.test(t)) senales.push("credito");
+  if (/ (precio|precios|cotizacion|cotizaciones|cotizaron|cotizar|cuanto cuesta) /.test(t) && !/ (les |le )?(mande|mandaste|envie|enviaste|pase|pasaste) (la |el |su )?(precio|cotizacion) /.test(t)) senales.push("precio");
+  if (/ (de contado|al contado|en efectivo|contado) /.test(t)) senales.push("contado");
+  if (/ (a cuenta|su auto a cuenta|su carro a cuenta|dan su (auto|carro)|toma de auto|valuacion|avaluo) /.test(t)) senales.push("aCuenta");
+  if (/ (prueba de manejo|manejarlo|manejarla) /.test(t)) senales.push("prueba");
+  if (/ (enganche|anticipo) /.test(t)) senales.push("enganche");
+  if (/ (pidieron|pidio|quieren|quiere|agendaron|tienen|tiene|con) (una |la )?(cita|visita) /.test(t)) senales.push("cita");
+  if (/ (apartar|apartarlo|apartarla|apartado|lo apartan) /.test(t)) senales.push("aparta");
+  if (/ (disponibilidad|colores|existencia) /.test(t)) senales.push("disponibilidad");
+  if (senales.length) f.senales = [...new Set(senales)];
+  if (/ (les |le )?(mande|mandaste|envie|enviaste|pase|pasaste|di|diste) (la |el |su |una )?(corrida|precio|cotizacion|cotizaciones|corridas) /.test(t)) f.corrida = true;
+  if (/ (del|por el|por|de los|por los) (anuncio|anuncios|publicidad|face|facebook|instagram|insta|meta) | de (facebook|face|instagram|insta|meta) /.test(t)) f.anuncio = true;
+  const etq = / (con (la )?etiqueta|etiquetados como|etiquetadas como|etiquetados|etiquetadas|etiqueta) ([a-z0-9]+( [a-z0-9]+)?) /.exec(t);
+  if (etq) {
+    const palabrasEtq = etq[3].split(" ").filter((w2) => !["de", "del", "que", "y", "o", "en", "los", "las", "a", "con"].includes(w2));
+    if (palabrasEtq.length) f.etiqueta = palabrasEtq.join(" ");
+  }
+  if (/ (postventa|post venta|ya compraron conmigo|de servicio) /.test(t)) f.tipos = / (incluye|incluyendo|tambien|y los de) (los de )?(postventa|post venta) /.test(t) ? ["cliente", "postventa"] : ["postventa"];
+  if (RE.desconocidos.test(t)) f.desconocidos = true;
+  const lim = / (los|las|top|primeros|primeras) (\d{1,3}) (?!dias|semanas|meses|anos)/.exec(t) ?? / (\d{1,3}) (mas|clientes|prospectos|interesados) /.exec(t);
+  if (lim && !/^(19|20)\d{2}$/.test(lim[2] ?? lim[1])) {
+    const n = Number(/^\d+$/.test(lim[2] ?? "") ? lim[2] : lim[1]);
+    if (n > 0 && n <= 500) f.limite = n;
+  }
+  return f;
+}
+var NOMBRE_CALOR = { caliente: "calientes", tibio: "tibios", frio: "fr\xEDos", perdido: "perdidos", cerrado: "vendidos" };
+function describir(f = {}) {
+  const p = [];
+  if (f.claves?.length) p.push(`los ${f.claves.length} de tu lista`);
+  if (f.modelos?.length) p.push(`interesados en ${f.modelos.join(" o ")}`);
+  if (f.sinModelos?.length) p.push(`que no sean de ${f.sinModelos.join(" ni ")}`);
+  if (f.fechas?.length) p.push(`${f.fechaDe === "actividad" ? "escribieron" : "llegaron"} ${f.fechaTexto || ""}`.trim());
+  if (f.calor?.length) p.push(f.calor.map((c) => NOMBRE_CALOR[c] ?? c).join(" o "));
+  if (f.situacion) p.push(f.situacion === "te-espera" ? "te esperan respuesta" : "ya no contestan");
+  if (f.diasSinHablar) p.push(`sin hablar hace ${f.diasSinHablar}+ d\xEDas`);
+  if (f.senales?.length) p.push(`pidieron ${f.senales.map((s) => NOMBRE_SENAL[s] ?? s).join(" o ")}`);
+  if (f.corrida) p.push("les mandaste precio o corrida");
+  if (f.anuncio) p.push("llegaron por el anuncio");
+  if (f.etiqueta) p.push(`con etiqueta \xAB${f.etiqueta}\xBB`);
+  if (f.tipos?.includes("postventa")) p.push(f.tipos.includes("cliente") ? "incluye postventa" : "postventa");
+  if (f.desconocidos) p.push("incluye chats sin datos de venta");
+  if (f.limite) p.push(`los ${f.limite} primeros`);
+  return p.join(" \xB7 ") || (f.todos ? "todos tus clientes" : "tus clientes");
+}
+var CATEGORIAS = ["claves", "modelos", "sinModelos", "fechas", "fechaTexto", "fechaDe", "calor", "situacion", "diasSinHablar", "senales", "corrida", "anuncio", "etiqueta", "tipos", "desconocidos", "limite"];
+var hayFiltros = (f) => CATEGORIAS.some((k) => f[k] !== void 0 && !["fechaTexto", "fechaDe"].includes(k));
+function entenderConsulta(texto, { ahora = Date.now(), tz = "America/Monterrey", previo = null, modelosExtra = [] } = {}) {
+  const ms2 = typeof ahora === "number" ? ahora : new Date(ahora).getTime();
+  const limpio = String(texto ?? "").trim().replace(/^\s*\/?\s*sof[ií]a[\s,;:]*/i, "");
+  if (!limpio) return null;
+  const { orden, mensaje } = separarMensaje(limpio);
+  const t = plano(orden.replace(/[¿?¡!]/g, " "));
+  const alias = modelosExtra.length ? aliasModelos(modelosExtra) : void 0;
+  const base = { mensaje };
+  if (RE.difCancelar.test(t)) return { ...base, intencion: "difusion", control: "cancelar" };
+  if (RE.difParar.test(t)) return { ...base, intencion: "difusion", control: "parar" };
+  if (RE.difSeguir.test(t)) return { ...base, intencion: "difusion", control: "seguir" };
+  if (RE.difEstado.test(t)) return { ...base, intencion: "difusion", control: "estado" };
+  if (RE.olvidar.test(t)) return { ...base, intencion: "olvidar" };
+  if (RE.lecturaEstado.test(t)) return { ...base, intencion: "lectura-estado" };
+  if (RE.leer.test(t)) return { ...base, intencion: "leer" };
+  const propios = filtrosDe(t, { ahora: ms2, tz, alias });
+  if (RE.todos.test(t)) propios.todos = true;
+  const vigente = previo?.filtros && ms2 - Number(previo.at ?? 0) < 30 * 6e4 ? previo : null;
+  let filtros = propios, seguimiento = null;
+  if (vigente && (RE.referencia.test(t) || RE.solo.test(t) || RE.siguiente.test(t) && hayFiltros(propios))) {
+    filtros = { ...vigente.filtros, ...propios };
+    seguimiento = RE.referencia.test(t) || RE.solo.test(t) ? "agrega" : "cambia";
+    if (propios.fechas && !propios.fechaDe) filtros.fechaDe = vigente.filtros.fechaDe;
+  }
+  const filtrosLimpios = Object.fromEntries(Object.entries(filtros).filter(([, v]) => v !== void 0));
+  const out = { ...base, filtros: filtrosLimpios, descripcion: describir(filtrosLimpios), seguimiento };
+  if (RE.oportunidades.test(t) && !hayFiltros(propios)) return { ...out, intencion: "oportunidades" };
+  if (RE.masivo.test(t) || mensaje && /^ (a|para) (los|las|todos|todas|esos|esas) /.test(t)) {
+    const foto = RE.foto.test(t), cita = RE.confirmarCita.test(t) || / (confirmales|confirma) /.test(t) && / citas? /.test(t);
+    return { ...out, intencion: "masivo", foto, cita, faltaQuien: !hayFiltros(filtrosLimpios) && !filtrosLimpios.todos };
+  }
+  if (hayFiltros(propios) || seguimiento || RE.pregunta.test(t)) {
+    if (!hayFiltros(filtrosLimpios) && !/ (clientes|prospectos|interesados|interesadas|todos|todas|cartera) /.test(t)) return null;
+    return { ...out, intencion: "consulta" };
+  }
+  return null;
+}
+function cumple(f, ev, q2 = {}) {
+  const tipos = q2.tipos?.length ? q2.tipos : ["cliente", ...q2.desconocidos ? ["desconocido"] : []];
+  if (!tipos.includes(f.tipo) || f.negocio && !q2.desconocidos) return false;
+  if (q2.modelos?.length && !q2.modelos.some((m) => f.modelos?.includes(m))) return false;
+  if (q2.sinModelos?.length && q2.sinModelos.includes(f.modelo)) return false;
+  if (q2.fechas?.length && !q2.fechas.some((r) => enRango(f, r, q2.fechaDe))) return false;
+  if (q2.calor?.length ? !q2.calor.includes(ev.calor) : ["perdido", "cerrado"].includes(ev.calor)) return false;
+  if (q2.situacion && ev.situacion !== q2.situacion) return false;
+  if (q2.diasSinHablar && !(ev.dias >= q2.diasSinHablar)) return false;
+  if (q2.senales?.length && !q2.senales.some((k) => f.senales?.[k])) return false;
+  if (q2.corrida && !f.corridaAt) return false;
+  if (q2.anuncio && !f.anuncio) return false;
+  if (q2.etiqueta) {
+    const buscada = plano(q2.etiqueta).trim();
+    if (!(f.etiquetas?.nombres ?? []).some((e) => plano(e).includes(` ${buscada} `) || plano(e).trim() === buscada)) return false;
+  }
+  return true;
+}
+function enRango(f, r, fechaDe = "llegada") {
+  const dentro = (x) => Boolean(x) && x >= r.desde && x < r.hasta;
+  const porEtiqueta = (r.meses ?? (r.mes ? [{ mes: r.mes, anio: r.anio }] : [])).some((m) => (f.mesesEtiqueta ?? []).some((e) => e.mes === m.mes && (e.anio ? e.anio === m.anio : !r.anioDicho)));
+  if (fechaDe === "actividad") {
+    const meses = r.meses ?? (r.mes ? [{ mes: r.mes, anio: r.anio }] : null);
+    if (meses) return meses.some((m) => (f.meses ?? []).includes(`${m.anio}-${String(m.mes).padStart(2, "0")}`)) || porEtiqueta;
+    return dentro(f.ultimoInAt) || dentro(f.ultimoAt);
+  }
+  return dentro(f.primerAt) || porEtiqueta;
+}
+function filtrosSeguros(x) {
+  if (!x || typeof x !== "object" || Array.isArray(x)) return {};
+  const txt = (v, n = 40) => String(v ?? "").slice(0, n);
+  const lista = (v, ok) => Array.isArray(v) ? [...new Set(v.map((s) => txt(s)).filter(ok))].slice(0, 12) : void 0;
+  const fecha = (v) => typeof v === "string" && !Number.isNaN(Date.parse(v)) ? new Date(v).toISOString() : null;
+  const out = {
+    // Una lista fija de chats («a esos», después de «¿a quién le hablo hoy?»).
+    claves: Array.isArray(x.claves) ? [...new Set(x.claves.map(String).filter((s) => /^wa:\d{6,20}$/.test(s)))].slice(0, 500) : void 0,
+    modelos: lista(x.modelos, (s) => s.length >= 2),
+    sinModelos: lista(x.sinModelos, (s) => s.length >= 2),
+    fechas: Array.isArray(x.fechas) ? x.fechas.slice(0, 12).map((r) => ({
+      desde: fecha(r?.desde),
+      hasta: fecha(r?.hasta),
+      ...Number.isInteger(r?.mes) && r.mes >= 1 && r.mes <= 12 ? { mes: r.mes } : {},
+      ...Number.isInteger(r?.anio) ? { anio: r.anio } : {},
+      ...Array.isArray(r?.meses) ? { meses: r.meses.slice(0, 24).filter((m) => Number.isInteger(m?.mes) && Number.isInteger(m?.anio)).map((m) => ({ mes: m.mes, anio: m.anio })) } : {},
+      anioDicho: Boolean(r?.anioDicho)
+    })).filter((r) => r.desde && r.hasta) : void 0,
+    fechaTexto: x.fechaTexto ? txt(x.fechaTexto, 60) : void 0,
+    fechaDe: x.fechaDe === "actividad" ? "actividad" : x.fechas ? "llegada" : void 0,
+    calor: lista(x.calor, (s) => ["caliente", "tibio", "frio", "perdido", "cerrado"].includes(s)),
+    situacion: ["te-espera", "no-contesta"].includes(x.situacion) ? x.situacion : void 0,
+    diasSinHablar: Number.isFinite(Number(x.diasSinHablar)) && Number(x.diasSinHablar) > 0 ? Math.min(3650, Math.round(Number(x.diasSinHablar))) : void 0,
+    senales: lista(x.senales, (s) => Object.hasOwn(NOMBRE_SENAL, s)),
+    corrida: x.corrida === true || void 0,
+    anuncio: x.anuncio === true || void 0,
+    etiqueta: x.etiqueta ? txt(x.etiqueta, 40) : void 0,
+    tipos: lista(x.tipos, (s) => ["cliente", "postventa", "desconocido"].includes(s)),
+    desconocidos: x.desconocidos === true || void 0,
+    limite: Number.isInteger(x.limite) && x.limite > 0 ? Math.min(500, x.limite) : void 0,
+    todos: x.todos === true || void 0
+  };
+  for (const k of Object.keys(out)) if (out[k] === void 0 || Array.isArray(out[k]) && !out[k].length) delete out[k];
+  return out;
+}
+
+// prueba/servidor/lectura.mjs
+var DIA5 = 864e5;
+var TZ = "America/Monterrey";
+var MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+var isoMax2 = (...xs) => xs.filter(Boolean).sort().at(-1) ?? null;
+var isoMin2 = (...xs) => xs.filter(Boolean).sort()[0] ?? null;
+var ceder = () => new Promise((r) => setTimeout(r, 0));
+var RANGO_CALOR = { caliente: 0, tibio: 1, frio: 2, perdido: 3, cerrado: 4 };
+var NOMBRE_CALOR2 = { caliente: "caliente", tibio: "tibio", frio: "fr\xEDo", perdido: "perdido", cerrado: "vendido" };
+function variantes(numero2) {
+  const n = String(numero2 ?? "").replace(/\D/g, "");
+  if (n.length === 13 && n.startsWith("521")) return [n, `52${n.slice(3)}`];
+  if (n.length === 12 && n.startsWith("52")) return [n, `521${n.slice(2)}`];
+  return [n];
+}
+var deNumero = (mapa, id) => {
+  for (const v of variantes(id)) if (mapa?.[v]) return mapa[v];
+  return null;
+};
+var modelosDe = (inventario) => [...new Set((inventario ?? []).map((a2) => a2?.modelo).filter(Boolean))];
+var memorias = /* @__PURE__ */ new WeakMap();
+function memoriaDe(store) {
+  let m = memorias.get(store);
+  if (!m) memorias.set(store, m = { cache: /* @__PURE__ */ new Map(), guardadas: null, cola: Promise.resolve() });
+  return m;
+}
+function firmaDe(c, l2, etq, contacto, difAt, extra) {
+  const x = l2 ?? {};
+  return [
+    VERSION_LECTOR,
+    c.lastAt,
+    c.count,
+    c.primerAt,
+    x.calor,
+    x.calorManual,
+    x.tipo,
+    x.tipoManual,
+    x.personal,
+    x.postventa,
+    x.noPromociones,
+    x.pideBorrar,
+    x.interes,
+    x.nombreCliente,
+    x.nombre,
+    x.formaPago,
+    x.cita,
+    x.actualizado,
+    x.at,
+    (etq ?? []).join(","),
+    contacto ? `${contacto.guardado ?? ""}~${contacto.negocio ? 1 : 0}` : "",
+    difAt ?? "",
+    extra
+  ].join("|");
+}
+async function insumos(store) {
+  const [index, leads, etiquetas, contactos, recientes, inventario, citas] = await Promise.all(
+    ["inbox:index", "leads:index", "wa:etiquetas", "wa:contactos", "difusion:recientes", "ventas:inventario", "agenda:citas"].map((k) => store.get(k))
+  );
+  return { index: index ?? {}, leads: leads ?? {}, etiquetas: etiquetas ?? {}, contactos: contactos ?? {}, recientes: recientes ?? {}, inventario: inventario ?? [], citas: citas ?? [] };
+}
+function fichas(store, cfg = {}, ins = null) {
+  const m = memoriaDe(store);
+  const r = m.cola.then(() => calcularFichas(store, cfg, ins, m));
+  m.cola = r.catch(() => {
+  });
+  return r;
+}
+async function calcularFichas(store, cfg, ins, m) {
+  const x = ins ?? await insumos(store);
+  const tz = cfg.zonaHoraria || TZ;
+  if (!m.guardadas) m.guardadas = await store.get("lectura:fichas") ?? {};
+  const modelosExtra = modelosDe(x.inventario);
+  const extra = modelosExtra.join(",");
+  const out = /* @__PURE__ */ new Map();
+  let leidas = 0;
+  for (const [clave, c] of Object.entries(x.index)) {
+    if (!clave.startsWith("wa:") || clave.endsWith(":0") || !c) continue;
+    const id = clave.slice(3);
+    const l2 = x.leads[clave];
+    const etq = deNumero(x.etiquetas, id);
+    const contacto = deNumero(x.contactos, id);
+    const firma = firmaDe(c, l2, etq, contacto, x.recientes[clave], extra);
+    let hit = m.cache.get(clave);
+    if (!hit || hit.firma !== firma) {
+      const g = m.guardadas[clave];
+      if (g && g.f === firma) hit = { firma, ficha: g.x };
+      else {
+        const msgs = await store.get(`inbox:c:${clave}`) ?? [];
+        hit = { firma, ficha: leerChat({ msgs, conv: c, lead: l2, etiquetas: etq ?? [], contacto, difusionAt: x.recientes[clave], modelosExtra, tz }) };
+        m.guardadas[clave] = { f: firma, x: hit.ficha };
+        leidas++;
+        if (leidas % 50 === 0) await ceder();
+      }
+      m.cache.set(clave, hit);
+    }
+    out.set(clave, hit.ficha);
+  }
+  if (leidas) {
+    for (const k of Object.keys(m.guardadas)) if (!out.has(k)) {
+      delete m.guardadas[k];
+      m.cache.delete(k);
+    }
+    await store.put("lectura:fichas", m.guardadas);
+    const clientes = [...out.values()].filter((f) => f.tipo === "cliente").length;
+    const est = await store.get("lectura:estado") ?? {};
+    await store.put("lectura:estado", { ...est, chats: out.size, clientes, fichasAt: (/* @__PURE__ */ new Date()).toISOString() });
+  }
+  return out;
+}
+async function fichaDe(store, cfg, clave) {
+  const x = await insumos(store);
+  const c = x.index[clave];
+  if (!c || !clave.startsWith("wa:")) return null;
+  const id = clave.slice(3);
+  const msgs = await store.get(`inbox:c:${clave}`) ?? [];
+  return leerChat({ msgs, conv: c, lead: x.leads[clave], etiquetas: deNumero(x.etiquetas, id) ?? [], contacto: deNumero(x.contactos, id), difusionAt: x.recientes[clave], modelosExtra: modelosDe(x.inventario), tz: cfg.zonaHoraria || TZ });
+}
+function lineaFicha(f, ahora = Date.now(), { conCita = false, tz = TZ } = {}) {
+  if (!f) return "";
+  const ev = evaluar(f, ahora, { conCita });
+  return `\u{1F4DA} ${[f.modelos?.length ? f.modelos.slice(0, 3).join(", ") : null, `${ICONO_CALOR[ev.calor] ?? ""} ${NOMBRE_CALOR2[ev.calor] ?? ev.calor}`, ev.motivo, f.primerAt && `lleg\xF3 ${mesTexto(f.primerAt, tz)}`].filter(Boolean).join(" \xB7 ")}`;
+}
+var conCitaDe = (citas, ahora) => new Set(citas.filter((c) => c.estado === "apartada" && Date.parse(c.id) > ahora - 7 * DIA5).map((c) => `${c.canal || "wa"}:${c.cliente}`));
+function mesTexto(isoFecha, tz) {
+  if (!isoFecha) return "";
+  const [y2, m] = mesLocal(isoFecha, tz).split("-");
+  return `${MESES_CORTOS[Number(m) - 1]} ${y2}`;
+}
+function filaDe(clave, f, ev, q2, tz) {
+  const modelo = q2.modelos?.length ? q2.modelos.includes(f.modelo) ? f.modelo : q2.modelos.find((m) => f.modelos?.includes(m)) ?? f.modelo : f.modelo;
+  return {
+    clave,
+    id: clave.slice(3),
+    final: clave.slice(-4),
+    nombre: f.nombre || "",
+    modelo: modelo || null,
+    modelos: f.modelos ?? [],
+    calor: ev.calor,
+    situacion: ev.situacion,
+    motivo: ev.motivo,
+    dias: ev.dias,
+    ultimo: String(f.ultimoTexto ?? "").slice(0, 90),
+    ultimoAt: f.ultimoAt,
+    ultimoDir: f.ultimoDir,
+    mes: mesTexto(f.primerAt, tz),
+    primerAt: f.primerAt
+  };
+}
+var ordenFilas = (a2, b) => (RANGO_CALOR[a2.calor] ?? 9) - (RANGO_CALOR[b.calor] ?? 9) || Number(b.situacion === "te-espera") - Number(a2.situacion === "te-espera") || String(b.ultimoAt ?? "").localeCompare(String(a2.ultimoAt ?? ""));
+async function consultar(store, cfg, filtros = {}, ahora = /* @__PURE__ */ new Date(), { max = 50 } = {}) {
+  const q2 = filtrosSeguros(filtros);
+  const t = ahora.getTime();
+  const tz = cfg.zonaHoraria || TZ;
+  const x = await insumos(store);
+  const todas = await fichas(store, cfg, x);
+  const conCita = conCitaDe(x.citas, t);
+  const soloEstos = q2.claves ? new Set(q2.claves) : null;
+  let filas = [];
+  let sinDatos = 0;
+  for (const [clave, f] of todas) {
+    if (soloEstos && !soloEstos.has(clave)) continue;
+    const ev = evaluar(f, t, { conCita: conCita.has(clave) });
+    if (!cumple(f, ev, q2)) {
+      if (!q2.desconocidos && f.tipo === "desconocido" && !f.negocio && cumple(f, ev, { ...q2, desconocidos: true })) sinDatos++;
+      continue;
+    }
+    filas.push(filaDe(clave, f, ev, q2, tz));
+  }
+  filas.sort(ordenFilas);
+  if (q2.limite) filas = filas.slice(0, q2.limite);
+  const cuentas = { caliente: 0, tibio: 0, frio: 0, teEspera: 0, noContesta: 0 };
+  for (const r of filas) {
+    if (cuentas[r.calor] !== void 0) cuentas[r.calor]++;
+    if (r.situacion === "te-espera") cuentas.teEspera++;
+    if (r.situacion === "no-contesta") cuentas.noContesta++;
+  }
+  return { total: filas.length, cuentas, filas: filas.slice(0, max), sinDatos, descripcion: describir(q2), conocidos: todas.size };
+}
+async function oportunidades(store, cfg, ahora = /* @__PURE__ */ new Date(), { max = 10 } = {}) {
+  const t = ahora.getTime();
+  const tz = cfg.zonaHoraria || TZ;
+  const x = await insumos(store);
+  const todas = await fichas(store, cfg, x);
+  const conCita = conCitaDe(x.citas, t);
+  const hoy = diaLocal(t, tz), manana = diaLocal(t + DIA5, tz);
+  const citaPronto = new Set(x.citas.filter((c) => c.estado === "apartada" && [hoy, manana].includes(diaLocal(Date.parse(c.id), tz))).map((c) => `${c.canal || "wa"}:${c.cliente}`));
+  const dias = (iso2) => iso2 ? (t - Date.parse(iso2)) / DIA5 : Infinity;
+  const lista = [];
+  for (const [clave, f] of todas) {
+    if (f.tipo !== "cliente" || f.negocio || f.noEscribir || f.perdidoAt || citaPronto.has(clave)) continue;
+    if (dias(x.recientes[clave]) < 3) continue;
+    if (f.ultimoDir === "out" && dias(f.ultimoManualAt) < 1) continue;
+    const ev = evaluar(f, t, { conCita: conCita.has(clave) });
+    if (["perdido", "cerrado"].includes(ev.calor)) continue;
+    let puntos = 0;
+    if (ev.situacion === "te-espera" && dias(f.ultimoAt) <= 7) puntos += 50 - dias(f.ultimoAt) * 4;
+    if (ev.senalCaliente) puntos += 40;
+    if (ev.calor === "caliente" && ["mario", "etiqueta", "sofia"].includes(ev.por)) puntos += 30;
+    if (f.corridaAt && ev.situacion === "no-contesta" && dias(f.corridaAt) >= 2 && dias(f.corridaAt) <= 10) puntos += 25;
+    if (ev.senalTibia) puntos += 10;
+    if (puntos <= 0) continue;
+    lista.push({ ...filaDe(clave, f, ev, {}, tz), puntos: Math.round(puntos) });
+  }
+  return lista.sort((a2, b) => b.puntos - a2.puntos || String(b.ultimoAt).localeCompare(String(a2.ultimoAt))).slice(0, max);
+}
+function diaLocal(ms2, tz) {
+  try {
+    return new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(ms2));
+  } catch {
+    return new Date(ms2).toISOString().slice(0, 10);
+  }
+}
+async function audienciaConsulta(store, cfg, filtros = {}, ahora = /* @__PURE__ */ new Date(), { propio = "" } = {}) {
+  const q2 = filtrosSeguros(filtros);
+  const t = ahora.getTime();
+  const tz = cfg.zonaHoraria || TZ;
+  const x = await insumos(store);
+  const todas = await fichas(store, cfg, x);
+  const conCita = conCitaDe(x.citas, t);
+  const soloEstos = q2.claves ? new Set(q2.claves) : null;
+  const viejoOk = (q2.fechas ?? []).some((r) => Date.parse(r.desde) < t - 365 * DIA5) || (q2.diasSinHablar ?? 0) >= 300;
+  const propio10 = String(propio ?? "").replace(/\D/g, "").slice(-10);
+  const lista = [];
+  const excluidos = { personal: 0, noEscribir: 0, recientes: 0, viejos: 0 };
+  for (const [clave, f] of todas) {
+    if (propio10 && clave.endsWith(propio10) || soloEstos && !soloEstos.has(clave)) continue;
+    const ev = evaluar(f, t, { conCita: conCita.has(clave) });
+    if (!cumple(f, ev, q2)) continue;
+    const l2 = x.leads[clave] ?? {};
+    if (l2.personal || l2.tipo === "personal") {
+      excluidos.personal++;
+      continue;
+    }
+    if (f.noEscribir || l2.noPromociones || l2.pideBorrar) {
+      excluidos.noEscribir++;
+      continue;
+    }
+    if (x.recientes[clave] && t - Date.parse(x.recientes[clave]) < 3 * DIA5) {
+      excluidos.recientes++;
+      continue;
+    }
+    if (!viejoOk && f.ultimoAt && t - Date.parse(f.ultimoAt) > 365 * DIA5) {
+      excluidos.viejos++;
+      continue;
+    }
+    const r = filaDe(clave, f, ev, q2, tz);
+    lista.push({ clave, id: r.id, final: r.final, nombre: r.nombre, modelo: r.modelo, calor: r.calor, situacion: r.situacion, mes: r.mes, dias: r.dias, ultimoAt: f.ultimoAt, primerAt: f.primerAt, motivo: r.motivo });
+  }
+  lista.sort(ordenFilas);
+  return { lista: q2.limite ? lista.slice(0, q2.limite) : lista, excluidos, descripcion: describir(q2) };
+}
+var topeDifusion = (lista) => lista.length && lista.filter((d) => (d.dias ?? 0) > 60).length / lista.length > 0.3 ? 50 : 200;
+async function importarHistorial(store, chats = [], { max = 500 } = {}) {
+  const cambios = /* @__PURE__ */ new Map();
+  let mensajes = 0;
+  const index0 = await store.get("inbox:index") ?? {};
+  for (const ch of chats) {
+    const vs2 = variantes(ch?.id);
+    if (!/^\d{6,20}$/.test(vs2[0])) continue;
+    const peer = vs2.find((v) => index0[`wa:${v}`]) ?? vs2.find((v) => cambios.has(`wa:${v}`)) ?? vs2[0];
+    const clave = `wa:${peer}`;
+    const nombre = String(ch.nombre ?? "").trim().slice(0, 60);
+    const nuevos = [];
+    for (const m of ch.mensajes ?? []) {
+      if (!m?.id || !m.at || Number.isNaN(Date.parse(m.at))) continue;
+      const dir = m.dir === "out" ? "out" : "in";
+      nuevos.push({ id: String(m.id), dir, type: m.type || "text", text: String(m.text ?? "").slice(0, 4e3), at: new Date(m.at).toISOString(), ...dir === "out" ? { desdeApp: true } : {}, ...m.broadcast ? { broadcast: true } : {} });
+    }
+    const lista = await store.get(`inbox:c:${clave}`) ?? [];
+    const ids = new Set(lista.map((m) => m.id).filter(Boolean));
+    let agregados = 0;
+    for (const m of nuevos) if (!ids.has(m.id)) {
+      ids.add(m.id);
+      lista.push(m);
+      agregados++;
+    }
+    const previo = cambios.get(clave);
+    if (!agregados) {
+      if (index0[clave] && !index0[clave].name && nombre && !previo) cambios.set(clave, { id: peer, name: nombre, count: 0 });
+      continue;
+    }
+    const primero = isoMin2(...lista.map((m) => m.at));
+    lista.sort((a2, b) => String(a2.at).localeCompare(String(b.at)));
+    if (lista.length > max) lista.splice(0, lista.length - max);
+    await store.put(`inbox:c:${clave}`, lista);
+    mensajes += agregados;
+    const ult = lista.at(-1);
+    const salientes = lista.filter((m) => m.dir === "out" && !m.auto);
+    cambios.set(clave, {
+      id: peer,
+      name: nombre || previo?.name || "",
+      count: (previo?.count ?? 0) + agregados,
+      lastAt: ult.at,
+      lastText: String(ult.text || (ult.type && ult.type !== "text" ? `[${ult.type}]` : "")).slice(0, 200),
+      lastDir: ult.dir,
+      lastInAt: isoMax2(...lista.filter((m) => m.dir === "in").map((m) => m.at)),
+      lastManualAt: isoMax2(...salientes.map((m) => m.at)),
+      lastAppAt: isoMax2(...salientes.filter((m) => m.desdeApp).map((m) => m.at)),
+      primerAt: isoMin2(primero, previo?.primerAt)
+    });
+  }
+  if (cambios.size) {
+    const index = await store.get("inbox:index") ?? {};
+    for (const [clave, c] of cambios) {
+      const b = index[clave];
+      if (!b) {
+        if (!c.lastAt) continue;
+        index[clave] = {
+          channel: "wa",
+          id: c.id,
+          name: c.name,
+          lastAt: c.lastAt,
+          lastText: c.lastText,
+          lastDir: c.lastDir,
+          lastInAt: c.lastInAt ?? null,
+          count: c.count,
+          primerAt: c.primerAt,
+          ...c.lastManualAt ? { lastManualAt: c.lastManualAt } : {},
+          ...c.lastAppAt ? { lastAppAt: c.lastAppAt } : {}
+        };
+        continue;
+      }
+      const masNuevo = c.lastAt && (!b.lastAt || c.lastAt > b.lastAt);
+      const manual = isoMax2(b.lastManualAt, c.lastManualAt), app = isoMax2(b.lastAppAt, c.lastAppAt);
+      index[clave] = {
+        ...b,
+        name: b.name || c.name || "",
+        ...masNuevo ? { lastAt: c.lastAt, lastText: c.lastText, lastDir: c.lastDir } : {},
+        lastInAt: isoMax2(b.lastInAt, c.lastInAt),
+        count: (b.count ?? 0) + c.count,
+        primerAt: isoMin2(b.primerAt, c.primerAt),
+        ...manual ? { lastManualAt: manual } : {},
+        ...app ? { lastAppAt: app } : {}
+      };
+    }
+    await store.put("inbox:index", index);
+  }
+  return { chats: [...cambios.values()].filter((c) => c.count).length, mensajes };
+}
+function chatsDeEventos(body) {
+  const porPeer = /* @__PURE__ */ new Map();
+  const fecha = (ts2) => {
+    const d = new Date(Number(ts2) * 1e3);
+    return Number.isNaN(d.getTime()) ? null : d.toISOString();
+  };
+  const texto = (m) => m.text?.body ?? m[m.type]?.caption ?? "";
+  const chat = (peer) => {
+    if (!porPeer.has(peer)) porPeer.set(peer, { id: peer, nombre: "", mensajes: [] });
+    return porPeer.get(peer);
+  };
+  for (const entry of body?.entry ?? []) for (const ch of entry.changes ?? []) {
+    const v = ch.value ?? {};
+    if (ch.field === "smb_message_echoes") {
+      for (const m of v.message_echoes ?? []) if (m?.to && m.id) chat(String(m.to)).mensajes.push({ id: m.id, dir: "out", type: m.type, text: texto(m), at: fecha(m.timestamp) });
+    } else if (ch.field === "messages") {
+      const nombres = Object.fromEntries((v.contacts ?? []).map((c) => [c.wa_id, c.profile?.name ?? ""]));
+      for (const m of v.messages ?? []) {
+        if (!m?.from || !m.id) continue;
+        const c = chat(String(m.from));
+        if (!c.nombre && nombres[m.from]) c.nombre = nombres[m.from];
+        c.mensajes.push({ id: m.id, dir: "in", type: m.type, text: texto(m), at: fecha(m.timestamp) });
+      }
+    }
+  }
+  return [...porPeer.values()];
+}
+var leyendo = false;
+async function estadoLectura(store) {
+  const e = await store.get("lectura:estado") ?? {};
+  return { leyendo, chats: e.chats ?? 0, clientes: e.clientes ?? 0, hechos: e.hechos ?? 0, total: e.total ?? 0, mensajes: e.mensajes ?? 0, at: e.at ?? null, error: e.error ?? null, fichasAt: e.fichasAt ?? null, fase: e.fase ?? null };
+}
+async function leerWhatsApp(env, store, cfg = {}, { lote = 25, pausaMs = 1500 } = {}) {
+  if (leyendo) return estadoLectura(store);
+  if (!env.WA_WEB?.estado?.().ok) throw Object.assign(new Error("WhatsApp no est\xE1 vinculado en la computadora."), { status: 409 });
+  if (env.SIN_ESPERA) pausaMs = 0;
+  leyendo = true;
+  const guardar = async (cambios) => {
+    const e = await store.get("lectura:estado") ?? {};
+    await store.put("lectura:estado", { ...e, ...cambios });
+  };
+  try {
+    await guardar({ inicio: (/* @__PURE__ */ new Date()).toISOString(), error: null, hechos: 0, total: 0, mensajes: 0 });
+    let hechos = 0, mensajes = 0;
+    if (env.WA_WEB.leerHistorial) {
+      let cursor = await store.get("lectura:cursor") ?? {};
+      for (let vuelta = 0; vuelta < 1e3; vuelta++) {
+        const r = await env.WA_WEB.leerHistorial({ cursor, lote });
+        const imp = await importarHistorial(store, r.chats ?? []);
+        cursor = r.cursor ?? cursor;
+        await store.put("lectura:cursor", cursor);
+        hechos += r.revisados ?? (r.chats ?? []).length;
+        mensajes += imp.mensajes;
+        await guardar({ hechos, total: r.total ?? hechos, mensajes, fase: "historial" });
+        if (!r.faltan) break;
+        if (pausaMs) await new Promise((ok) => setTimeout(ok, pausaMs));
+      }
+      if (env.WA_WEB.etiquetasPorChat) {
+        const e = await env.WA_WEB.etiquetasPorChat().catch(() => null);
+        if (e) await store.put("wa:etiquetas", e);
+      }
+      if (env.WA_WEB.contactosGuardados) {
+        const c = await env.WA_WEB.contactosGuardados().catch(() => null);
+        if (c) await store.put("wa:contactos", c);
+      }
+    } else {
+      const s = await env.WA_WEB.sincronizarPendientes({ todos: true });
+      const chats = chatsDeEventos(s.body);
+      for (let i = 0; i < chats.length; i += lote) {
+        const imp = await importarHistorial(store, chats.slice(i, i + lote));
+        hechos = Math.min(chats.length, i + lote);
+        mensajes += imp.mensajes;
+        await guardar({ hechos, total: chats.length, mensajes, fase: "ultimo-mes" });
+        await ceder();
+      }
+    }
+    const todas = await fichas(store, cfg);
+    await guardar({ at: (/* @__PURE__ */ new Date()).toISOString(), chats: todas.size, clientes: [...todas.values()].filter((f) => f.tipo === "cliente").length, hechos, mensajes });
+  } catch (e) {
+    await guardar({ error: e.message ?? String(e), at: (/* @__PURE__ */ new Date()).toISOString() }).catch(() => {
+    });
+    throw e;
+  } finally {
+    leyendo = false;
+  }
+  return estadoLectura(store);
+}
+var MENSAJE_BASE = "\xA1Hola {nombre}! \xBFSigues buscando {modelo}? Esta semana te puedo armar una corrida a tu medida o apartarte una prueba de manejo. Si ya no te interesa, dime y no te escribo m\xE1s \u{1F642}";
+function mensajeDifusion(dicho) {
+  const m = String(dicho ?? "").trim();
+  if (!m) return MENSAJE_BASE;
+  const s = m.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  return /\{nombre\}/.test(m) || /^[¡!]?\s*(hola|buen|que tal|feliz|saludos)/.test(s) ? m : `\xA1Hola {nombre}! ${m}`;
+}
+var lineaFila = (r, i) => `${i + 1}. ${r.nombre || `\u2026${r.final}`}${r.modelo ? ` \u2014 ${r.modelo}` : ""} ${ICONO_CALOR[r.calor] ?? ""} ${r.motivo || ""}`.replace(/\s+/g, " ").trim();
+var cuentasTexto = (c) => [c.caliente && `\u{1F525} ${c.caliente}`, c.tibio && `\u{1F324}\uFE0F ${c.tibio}`, c.frio && `\u2744\uFE0F ${c.frio}`, c.teEspera && `\u23F3 ${c.teEspera} te esperan`].filter(Boolean).join(" \xB7 ");
+var numero = (n) => Number(n ?? 0).toLocaleString("es-MX");
+function textoLectura(e) {
+  if (e.leyendo) return `\u{1F4DA} Leyendo tu WhatsApp${e.total ? `: ${numero(e.hechos)} de ${numero(e.total)} chats` : "\u2026"} (sin contestarle a nadie).`;
+  if (!e.chats) return "\u{1F4DA} Todav\xEDa no he le\xEDdo tus chats. Dime \xABlee todos los chats\xBB y lo hago sin contestarle a nadie.";
+  return `\u{1F4DA} Conozco ${numero(e.chats)} chats \xB7 ${numero(e.clientes)} clientes${e.at ? ` (\xFAltima lectura ${haceTexto(e.at)})` : ""}.${e.error ? `
+\u26A0\uFE0F La \xFAltima lectura fall\xF3: ${e.error}` : ""}`;
+}
+async function jarvisConsulta(env, store, cfg, texto, ahora = /* @__PURE__ */ new Date(), { leerEnFondo = true, soloConFiltros = false } = {}) {
+  const tz = cfg.zonaHoraria || TZ;
+  const ctx = await store.get("jarvis:contexto");
+  const c = entenderConsulta(texto, { ahora: ahora.getTime(), tz, previo: ctx, modelosExtra: modelosDe(await store.get("ventas:inventario")) });
+  if (!c || c.intencion === "difusion") return null;
+  if (soloConFiltros && (c.intencion !== "consulta" || !Object.keys(c.filtros ?? {}).some((k) => !["situacion", "fechaTexto", "fechaDe", "todos"].includes(k)))) return null;
+  const recordar = (filtros, descripcion) => store.put("jarvis:contexto", { filtros, descripcion, at: ahora.getTime() });
+  switch (c.intencion) {
+    case "olvidar":
+      await store.put("jarvis:contexto", null);
+      return { tipo: "consulta", consulta: null, respuesta: "\u{1F9F9} Listo, empiezo de cero. \xBFQu\xE9 buscas? (ej. \xABinteresados en CR-V\xBB, \xABclientes de octubre\xBB)" };
+    case "lectura-estado": {
+      const e = await estadoLectura(store);
+      return { tipo: "lectura", lectura: e, respuesta: textoLectura(e) };
+    }
+    case "leer": {
+      if (!env.WA_WEB?.estado?.().ok) return { tipo: "lectura", lectura: await estadoLectura(store), respuesta: "\u{1F4DA} Para leer tus chats, WhatsApp tiene que estar vinculado en la computadora." };
+      if (leerEnFondo) leerWhatsApp(env, store, cfg).catch((e) => console.warn(`Lectura: ${e.message ?? e}`));
+      return { tipo: "lectura", lectura: { ...await estadoLectura(store), leyendo: true }, respuesta: "\u{1F4DA} Va: leo todo tu WhatsApp sin contestarle a nadie. Tarda unos minutos; mientras tanto puedes seguir pregunt\xE1ndome." };
+    }
+    case "oportunidades": {
+      const filas = await oportunidades(store, cfg, ahora);
+      if (!filas.length) return { tipo: "oportunidades", resultado: { filas }, respuesta: `\u{1F3AF} Hoy no veo a nadie urgente. ${textoLectura(await estadoLectura(store))}` };
+      await recordar({ claves: filas.map((r) => r.clave) }, `los ${filas.length} de \xAB\xBFa qui\xE9n le hablo hoy?\xBB`);
+      return { tipo: "oportunidades", resultado: { filas }, respuesta: `\u{1F3AF} *A qui\xE9n hablarle hoy* (los ${filas.length} con m\xE1s chance):
+${filas.map(lineaFila).join("\n")}` };
+    }
+    case "masivo": {
+      if (c.foto || c.cita) return { tipo: "masivo", flujo: "orden" };
+      if (c.faltaQuien) return { tipo: "pregunta", respuesta: "\u{1F4E3} \xBFA qui\xE9nes? Dime por ejemplo \xABm\xE1ndales a los interesados en CR-V de octubre: \u2026\xBB o \xABa los calientes diles que\u2026\xBB. A todos tus clientes solo si me dices \xABa todos\xBB." };
+      const propio = String(env.WA_WEB?.estado?.()?.phone ?? "").replace(/\D/g, "");
+      const aud = await audienciaConsulta(store, cfg, c.filtros, ahora, { propio });
+      await recordar(c.filtros, c.descripcion);
+      if (!aud.lista.length) return { tipo: "consulta", consulta: c.filtros, descripcion: c.descripcion, resultado: { total: 0, filas: [] }, respuesta: `\u{1F4E3} No hay a qui\xE9n mandarle con eso (${c.descripcion}).${aud.excluidos.recientes ? ` ${aud.excluidos.recientes} ya recibieron una difusi\xF3n hace menos de 3 d\xEDas.` : ""}` };
+      return {
+        tipo: "masivo",
+        consulta: c.filtros,
+        mensaje: mensajeDifusion(c.mensaje),
+        descripcion: c.descripcion,
+        total: aud.lista.length,
+        respuesta: `\u{1F4E3} Para: ${c.descripcion} (${aud.lista.length}). Te ense\xF1o la lista y el mensaje para que lo revises antes de mandar.`
+      };
+    }
+    case "consulta": {
+      const r = await consultar(store, cfg, c.filtros, ahora);
+      await recordar(c.filtros, c.descripcion);
+      if (!r.total) {
+        return {
+          tipo: "consulta",
+          consulta: c.filtros,
+          descripcion: c.descripcion,
+          resultado: r,
+          respuesta: `\u{1F50E} No encontr\xE9 clientes con eso (${c.descripcion}).${r.sinDatos ? ` Hay ${r.sinDatos} chat(s) m\xE1s sin datos de venta: dime \xABincluye desconocidos\xBB.` : ""}
+${textoLectura(await estadoLectura(store))}`
+        };
+      }
+      const mas = r.total - Math.min(r.total, 8);
+      return {
+        tipo: "consulta",
+        consulta: c.filtros,
+        descripcion: c.descripcion,
+        resultado: r,
+        respuesta: [
+          `\u{1F50E} *${c.descripcion.charAt(0).toUpperCase() + c.descripcion.slice(1)}*: ${r.total}`,
+          cuentasTexto(r.cuentas),
+          r.filas.slice(0, 8).map(lineaFila).join("\n"),
+          mas > 0 ? `\u2026y ${mas} m\xE1s.` : "",
+          r.sinDatos ? `(+${r.sinDatos} chats sin datos de venta)` : "",
+          "Para escribirles: \xABm\xE1ndales: tu mensaje\xBB."
+        ].filter(Boolean).join("\n")
+      };
+    }
+  }
+  return null;
+}
 
 // prueba/servidor/core.mjs
 var VERSION = "conector-1.2";
@@ -6436,7 +7591,9 @@ async function graph(env, path, { method = "GET", token, body, form } = {}) {
 }
 var DIA_MS = 24 * 3600 * 1e3;
 var marcasRecientes = (marcas, hasta) => Object.fromEntries(Object.entries(marcas ?? {}).filter(([, at2]) => new Date(hasta) - new Date(at2) < 30 * DIA_MS));
-async function addMessage(store, channel, peer, name, msg, autoKey, extra) {
+var isoMax3 = (...xs) => xs.filter(Boolean).sort().at(-1) ?? null;
+var isoMin3 = (...xs) => xs.filter(Boolean).sort()[0] ?? null;
+async function addMessage(store, channel, peer, name, msg, autoKey, extra, { historial = false } = {}) {
   const key = `${channel}:${peer}`;
   const list = await store.get(`inbox:c:${key}`) ?? [];
   if (msg.id && list.some((m) => m.id === msg.id)) {
@@ -6454,24 +7611,47 @@ async function addMessage(store, channel, peer, name, msg, autoKey, extra) {
     }
     return null;
   }
-  list.push(msg);
+  const primeroVisto = isoMin3(list[0]?.at, msg.at);
+  if (historial) {
+    let i = list.length;
+    while (i > 0 && String(list[i - 1].at ?? "") > String(msg.at ?? "")) i--;
+    list.splice(i, 0, msg);
+  } else list.push(msg);
   if (list.length > MAX_MSGS) list.splice(0, list.length - MAX_MSGS);
   await store.put(`inbox:c:${key}`, list);
   const index = await store.get("inbox:index") ?? {};
   const prev = index[key] ?? null;
   const base = prev ?? { channel, id: peer, count: 0 };
-  index[key] = {
-    ...base,
-    name: name || base.name || "",
-    lastAt: msg.at,
-    lastText: msg.text || (msg.media ? `[${msg.type}]` : ""),
-    lastDir: msg.dir,
-    lastInAt: msg.dir === "in" ? msg.at : base.lastInAt ?? null,
-    count: base.count + 1,
-    ...msg.dir === "out" && !msg.auto ? { lastManualAt: msg.at } : {},
-    ...autoKey ? { autoAt: marcasRecientes({ ...base.autoAt, [autoKey]: msg.at }, msg.at) } : {},
-    ...extra ?? {}
-  };
+  const texto = String(msg.text || (msg.media ? `[${msg.type}]` : "")).slice(0, 200);
+  const primerAt = isoMin3(base.primerAt, primeroVisto);
+  if (historial) {
+    const masNuevo = !base.lastAt || String(msg.at) >= String(base.lastAt);
+    index[key] = {
+      ...base,
+      name: base.name || name || "",
+      ...masNuevo ? { lastAt: msg.at, lastText: texto, lastDir: msg.dir } : {},
+      lastInAt: msg.dir === "in" ? isoMax3(base.lastInAt, msg.at) : base.lastInAt ?? null,
+      count: (base.count ?? 0) + 1,
+      primerAt,
+      ...msg.dir === "out" && !msg.auto ? { lastManualAt: isoMax3(base.lastManualAt, msg.at) } : {},
+      ...extra ?? {},
+      ...extra?.lastAppAt ? { lastAppAt: isoMax3(base.lastAppAt, extra.lastAppAt) } : {}
+    };
+  } else {
+    index[key] = {
+      ...base,
+      name: name || base.name || "",
+      lastAt: msg.at,
+      lastText: texto,
+      lastDir: msg.dir,
+      lastInAt: msg.dir === "in" ? msg.at : base.lastInAt ?? null,
+      count: (base.count ?? 0) + 1,
+      primerAt,
+      ...msg.dir === "out" && !msg.auto ? { lastManualAt: msg.at } : {},
+      ...autoKey ? { autoAt: marcasRecientes({ ...base.autoAt, [autoKey]: msg.at }, msg.at) } : {},
+      ...extra ?? {}
+    };
+  }
   await store.put("inbox:index", index);
   return { prev };
 }
@@ -6798,10 +7978,10 @@ async function avisarSiToca(env, store, cfg, e, r, ahora) {
 }
 async function avisarAMario(env, store, texto, ahora) {
   const vinculado = env.WA_WEB?.estado?.();
-  const numero = String(env.ASESOR_WHATSAPP || (vinculado?.ok ? vinculado.phone : "") || "").replace(/\D/g, "");
-  if (!numero || !(vinculado?.ok || waReady(env))) return false;
+  const numero2 = String(env.ASESOR_WHATSAPP || (vinculado?.ok ? vinculado.phone : "") || "").replace(/\D/g, "");
+  if (!numero2 || !(vinculado?.ok || waReady(env))) return false;
   try {
-    await sendMessage(env, store, { channel: "wa", to: numero.length === 10 ? `52${numero}` : numero, text: texto }, { ahora });
+    await sendMessage(env, store, { channel: "wa", to: numero2.length === 10 ? `52${numero2}` : numero2, text: texto }, { ahora });
     return true;
   } catch (err) {
     console.warn(`Aviso a Mario: ${err.message ?? err}`);
@@ -6823,6 +8003,8 @@ async function ordenJarvis(env, store, texto, ahora = /* @__PURE__ */ new Date()
   const cfg = await leerConfig(store);
   const tz = cfg.zonaHoraria || "America/Monterrey";
   const t0 = ahora.getTime();
+  const control = entenderConsulta(texto, { ahora: t0, tz });
+  if (control?.intencion === "difusion") return difusionPorJarvis(store, control.control, ahora);
   let o = entenderOrden(texto, t0, tz);
   const pend = await store.get("jarvis:pendiente");
   if (pend && pend.vence > t0 && (!o || o.accion === "falta-cuando" || o.accion === "citas")) {
@@ -6831,6 +8013,10 @@ async function ordenJarvis(env, store, texto, ahora = /* @__PURE__ */ new Date()
       o = { accion: "recordar", texto: pend.texto, at: c.at };
       await borrar(store, "jarvis:pendiente");
     }
+  }
+  if (!o || o.accion === "masivo" || o.accion === "pendientes") {
+    const r = await jarvisConsulta(env, store, cfg, texto, ahora, { soloConFiltros: o?.accion === "pendientes" });
+    if (r) return r;
   }
   if (!o && conIA && motoresIA(env, "chat").length) {
     const r = await preguntarIA(env, {
@@ -6848,7 +8034,9 @@ async function ordenJarvis(env, store, texto, ahora = /* @__PURE__ */ new Date()
 
 ${AYUDA_JARVIS}` };
   const leads = await store.get("leads:index") ?? {};
-  const quien = (x) => buscarCliente(x, leads);
+  const index = await store.get("inbox:index") ?? {};
+  const quien = (x) => buscarCliente(x, leads) ?? buscarCliente(x, Object.fromEntries(Object.entries(index).filter(([k, c]) => k.startsWith("wa:") && !leads[k] && c?.name).map(([k, c]) => [k, { nombre: c.name, at: c.lastAt }])));
+  const fichaParaMario = (clave) => leads[clave] ??= leadMinimo(clave, index[clave], ahora);
   switch (o.accion) {
     case "ayuda":
       return { tipo: "ayuda", respuesta: AYUDA_JARVIS };
@@ -6890,18 +8078,24 @@ Para quitar uno: *sofia listo 2*` };
         await store.put("jarvis:notas", [...notas, { texto: o.texto, at: ahora.toISOString() }].slice(-200));
         return { tipo: "nota", respuesta: `\u{1F4DD} Anotado: \xAB${o.texto}\xBB. (No vi a qu\xE9 cliente va; qued\xF3 en tus notas generales.)` };
       }
-      const l2 = leads[c.clave];
+      const l2 = fichaParaMario(c.clave);
       l2.notas = [...l2.notas ?? [], { texto: o.texto, at: ahora.toISOString() }].slice(-30);
       await store.put("leads:index", leads);
       return { tipo: "nota", respuesta: `\u{1F4DD} Anotado en la ficha de ${l2.nombreCliente || l2.nombre || "\u2026" + c.clave.slice(-4)}: \xAB${o.texto}\xBB.` };
     }
     case "cliente": {
       const c = quien(o.texto);
-      if (!c) return { tipo: "cliente", respuesta: "No encontr\xE9 a ese cliente. Dime su nombre como est\xE1 en WhatsApp o los \xFAltimos 4 d\xEDgitos de su n\xFAmero." };
+      if (!c) {
+        const r = await jarvisConsulta(env, store, cfg, texto, ahora);
+        if (r) return r;
+        return { tipo: "cliente", respuesta: "No encontr\xE9 a ese cliente. Dime su nombre como est\xE1 en WhatsApp o los \xFAltimos 4 d\xEDgitos de su n\xFAmero." };
+      }
       const chat = await store.get(`inbox:c:${c.clave}`) ?? [];
       const ult = chat.filter((m) => String(m.text ?? "").trim()).slice(-3).map((m) => `${m.dir === "in" ? "\xC9l/ella" : m.auto ? "Sof\xEDa" : "T\xFA"}: ${String(m.text).replace(/\s+/g, " ").slice(0, 120)}`).join("\n");
       const recs = (await recordatoriosPendientes(store)).filter((r) => r.clave === c.clave);
-      return { tipo: "cliente", respuesta: `\u{1F50E} ${fichaCorta(c.clave, leads[c.clave])}${recs.length ? `
+      const leido = lineaFicha(await fichaDe(store, cfg, c.clave), t0, { tz });
+      return { tipo: "cliente", clave: c.clave, respuesta: `\u{1F50E} ${fichaCorta(c.clave, leads[c.clave] ?? { nombre: c.nombre })}${leido ? `
+${leido}` : ""}${recs.length ? `
 \u23F0 ${recs.map((r) => `${cuandoTexto(r.at, ahora, tz)}: ${r.texto}`).join(" \xB7 ")}` : ""}${ult ? `
 
 \xDAltimo:
@@ -6913,7 +8107,7 @@ ${ult}` : ""}${c.ambiguo ? `
       const c = quien(o.texto);
       if (!c) return { tipo: "cliente", respuesta: "\xBFQui\xE9n? Dime su nombre como est\xE1 en WhatsApp o los \xFAltimos 4 d\xEDgitos." };
       const personal = o.accion === "personal";
-      Object.assign(leads[c.clave], { personal, tipo: personal ? "personal" : "cliente", fondoMotor: "mario", tipoManual: true, ...personal ? {} : { postventa: false } });
+      Object.assign(fichaParaMario(c.clave), { personal, tipo: personal ? "personal" : "cliente", fondoMotor: "mario", tipoManual: true, ...personal ? {} : { postventa: false } });
       await store.put("leads:index", leads);
       const n = leads[c.clave].nombreCliente || leads[c.clave].nombre || "\u2026" + c.clave.slice(-4);
       return { tipo: "cliente", respuesta: personal ? `\u{1F465} Listo: ${n} es personal. Ya no le contesto ni le escribo.` : `\u{1F4BC} Listo: ${n} es cliente.` };
@@ -6922,11 +8116,18 @@ ${ult}` : ""}${c.ambiguo ? `
     case "prender": {
       const activo = o.accion === "prender";
       await store.put("agente:config", normalizarConfig({ ...cfg, activo }));
+      let pausada = false;
       if (!activo) {
         const ev = await store.get("revivir:estado") ?? {};
         if (ev.activa) await store.put("revivir:estado", { ...ev, activa: false });
+        const d = await store.get("difusion:actual");
+        if (d?.estado === "enviando") {
+          d.estado = "parada";
+          await store.put("difusion:actual", d);
+          pausada = true;
+        }
       }
-      return { tipo: "estado", respuesta: activo ? "\u25B6\uFE0F Prendida: contesto solo a prospectos nuevos que t\xFA no has tocado (modo seguro)." : "\u23F8\uFE0F Apagada: no le contesto a nadie ni reviso clientes. Los avisos y recordatorios te siguen llegando." };
+      return { tipo: "estado", respuesta: activo ? "\u25B6\uFE0F Prendida: contesto solo a prospectos nuevos que t\xFA no has tocado (modo seguro)." : `\u23F8\uFE0F Apagada: no le contesto a nadie ni reviso clientes. Los avisos y recordatorios te siguen llegando.${pausada ? "\n\u{1F4E3} Tambi\xE9n paus\xE9 la difusi\xF3n; para seguir: \xABsigue la difusi\xF3n\xBB." : ""}` };
     }
     case "citas": {
       const l2 = relojLocal(cfg, new Date(t0 + o.dia * DIA_MS)).fecha;
@@ -6936,8 +8137,8 @@ ${citas.map((x) => `\u2022 ${cuandoTexto(Date.parse(x.id), ahora, tz).replace(/^
     }
     case "resumen":
     case "pendientes": {
-      const index = await store.get("inbox:index") ?? {};
-      const esperando = Object.entries(index).filter(([k, c]) => k.startsWith("wa:") && c.lastDir === "in" && t0 - Date.parse(c.lastAt) < 3 * DIA_MS && !leads[k]?.personal);
+      const index2 = await store.get("inbox:index") ?? {};
+      const esperando = Object.entries(index2).filter(([k, c]) => k.startsWith("wa:") && c.lastDir === "in" && t0 - Date.parse(c.lastAt) < 3 * DIA_MS && !leads[k]?.personal);
       const recs = (await recordatoriosPendientes(store)).filter((r) => relojLocal(cfg, new Date(r.at)).fecha === relojLocal(cfg, ahora).fecha);
       const calientes = Object.values(leads).filter((l2) => l2.calor === "caliente" && !l2.personal && !l2.postventa).length;
       return { tipo: "resumen", respuesta: `\u2600\uFE0F Tu d\xEDa:
@@ -6999,8 +8200,8 @@ Para record\xE1rtelo: *sofia recu\xE9rdame marcarle a ${(l2.nombreCliente || e.n
 }
 async function avisarAsesor(env, store, cfg, e, cita, ahora, lead = {}) {
   const vinculado = env.WA_WEB?.estado?.();
-  const numero = String(env.ASESOR_WHATSAPP || (vinculado?.ok ? vinculado.phone : "") || "").replace(/\D/g, "");
-  if (!numero || !(vinculado?.ok || waReady(env))) return;
+  const numero2 = String(env.ASESOR_WHATSAPP || (vinculado?.ok ? vinculado.phone : "") || "").replace(/\D/g, "");
+  if (!numero2 || !(vinculado?.ok || waReady(env))) return;
   const nombre = cita?.nombre || lead.nombreCliente || e.nombre || "Cliente";
   const interes = cita?.interes || lead.interes;
   const resumen = cita?.resumen || lead.resumen;
@@ -7024,7 +8225,7 @@ ${ultima}`,
   ];
   const texto = renglones.filter(Boolean).join("\n");
   try {
-    await sendMessage(env, store, { channel: "wa", to: numero.length === 10 ? `52${numero}` : numero, text: texto }, { ahora });
+    await sendMessage(env, store, { channel: "wa", to: numero2.length === 10 ? `52${numero2}` : numero2, text: texto }, { ahora });
   } catch (err) {
     await anotarError(store, e, `Aviso a ${cfg.asesor || "el asesor"}: ${err.message ?? err} (Meta solo deja escribirle si \xE9l le mand\xF3 un mensaje al n\xFAmero de Sof\xEDa en las \xFAltimas 24 h)`, ahora);
   }
@@ -7109,8 +8310,8 @@ async function preguntarLocal(env, { system, messages }, { esquema = ESQUEMA_IA,
 }
 var motoresIA = (env, tarea = "chat") => {
   const cf = (env.AI?.run || iaPorApi({ cuenta: env.CF_ACCOUNT_ID, llave: env.CF_API_TOKEN })) && "cloudflare";
-  const local3 = /^https?:\/\/\S+$/.test(String(env.LOCAL_AI_URL ?? "")) && "local";
-  return (tarea === "fondo" ? local3 ? [local3] : [cf] : [cf, local3, env.ANTHROPIC_API_KEY && "claude"]).filter(Boolean);
+  const local4 = /^https?:\/\/\S+$/.test(String(env.LOCAL_AI_URL ?? "")) && "local";
+  return (tarea === "fondo" ? local4 ? [local4] : [cf] : [cf, local4, env.ANTHROPIC_API_KEY && "claude"]).filter(Boolean);
 };
 var motorIA = (env) => motoresIA(env)[0] ?? null;
 async function preguntarIA(env, prompt, { tarea = "chat", esquema, max } = {}) {
@@ -7190,10 +8391,26 @@ async function addLead(store, canal, id, nombre, msg) {
   leads[clave] = { canal, id, nombre: nombre || "", primerMensaje: (msg.text || (msg.media ? `[${msg.type}]` : "")).slice(0, 300), at: msg.at, importado: false };
   const claves = Object.keys(leads);
   if (claves.length > MAX_LEADS) {
-    const orden = claves.sort((a2, b) => Number(leads[b].importado) - Number(leads[a2].importado) || leads[a2].at.localeCompare(leads[b].at));
-    for (const k of orden.slice(0, claves.length - MAX_LEADS)) delete leads[k];
+    const sobran = claves.filter((k) => !conDatosDeMario(leads[k])).sort((a2, b) => Number(Boolean(leads[b].importado)) - Number(Boolean(leads[a2].importado)) || String(leads[a2].at ?? "").localeCompare(String(leads[b].at ?? "")));
+    for (const k of sobran.slice(0, claves.length - MAX_LEADS)) delete leads[k];
   }
   await store.put("leads:index", leads);
+}
+var conDatosDeMario = (l2 = {}) => Boolean(l2.calorManual || l2.tipoManual || l2.notas?.length || l2.nota || l2.nombreCliente || l2.cita);
+function leadMinimo(clave, c = {}, ahora = /* @__PURE__ */ new Date()) {
+  const [canal, ...resto] = String(clave).split(":");
+  return { canal, id: resto.join(":"), nombre: c?.name || "", primerMensaje: "", at: c?.primerAt || c?.lastAt || ahora.toISOString(), importado: true, importadoAt: ahora.toISOString(), deLectura: true };
+}
+async function asegurarLeads(store, claves, ahora) {
+  const [leads, index] = await Promise.all([store.get("leads:index"), store.get("inbox:index")]);
+  const ls2 = leads ?? {};
+  let nuevos = 0;
+  for (const clave of claves) if (!ls2[clave] && index?.[clave]) {
+    ls2[clave] = leadMinimo(clave, index[clave], ahora);
+    nuevos++;
+  }
+  if (nuevos) await store.put("leads:index", ls2);
+  return nuevos;
 }
 async function nombreMessenger(env, store, psid) {
   if (!fbReady(env)) return "";
@@ -7230,7 +8447,7 @@ async function procesarEventos(body, env, store, ahora, base, { autoResponder = 
   const cfg = await leerConfig(store);
   const contestados = /* @__PURE__ */ new Set();
   const recibido = async (canal, peer, nombre, msg, { contestable, propio = false, pruebaLocal = false }) => {
-    const r = await addMessage(store, canal, peer, nombre, msg);
+    const r = await addMessage(store, canal, peer, nombre, msg, void 0, void 0, { historial: !autoResponder });
     if (!r || propio) return;
     if (!r.prev && !pruebaLocal) await addLead(store, canal, peer, nombre, msg);
     const clave = `${canal}:${peer}`;
@@ -7249,7 +8466,7 @@ async function procesarEventos(body, env, store, ahora, base, { autoResponder = 
     for (const entry of body.entry ?? []) for (const ch of entry.changes ?? []) {
       const v = ch.value ?? {};
       if (ch.field === "smb_message_echoes") {
-        for (const m of v.message_echoes ?? []) await ecoDelAsesor(store, m, ahora);
+        for (const m of v.message_echoes ?? []) await ecoDelAsesor(store, m, ahora, { historial: !autoResponder });
         continue;
       }
       if (ch.field === "history") {
@@ -7302,16 +8519,16 @@ function contestaElAsesor(cfg, e, ahora) {
   const horas = cfg.ventas?.horasConAsesor ?? VENTAS_BASE.horasConAsesor;
   return Boolean(e.prev?.lastAppAt) && horas > 0 && ahora - new Date(e.prev.lastAppAt) < horas * 3600 * 1e3;
 }
-async function peerWa(store, numero) {
-  const n = String(numero ?? "").replace(/\D/g, "");
+async function peerWa(store, numero2) {
+  const n = String(numero2 ?? "").replace(/\D/g, "");
   const index = await store.get("inbox:index") ?? {};
   const otros = n.length === 13 && n.startsWith("521") ? [`52${n.slice(3)}`] : n.length === 12 && n.startsWith("52") ? [`521${n.slice(2)}`] : [];
   return [n, ...otros].find((x) => index[`wa:${x}`]) ?? n;
 }
-async function ecoDelAsesor(store, m, ahora) {
+async function ecoDelAsesor(store, m, ahora, { historial = false } = {}) {
   if (!m?.to || ["edit", "revoke", "reaction"].includes(m.type)) return;
   const at2 = fechaMeta(Number(m.timestamp) * 1e3, ahora);
-  await addMessage(store, "wa", await peerWa(store, m.to), "", { id: m.id, dir: "out", type: m.type, text: waText(m), at: at2, desdeApp: true }, void 0, { lastAppAt: at2 });
+  await addMessage(store, "wa", await peerWa(store, m.to), "", { id: m.id, dir: "out", type: m.type, text: waText(m), at: at2, desdeApp: true }, void 0, { lastAppAt: at2 }, { historial });
 }
 function ejemploLimpio(texto) {
   const t = String(texto ?? "").replace(/\s+/g, " ").trim();
@@ -7630,8 +8847,8 @@ function relojLocal(cfg, fecha) {
   const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: cfg.zonaHoraria, weekday: "short", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(fecha).map((x) => [x.type, x.value]));
   return { dia: DIAS2[p.weekday], fecha: `${p.year}-${p.month}-${p.day}`, min: Number(p.hour) * 60 + Number(p.minute) };
 }
-function horaDeCita(cfg, iso) {
-  const { min } = relojLocal(cfg, new Date(iso));
+function horaDeCita(cfg, iso2) {
+  const { min } = relojLocal(cfg, new Date(iso2));
   const h24 = Math.floor(min / 60), h12 = h24 % 12 || 12, m = min % 60;
   return `${h12 === 1 ? "a la" : "a las"} ${h12}${m ? `:${String(m).padStart(2, "0")}` : ""} ${h24 < 12 ? "am" : "pm"}`;
 }
@@ -7677,25 +8894,25 @@ async function darSeguimiento(env, store, cfg, ahora) {
   if ((conteo[hoy] ?? 0) >= 25) return 0;
   const leads = await store.get("leads:index") ?? {};
   const index = await store.get("inbox:index") ?? {};
-  const DIA3 = 24 * 36e5;
-  const conCita = new Set((await store.get("agenda:citas") ?? []).filter((c) => c.estado !== "cancelada" && new Date(c.id) > ahora - 7 * DIA3).map((c) => `${c.canal || "wa"}:${c.cliente}`));
+  const DIA6 = 24 * 36e5;
+  const conCita = new Set((await store.get("agenda:citas") ?? []).filter((c) => c.estado !== "cancelada" && new Date(c.id) > ahora - 7 * DIA6).map((c) => `${c.canal || "wa"}:${c.cliente}`));
   const toca = Object.entries(leads).find(([clave2, l3]) => {
     const conv = index[clave2];
     const etapa2 = l3.seguimientos ?? 0;
     if (!clave2.startsWith("wa:") || !conv || etapa2 >= 2 || l3.postventa || l3.noPromociones || l3.pideBorrar || l3.quiereAsesor) return false;
     if (["cerrado", "perdido"].includes(l3.calor) || !(l3.interes || ["tibio", "caliente"].includes(l3.calor)) || conCita.has(clave2)) return false;
-    if (conv.lastDir !== "out" || !conv.lastInAt || ahora - new Date(conv.lastInAt) > 14 * DIA3) return false;
+    if (conv.lastDir !== "out" || !conv.lastInAt || ahora - new Date(conv.lastInAt) > 14 * DIA6) return false;
     if (conv.lastManualAt && new Date(conv.lastManualAt) >= new Date(conv.lastInAt)) return false;
     if (conv.venta?.silencioHasta && new Date(conv.venta.silencioHasta) > ahora) return false;
     if (etapa2 === 0) return ahora - new Date(conv.lastAt) >= 20 * 36e5;
-    return ahora - new Date(l3.seguimientoAt ?? 0) >= 3 * DIA3 && new Date(conv.lastAt) <= new Date(new Date(l3.seguimientoAt).getTime() + 6e4);
+    return ahora - new Date(l3.seguimientoAt ?? 0) >= 3 * DIA6 && new Date(conv.lastAt) <= new Date(new Date(l3.seguimientoAt).getTime() + 6e4);
   });
   if (!toca) return 0;
   const [clave, l2] = toca;
   const etapa = (l2.seguimientos ?? 0) + 1;
   leads[clave] = { ...l2, seguimientos: etapa, seguimientoAt: ahora.toISOString() };
   await store.put("leads:index", leads);
-  await store.put("seguimiento:conteo", Object.fromEntries([...Object.entries(conteo).filter(([f]) => f >= relojLocal(cfg, new Date(ahora.getTime() - 7 * DIA3)).fecha), [hoy, (conteo[hoy] ?? 0) + 1]]));
+  await store.put("seguimiento:conteo", Object.fromEntries([...Object.entries(conteo).filter(([f]) => f >= relojLocal(cfg, new Date(ahora.getTime() - 7 * DIA6)).fecha), [hoy, (conteo[hoy] ?? 0) + 1]]));
   const nombre = primerNombre(l2.nombreCliente || l2.nombre || index[clave]?.name);
   const hola = `Hola${nombre ? ` ${nombre}` : ""}`;
   const { de: de2, lo: lo2 } = conArticulo(l2.interes);
@@ -7721,7 +8938,7 @@ async function resumenDelDia(env, store, cfg, ahora, ahoraMismo = false) {
   const mario = numeroDeMario(env);
   if (!mario) return false;
   if (!ahoraMismo) await store.put("resumen:enviado", l2.fecha);
-  const DIA3 = 24 * 36e5;
+  const DIA6 = 24 * 36e5;
   const leads = await store.get("leads:index") ?? {};
   const index = await store.get("inbox:index") ?? {};
   const nombreDe = (clave) => {
@@ -7729,10 +8946,10 @@ async function resumenDelDia(env, store, cfg, ahora, ahoraMismo = false) {
     return x.nombreCliente || x.nombre || index[clave]?.name || `\u2026${clave.slice(-4)}`;
   };
   const citas = (await store.get("agenda:citas") ?? []).filter((c) => c.estado === "apartada" && relojLocal(cfg, new Date(c.id)).fecha === l2.fecha).sort((a2, b) => a2.id.localeCompare(b.id));
-  const esperan = Object.entries(index).filter(([k, c]) => leads[k] && !leads[k].postventa && c.lastDir === "in" && ahora - new Date(c.lastAt) < 7 * DIA3).map(([k]) => k);
-  const calientes = Object.entries(leads).filter(([k, x]) => x.calor === "caliente" && ahora - new Date(x.actualizado ?? x.at ?? 0) < 14 * DIA3).map(([k]) => k);
-  const postventa = Object.entries(leads).filter(([k, x]) => x.postventa && index[k]?.lastDir === "in" && ahora - new Date(index[k].lastAt) < 3 * DIA3).map(([k]) => k);
-  const ayer = relojLocal(cfg, new Date(ahora.getTime() - DIA3)).fecha;
+  const esperan = Object.entries(index).filter(([k, c]) => leads[k] && !leads[k].postventa && c.lastDir === "in" && ahora - new Date(c.lastAt) < 7 * DIA6).map(([k]) => k);
+  const calientes = Object.entries(leads).filter(([k, x]) => x.calor === "caliente" && ahora - new Date(x.actualizado ?? x.at ?? 0) < 14 * DIA6).map(([k]) => k);
+  const postventa = Object.entries(leads).filter(([k, x]) => x.postventa && index[k]?.lastDir === "in" && ahora - new Date(index[k].lastAt) < 3 * DIA6).map(([k]) => k);
+  const ayer = relojLocal(cfg, new Date(ahora.getTime() - DIA6)).fecha;
   const seguidos = (await store.get("seguimiento:conteo") ?? {})[ayer] ?? 0;
   const nombres = (claves) => claves.slice(0, 6).map(nombreDe).join(", ") + (claves.length > 6 ? ` y ${claves.length - 6} m\xE1s` : "");
   const texto = [
@@ -7780,9 +8997,9 @@ function paresDeMario(msgs) {
   return pares;
 }
 function tipoConReglas(tipo, msgs) {
-  const sa3 = (s) => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-  const todo = sa3(msgs.map((m) => m.text).join(" "));
-  const anuncio = msgs.some((m) => m.dir === "in" && /quiero mas informacion/.test(sa3(m.text)));
+  const sa4 = (s) => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const todo = sa4(msgs.map((m) => m.text).join(" "));
+  const anuncio = msgs.some((m) => m.dir === "in" && /quiero mas informacion/.test(sa4(m.text)));
   if (tipo === "postventa" && !TRAMITE_EN_CHAT.test(todo)) return anuncio || VENTA_EN_CHAT.test(todo) ? "cliente" : "otro";
   if (anuncio && (tipo === "personal" || tipo === "otro")) return "cliente";
   return tipo;
@@ -7895,8 +9112,8 @@ var ALIAS_ETIQUETAS = {
 async function planDeEtiquetas(store, cfg, ahora = /* @__PURE__ */ new Date()) {
   const [leads, index, citas] = await Promise.all([store.get("leads:index"), store.get("inbox:index"), store.get("agenda:citas")]);
   const conCita = new Set((citas ?? []).filter((x) => x.estado !== "cancelada" && Date.parse(x.id) > ahora.getTime() - 864e5).map((x) => `${x.canal || "wa"}:${x.cliente}`));
-  const mesDe = (iso) => {
-    const n = Number(new Intl.DateTimeFormat("en-US", { timeZone: cfg.zonaHoraria || "America/Monterrey", month: "numeric" }).format(new Date(iso)));
+  const mesDe2 = (iso2) => {
+    const n = Number(new Intl.DateTimeFormat("en-US", { timeZone: cfg.zonaHoraria || "America/Monterrey", month: "numeric" }).format(new Date(iso2)));
     return MESES_ES[n - 1];
   };
   const plan = [];
@@ -7908,7 +9125,7 @@ async function planDeEtiquetas(store, cfg, ahora = /* @__PURE__ */ new Date()) {
     const primero = [l2.at, msgs[0]?.at].filter(Boolean).sort()[0];
     const modelo = modeloEn(l2.interes || "") || modeloEn(msgs.filter((m) => m.dir === "in").map((m) => m.text).join(" "));
     const etiquetas = [
-      primero && mesDe(primero),
+      primero && mesDe2(primero),
       modelo,
       (l2.postventa || l2.tipo === "postventa") && "Postventa",
       !l2.postventa && l2.calor === "caliente" && "Caliente",
@@ -7925,8 +9142,8 @@ var difundiendo = false;
 async function audienciaDifusion(store, cfg, filtros = {}, ahora = /* @__PURE__ */ new Date(), { propio = "" } = {}) {
   const [leads, index, recientes] = await Promise.all([store.get("leads:index"), store.get("inbox:index"), store.get("difusion:recientes")]);
   const tz = cfg.zonaHoraria || "America/Monterrey";
-  const mesDe = (iso) => Number(new Intl.DateTimeFormat("en-US", { timeZone: tz, month: "numeric" }).format(new Date(iso)));
-  const dias = (iso) => (ahora - new Date(iso)) / DIA_MS;
+  const mesDe2 = (iso2) => Number(new Intl.DateTimeFormat("en-US", { timeZone: tz, month: "numeric" }).format(new Date(iso2)));
+  const dias = (iso2) => (ahora - new Date(iso2)) / DIA_MS;
   const out = [];
   for (const [clave, c] of Object.entries(index ?? {})) {
     if (!clave.startsWith("wa:") || clave.endsWith(":0") || propio && clave.endsWith(propio.slice(-10))) continue;
@@ -7936,7 +9153,7 @@ async function audienciaDifusion(store, cfg, filtros = {}, ahora = /* @__PURE__ 
     if (recientes?.[clave] && dias(recientes[clave]) < 3) continue;
     const msgs = filtros.mes || filtros.modelo ? await store.get(`inbox:c:${clave}`) ?? [] : [];
     const primero = [l2.at, msgs[0]?.at, c.lastAt].filter(Boolean).sort()[0];
-    if (filtros.mes && (!primero || mesDe(primero) !== Number(filtros.mes))) continue;
+    if (filtros.mes && (!primero || mesDe2(primero) !== Number(filtros.mes))) continue;
     const modelo = modeloEn(l2.interes || "") || (msgs.length ? modeloEn(msgs.filter((m) => m.dir === "in").map((m) => m.text).join(" ")) : null);
     if (filtros.modelo && modelo !== filtros.modelo) continue;
     const calor = l2.calor || "frio";
@@ -7944,11 +9161,35 @@ async function audienciaDifusion(store, cfg, filtros = {}, ahora = /* @__PURE__ 
     if (filtros.situacion === "no-contestaron" && !(c.lastDir === "out" && dias(c.lastAt) > 2)) continue;
     if (filtros.situacion === "esperan" && c.lastDir !== "in") continue;
     if (Number(filtros.diasSinHablar) > 0 && dias(c.lastAt) < Number(filtros.diasSinHablar)) continue;
-    out.push({ clave, id: clave.slice(3), nombre: l2.nombreCliente || c.name || l2.nombre || "", modelo, calor, mes: primero ? mesDe(primero) : null, ultimo: c.lastAt });
+    out.push({ clave, id: clave.slice(3), nombre: l2.nombreCliente || c.name || l2.nombre || "", modelo, calor, mes: primero ? mesDe2(primero) : null, ultimo: c.lastAt });
   }
   return out.sort((a2, b) => String(b.ultimo).localeCompare(String(a2.ultimo)));
 }
-var resumenDifusion = (d) => d && { id: d.id, mensaje: d.mensaje, estado: d.estado, total: d.pendientes.length + d.enviados.length + d.fallidos.length, enviados: d.enviados.length, fallidos: d.fallidos.length, creada: d.creada, hoy: d.hoy ?? 0, tope: DIFUSION_TOPE_DIA };
+var resumenDifusion = (d) => d && { id: d.id, mensaje: d.mensaje, estado: d.estado, total: d.pendientes.length + d.enviados.length + d.fallidos.length + (d.saltados?.length ?? 0), enviados: d.enviados.length, fallidos: d.fallidos.length, saltados: d.saltados?.length ?? 0, creada: d.creada, hoy: d.hoy ?? 0, tope: d.tope ?? DIFUSION_TOPE_DIA, ...d.descripcion ? { descripcion: d.descripcion } : {} };
+async function controlarDifusion(store, accion, ahora) {
+  const d = await store.get("difusion:actual");
+  if (!d || !["enviando", "parada"].includes(d.estado)) return { error: "No hay una difusi\xF3n en marcha." };
+  if (accion === "cancelar") {
+    Object.assign(d, { estado: "cancelada", terminada: ahora.toISOString() });
+    const hist = await store.get("difusion:historial") ?? [];
+    await store.put("difusion:historial", [{ id: d.id, mensaje: d.mensaje, descripcion: d.descripcion, total: d.enviados.length + d.fallidos.length, enviados: d.enviados.length, fallidos: d.fallidos.length, creada: d.creada, terminada: d.terminada, cancelada: true, faltaban: d.pendientes.length }, ...hist].slice(0, 50));
+  } else d.estado = accion === "parar" ? "parada" : "enviando";
+  await store.put("difusion:actual", d);
+  return { actual: resumenDifusion(d) };
+}
+var ESTADO_DIFUSION = { enviando: "mandando", parada: "en pausa", terminada: "terminada", cancelada: "cancelada" };
+var textoDifusion = (r) => `\u{1F4E3} Difusi\xF3n ${ESTADO_DIFUSION[r.estado] ?? r.estado}${r.descripcion ? ` (${r.descripcion})` : ""}: ${r.enviados} de ${r.total} enviados${r.fallidos ? `, ${r.fallidos} no se pudieron` : ""}${r.estado === "enviando" ? ` \xB7 hoy ${r.hoy} de ${r.tope} m\xE1x. \xB7 3 por minuto, en horario` : ""}.`;
+async function difusionPorJarvis(store, control, ahora) {
+  if (control === "estado") {
+    const d = resumenDifusion(await store.get("difusion:actual"));
+    return { tipo: "difusion", difusion: d ?? null, respuesta: d ? textoDifusion(d) : "\u{1F4E3} No hay ninguna difusi\xF3n. Para armar una: \xABm\xE1ndales a los interesados en CR-V: tu mensaje\xBB." };
+  }
+  const r = await controlarDifusion(store, control, ahora);
+  if (r.error) return { tipo: "difusion", difusion: null, respuesta: `\u{1F4E3} ${r.error}` };
+  const que = { parar: "\u23F8\uFE0F Paus\xE9 la difusi\xF3n. Para seguir: \xABsigue con la difusi\xF3n\xBB.", seguir: "\u25B6\uFE0F Sigo con la difusi\xF3n.", cancelar: "\u2716\uFE0F Cancel\xE9 la difusi\xF3n: ya no le llega a nadie m\xE1s." }[control];
+  return { tipo: "difusion", difusion: r.actual, respuesta: `${que}
+${textoDifusion(r.actual)}` };
+}
 async function difundirUnos(env, store, ahora = /* @__PURE__ */ new Date()) {
   if (difundiendo) return 0;
   let d = await store.get("difusion:actual");
@@ -7963,19 +9204,22 @@ async function difundirUnos(env, store, ahora = /* @__PURE__ */ new Date()) {
       d = await store.get("difusion:actual");
       if (!d || d.estado !== "enviando") break;
       if (d.dia !== hoy) Object.assign(d, { dia: hoy, hoy: 0 });
-      if (d.hoy >= DIFUSION_TOPE_DIA) break;
+      if (d.hoy >= (d.tope ?? DIFUSION_TOPE_DIA)) break;
       const sig = d.pendientes.shift();
       if (!sig) {
         d.estado = "terminada";
         d.terminada = ahora.toISOString();
         const hist = await store.get("difusion:historial") ?? [];
-        await store.put("difusion:historial", [{ id: d.id, mensaje: d.mensaje, total: d.enviados.length + d.fallidos.length, enviados: d.enviados.length, fallidos: d.fallidos.length, creada: d.creada, terminada: d.terminada }, ...hist].slice(0, 50));
+        await store.put("difusion:historial", [{ id: d.id, mensaje: d.mensaje, ...d.descripcion ? { descripcion: d.descripcion } : {}, total: d.enviados.length + d.fallidos.length, enviados: d.enviados.length, fallidos: d.fallidos.length, saltados: d.saltados?.length ?? 0, creada: d.creada, terminada: d.terminada }, ...hist].slice(0, 50));
         await store.put("difusion:actual", d);
-        await avisarAMario(env, store, `\u{1F4E3} Difusi\xF3n terminada: le lleg\xF3 a ${d.enviados.length}${d.fallidos.length ? ` (${d.fallidos.length} no se pudieron)` : ""}.`, ahora);
+        await avisarAMario(env, store, `\u{1F4E3} Difusi\xF3n terminada: le lleg\xF3 a ${d.enviados.length}${d.fallidos.length ? ` (${d.fallidos.length} no se pudieron)` : ""}${d.saltados?.length ? `; me salt\xE9 ${d.saltados.length} que te escribieron o pidieron no recibir` : ""}.`, ahora);
         break;
       }
       const l2 = (await store.get("leads:index") ?? {})[sig.clave] ?? {};
-      if (l2.noPromociones || l2.pideBorrar || l2.personal) {
+      const f = await fichaDe(store, cfg, sig.clave);
+      const teEscribio = f?.ultimoDir === "in" && !f.ultimoAcuse && (ahora - new Date(f.ultimoAt) < DIA_MS || String(f.ultimoAt) > String(d.creada));
+      if (l2.noPromociones || l2.pideBorrar || l2.personal || f?.noEscribir || f?.tipo === "personal" || teEscribio) {
+        d.saltados = [...d.saltados ?? [], sig.clave];
         await store.put("difusion:actual", d);
         continue;
       }
@@ -8008,18 +9252,21 @@ async function candidatosRevivir(store, ahora = /* @__PURE__ */ new Date()) {
   const estado = await store.get("revivir:estado") ?? {};
   const hechos = /* @__PURE__ */ new Set([...estado.enviados ?? [], ...estado.saltados ?? []]);
   const conCita = new Set((citas ?? []).filter((x) => x.estado !== "cancelada" && Date.parse(x.id) > ahora.getTime() - 7 * 864e5).map((x) => `${x.canal || "wa"}:${x.cliente}`));
-  const sa3 = (s) => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const sa4 = (s) => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const leido = await fichas(store, await leerConfig(store));
   const lista = [];
   for (const [clave, c] of Object.entries(index ?? {})) {
     const l2 = leads?.[clave] ?? {};
     if (!clave.startsWith("wa:") || hechos.has(clave) || conCita.has(clave)) continue;
     if (l2.personal || ["personal", "postventa", "otro"].includes(l2.tipo) || l2.postventa || l2.noPromociones || l2.pideBorrar || ["cerrado", "perdido"].includes(l2.calor)) continue;
     if (l2.revividoAt && ahora - new Date(l2.revividoAt) < 14 * 864e5) continue;
+    const f = leido.get(clave);
+    if (f && (f.tipo !== "cliente" || f.negocio || f.noEscribir || f.perdidoAt)) continue;
     const dias = (ahora - new Date(c.lastAt)) / 864e5;
     if (dias < 2 || dias > 90) continue;
     const msgs = await store.get(`inbox:c:${clave}`) ?? [];
-    const suyo = sa3(msgs.filter((m) => m.dir === "in").map((m) => m.text).join(" "));
-    const deMario = sa3(msgs.filter((m) => m.dir === "out").map((m) => m.text).join(" "));
+    const suyo = sa4(msgs.filter((m) => m.dir === "in").map((m) => m.text).join(" "));
+    const deMario = sa4(msgs.filter((m) => m.dir === "out").map((m) => m.text).join(" "));
     if (TRAMITE_EN_CHAT.test(suyo)) continue;
     if (!(l2.tipo === "cliente" || VENTA_EN_CHAT.test(suyo) || /\b(honda|corrida|enganche|cotizacion|prueba de manejo|bono)\b/.test(deMario))) continue;
     const modelo = modeloEn(l2.interes || "") || modeloEn(suyo) || modeloEn(deMario) || "";
@@ -8269,28 +9516,49 @@ async function handle(req, envBase, store, opciones = {}) {
         const accion = body.accion ?? "estado";
         const actual = await store.get("difusion:actual");
         if (accion === "estado") return json({ ok: true, actual: resumenDifusion(actual), historial: (await store.get("difusion:historial") ?? []).slice(0, 10) });
-        if (accion === "parar" || accion === "seguir") {
-          if (!actual || actual.estado === "terminada") return fail("No hay una difusi\xF3n en marcha.", 409);
-          actual.estado = accion === "parar" ? "parada" : "enviando";
-          await store.put("difusion:actual", actual);
-          return json({ ok: true, actual: resumenDifusion(actual) });
+        if (["parar", "seguir", "cancelar"].includes(accion)) {
+          const r = await controlarDifusion(store, accion, ahora);
+          return r.error ? fail(r.error, 409) : json({ ok: true, actual: r.actual });
         }
         const cfg = await leerConfig(store);
         const propio = String(env.WA_WEB?.estado?.()?.phone ?? "").replace(/\D/g, "");
-        const lista = await audienciaDifusion(store, cfg, body.filtros ?? {}, ahora, { propio });
+        const consulta = body.consulta && typeof body.consulta === "object" ? filtrosSeguros(body.consulta) : null;
+        const aud = consulta ? await audienciaConsulta(store, cfg, consulta, ahora, { propio }) : null;
+        const lista = aud ? aud.lista : await audienciaDifusion(store, cfg, body.filtros ?? {}, ahora, { propio });
         const mensaje = String(body.mensaje ?? "").trim().slice(0, 1500);
         if (accion === "ver") {
-          return json({ ok: true, total: lista.length, lista: lista.slice(0, DIFUSION_MAX).map(({ clave, nombre, modelo, calor, mes }) => ({ clave, nombre, modelo, calor, mes, final: clave.slice(-4) })), ejemplo: mensaje && lista[0] ? mensajePara(mensaje, lista[0]) : "", actual: resumenDifusion(actual) });
+          return json({
+            ok: true,
+            total: lista.length,
+            lista: lista.slice(0, DIFUSION_MAX).map(({ clave, nombre, modelo, calor, mes, dias, motivo, situacion }) => ({ clave, nombre, modelo, calor, mes, final: clave.slice(-4), ...aud ? { id: clave.slice(3), dias, motivo, situacion } : {} })),
+            ejemplo: mensaje && lista[0] ? mensajePara(mensaje, lista[0]) : "",
+            actual: resumenDifusion(actual),
+            ...aud ? { descripcion: aud.descripcion, excluidos: aud.excluidos, tope: topeDifusion(lista), enHorario: horaDeEscribir(cfg, ahora) } : {}
+          });
         }
         if (accion === "iniciar") {
           if (actual && ["enviando", "parada"].includes(actual.estado)) return fail("Ya hay una difusi\xF3n en marcha: p\xE1rala o espera a que termine.", 409);
           if (mensaje.length < 5) return fail("Escribe el mensaje.");
           if (!env.WA_WEB?.estado?.().ok) return fail("WhatsApp no est\xE1 vinculado en el servidor.", 409);
           const elegidos = Array.isArray(body.claves) ? new Set(body.claves) : null;
-          const pendientes = lista.filter((x) => !elegidos || elegidos.has(x.clave)).slice(0, DIFUSION_MAX).map(({ clave, id, nombre, modelo }) => ({ clave, id, nombre, modelo }));
+          const van = lista.filter((x) => !elegidos || elegidos.has(x.clave)).slice(0, DIFUSION_MAX);
+          const pendientes = van.map(({ clave, id, nombre, modelo }) => ({ clave, id, nombre, modelo }));
           if (!pendientes.length) return fail("No hay a qui\xE9n mandarle con esos filtros.");
-          const d = { id: `d${ahora.getTime().toString(36)}`, mensaje, filtros: body.filtros ?? {}, pendientes, enviados: [], fallidos: [], estado: "enviando", creada: ahora.toISOString(), dia: relojLocal(cfg, ahora).fecha, hoy: 0 };
+          const d = {
+            id: `d${ahora.getTime().toString(36)}`,
+            mensaje,
+            filtros: body.filtros ?? {},
+            ...aud ? { consulta, descripcion: aud.descripcion, tope: topeDifusion(van) } : {},
+            pendientes,
+            enviados: [],
+            fallidos: [],
+            estado: "enviando",
+            creada: ahora.toISOString(),
+            dia: relojLocal(cfg, ahora).fecha,
+            hoy: 0
+          };
           await store.put("difusion:actual", d);
+          if (aud) await asegurarLeads(store, pendientes.map((x) => x.clave), ahora);
           return json({ ok: true, actual: resumenDifusion(d), enHorario: horaDeEscribir(cfg, ahora) });
         }
         return fail("Acci\xF3n desconocida.");
@@ -8299,6 +9567,23 @@ async function handle(req, envBase, store, opciones = {}) {
         const texto = String(body.texto ?? "").trim().slice(0, 1e3);
         if (!texto) return fail("Escribe qu\xE9 quieres que haga Sof\xEDa.");
         return json({ ok: true, ...await ordenJarvis(env, store, texto, ahora) });
+      }
+      case "POST /api/lectura": {
+        const accion = String(body.accion ?? "estado");
+        const cfg = await leerConfig(store);
+        if (accion === "estado") return json({ ok: true, lectura: await estadoLectura(store) });
+        if (accion === "leer") {
+          if (!env.WA_WEB?.estado?.().ok) return fail("Para leer tus chats, WhatsApp tiene que estar vinculado en la computadora.", 409);
+          if (body.esperar === true) return json({ ok: true, lectura: await leerWhatsApp(env, store, cfg) });
+          leerWhatsApp(env, store, cfg).catch((e) => console.warn(`Lectura: ${e.message ?? e}`));
+          return json({ ok: true, lectura: { ...await estadoLectura(store), leyendo: true } });
+        }
+        if (accion === "consultar") {
+          const r = await consultar(store, cfg, body.consulta ?? {}, ahora, { max: Math.max(1, Math.min(500, Number(body.max) || 50)) });
+          return json({ ok: true, consulta: filtrosSeguros(body.consulta ?? {}), resultado: r, lectura: await estadoLectura(store) });
+        }
+        if (accion === "oportunidades") return json({ ok: true, resultado: { filas: await oportunidades(store, cfg, ahora) } });
+        return fail("Acci\xF3n desconocida.");
       }
       case "GET /api/jarvis/recordatorios":
         return json({ ok: true, recordatorios: await recordatoriosPendientes(store) });
@@ -8490,7 +9775,11 @@ async function handle(req, envBase, store, opciones = {}) {
       case "POST /api/prospectos/actualizar": {
         const leads = await store.get("leads:index") ?? {};
         const clave = String(body.clave ?? "");
-        const l2 = Object.hasOwn(leads, clave) ? leads[clave] : null;
+        let l2 = Object.hasOwn(leads, clave) ? leads[clave] : null;
+        if (!l2 && /^wa:\d{6,20}$/.test(clave)) {
+          const chat = (await store.get("inbox:index") ?? {})[clave];
+          if (chat) l2 = leads[clave] = leadMinimo(clave, chat, ahora);
+        }
         if (!l2) return fail("No encontr\xE9 ese cliente", 404);
         if (body.calor !== void 0) {
           if (!["caliente", "tibio", "frio", "cerrado", "perdido"].includes(body.calor)) return fail("Temperatura inv\xE1lida");
