@@ -6509,7 +6509,7 @@ function waText(m) {
 var PERFIL = 6;
 var AGENTE_BASE = {
   perfil: PERFIL,
-  activo: false,
+  activo: true,
   zonaHoraria: "America/Monterrey",
   horario: { dias: [1, 2, 3, 4, 5, 6], inicio: "09:00", fin: "19:00" },
   // 0 = domingo, 1 = lunes … 6 = sábado

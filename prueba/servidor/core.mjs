@@ -214,7 +214,7 @@ function waText(m) {
 const PERFIL = 6; // sube cuando cambia lo de fábrica y hay que pasar las configuraciones guardadas a la nueva forma
 const AGENTE_BASE = {
   perfil: PERFIL,
-  activo: false,
+  activo: true,
   zonaHoraria: "America/Monterrey",
   horario: { dias: [1, 2, 3, 4, 5, 6], inicio: "09:00", fin: "19:00" }, // 0 = domingo, 1 = lunes … 6 = sábado
   bienvenida: "¡Hola {nombre}! Gracias por escribir. En un momento te atiendo.",
