@@ -3,7 +3,7 @@
 // con KV y cron. El servidor arranca SOLO con SOFIA_TOKEN; los datos de Meta y de la IA se guardan como lo
 // hace la app (POST /api/conexion). Lo único simulado son las API de Meta y Anthropic (sin cuentas reales).
 //   node scripts/prueba-cloudflare.mjs
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import http from "node:http";
@@ -61,11 +61,11 @@ SOFIA_TOKEN = "clave-prueba"
 META_GRAPH_URL = "${FALSO}/v"
 ANTHROPIC_BASE_URL = "${FALSO}"
 `);
-const wr = spawn("npx", ["--yes", WRANGLER, "dev", "--local", "--ip", "127.0.0.1", "--port", String(PUERTO), "--test-scheduled"], { cwd: TMP, detached: true, stdio: ["ignore", "pipe", "pipe"] });
+const wr = spawn(process.platform === "win32" ? "npx.cmd" : "npx", ["--yes", WRANGLER, "dev", "--local", "--ip", "127.0.0.1", "--port", String(PUERTO), "--test-scheduled"], { cwd: TMP, detached: process.platform !== "win32", shell: process.platform === "win32", stdio: ["ignore", "pipe", "pipe"] });
 let salida = "";
 wr.stdout.on("data", (d) => { salida += d; });
 wr.stderr.on("data", (d) => { salida += d; });
-const terminar = () => { try { process.kill(-wr.pid, "SIGTERM"); } catch { /* ya terminó */ } falso.close(); };
+const terminar = () => { try { if (process.platform === "win32") spawnSync("taskkill", ["/pid", String(wr.pid), "/t", "/f"], { windowsHide: true, stdio: "ignore" }); else process.kill(-wr.pid, "SIGTERM"); } catch { /* ya terminó */ } falso.close(); };
 process.on("exit", terminar);
 
 let listo = false;
@@ -110,20 +110,20 @@ try {
   k = llamadas.length;
   for (const [id, t] of [["wamid.2", "1"], ["wamid.3", "20%"], ["wamid.3", "20%"], ["wamid.4", "1"], ["wamid.5", "el sábado a las 11"]]) await mensaje("5218122222222", id, t);
   e = enviados(k).map((m) => m.text?.body ?? "");
-  if (!(e.length === 4 && e[1].includes("60 meses") && e[3].includes("queda anotado: el sábado a las 11"))) console.log("Detalle de conversación Cloudflare:", JSON.stringify(e));
-  ok(e.length === 4 && e[1].includes("60 meses") && e[3].includes("queda anotado: el sábado a las 11"), "recuerda la conversación (enganche → cotización → cita) y no contesta dos veces un reenvío de Meta");
+  if (!(e.length === 4 && e[1].includes("60 meses") && e[3].includes("quedó") && e[3].includes("11 am"))) console.log("Detalle de conversación Cloudflare:", JSON.stringify(e));
+  ok(e.length === 4 && e[1].includes("60 meses") && e[3].includes("quedó") && e[3].includes("11 am"), "recuerda la conversación (enganche → cotización → cita) y no contesta dos veces un reenvío de Meta");
   const leads = (await (await fetch(`${W}/api/prospectos?token=clave-prueba`)).json()).prospectos;
-  if (!(leads[0]?.cita === "el sábado a las 11" && leads[0].formaPago === "credito" && leads[0].enganche === 137980)) console.log("Detalle de prospecto Cloudflare:", JSON.stringify(leads[0]));
-  ok(leads[0]?.cita === "el sábado a las 11" && leads[0].formaPago === "credito" && leads[0].enganche === 137980, "prospecto con auto, crédito, enganche y cita");
+  if (!(leads[0]?.cita?.includes("sábado") && leads[0]?.cita?.includes("11 am") && leads[0].formaPago === "credito" && leads[0].enganche === 137980)) console.log("Detalle de prospecto Cloudflare:", JSON.stringify(leads[0]));
+  ok(leads[0]?.cita?.includes("sábado") && leads[0]?.cita?.includes("11 am") && leads[0].formaPago === "credito" && leads[0].enganche === 137980, "prospecto con auto, crédito, enganche y cita");
 
   // 4. Con IA (SDK de Anthropic dentro del Worker): Sofía platica como vendedora
   await post("/api/agente/config", { config: { ventas: { ia: true } } });
   k = llamadas.length;
-  await mensaje("5218133333333", "wamid.6", "Hola", "Luis");
-  await mensaje("5218133333333", "wamid.7", "¿aceptan mi carro a cuenta?", "Luis");
+  await mensaje("5218133333333", "wamid.6", "Hola", "Luis"); // el saludo inicial siempre usa el menú
+  await mensaje("5218133333333", "wamid.7", "¿Cuál es la capital de Japón?", "Luis"); // caso desconocido que debe llegar a la IA
   const ia = llamadas.slice(k).find((c) => c.path.startsWith("/v1/messages"));
   if (!(ia?.auth === "sk-ant-prueba-0000000000" && JSON.parse(ia.body).system.includes("Honda CR-V Touring 2026"))) console.log("Detalle de llamada IA Cloudflare:", JSON.stringify({ llamada: ia, mensajes: enviados(k) }));
-  ok(ia?.auth === "sk-ant-prueba-0000000000" && JSON.parse(ia.body).system.includes("Honda CR-V Touring 2026"), "llama a Claude con la llave guardada desde la app y el inventario");
+  ok(ia?.auth === "sk-ant-prueba-0000000000" && JSON.parse(ia.body).system.includes("Honda CR-V Touring 2026"), "llama a Claude con la llave guardada desde la app y el inventario ante una pregunta fuera de las reglas");
   if (!enviados(k).some((m) => m.text?.body.includes("avalúo"))) console.log("Detalle de respuesta IA Cloudflare:", JSON.stringify(enviados(k)));
   ok(enviados(k).some((m) => m.text?.body.includes("avalúo")), "manda la respuesta de la IA por WhatsApp");
 
