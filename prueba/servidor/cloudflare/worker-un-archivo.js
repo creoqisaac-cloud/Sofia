@@ -8035,7 +8035,7 @@ async function ordenJarvis(env, store, texto, ahora = /* @__PURE__ */ new Date()
 ${AYUDA_JARVIS}` };
   const leads = await store.get("leads:index") ?? {};
   const index = await store.get("inbox:index") ?? {};
-  const quien = (x) => buscarCliente(x, leads) ?? buscarCliente(x, Object.fromEntries(Object.entries(index).filter(([k, c]) => k.startsWith("wa:") && !leads[k] && c?.name).map(([k, c]) => [k, { nombre: c.name, at: c.lastAt }])));
+  const quien = (x) => buscarCliente(x, { ...Object.fromEntries(Object.entries(index).filter(([k, c]) => k.startsWith("wa:") && !leads[k] && c?.name).map(([k, c]) => [k, { nombre: c.name, at: c.lastAt }])), ...leads });
   const fichaParaMario = (clave) => leads[clave] ??= leadMinimo(clave, index[clave], ahora);
   switch (o.accion) {
     case "ayuda":
