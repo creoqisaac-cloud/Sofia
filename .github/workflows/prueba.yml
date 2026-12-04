@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [claude/focused-gauss-q4hxvr, claude/laughing-sagan-hbxj3y]
-    paths: ["prueba/**", "scripts/prueba-e2e.mjs", "scripts/prueba-cloudflare.mjs", "scripts/prueba-generar.mjs", "tests/31-conector.test.ts", "tests/32-prueba-credito-oficial.test.ts", "tests/33-ine-mrz.test.ts", "tests/34-google-apps-script.test.ts", "tests/35-vendedor.test.ts", "src/domain/credit/**", "src/server/extraction/**", ".github/workflows/prueba.yml", "capacitor.config.ts", "android/**", "whatsapp-web/**"]
+    paths: ["prueba/**", "scripts/prueba-e2e.mjs", "scripts/prueba-cloudflare.mjs", "scripts/prueba-generar.mjs", "tests/31-conector.test.ts", "tests/32-prueba-credito-oficial.test.ts", "tests/33-ine-mrz.test.ts", "tests/34-google-apps-script.test.ts", "tests/35-vendedor.test.ts", "tests/36-trabajo-solo.test.ts", "tests/37-jarvis.test.ts", "tests/38-difusion.test.ts", "tests/39-lector.test.ts", "tests/40-consulta.test.ts", "tests/41-jarvis-consultas.test.ts", "tests/42-lectura.test.ts", "src/domain/credit/**", "src/server/extraction/**", ".github/workflows/prueba.yml", "capacitor.config.ts", "android/**", "whatsapp-web/**"]
 
 concurrency:
   group: prueba-${{ github.ref }}
@@ -37,7 +37,7 @@ jobs:
         run: node node_modules/playwright/cli.js install --with-deps chromium
 
       - name: Probar el conector y la lógica comercial
-        run: node node_modules/vitest/vitest.mjs run tests/31-conector.test.ts tests/32-prueba-credito-oficial.test.ts tests/33-ine-mrz.test.ts tests/34-google-apps-script.test.ts tests/35-vendedor.test.ts
+        run: node node_modules/vitest/vitest.mjs run tests/31-conector.test.ts tests/32-prueba-credito-oficial.test.ts tests/33-ine-mrz.test.ts tests/34-google-apps-script.test.ts tests/35-vendedor.test.ts tests/36-trabajo-solo.test.ts tests/37-jarvis.test.ts tests/38-difusion.test.ts tests/39-lector.test.ts tests/40-consulta.test.ts tests/41-jarvis-consultas.test.ts tests/42-lectura.test.ts
 
       - name: Prueba de punta a punta (navegador de celular)
         # Recorre la interfaz anterior (pestañas WhatsApp/Más); con la interfaz de Mario es informativa y no frena la publicación.

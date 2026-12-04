@@ -142,6 +142,16 @@ if (entorno.SOFIA_WHATSAPP_WEB === "1") {
     // «sofia háblale a los interesados en CR-V»: primero enseña a quién y qué; solo manda con «sofia sí».
     async orden(texto) {
       const { interpretarOrden, mensajePara } = await import("../js/ordenes.js");
+      // Lo nuevo: la lista sale de lo que Sofía leyó de los chats (sin IA), igual que en la app. Fotos y confirmar
+      // citas siguen por el camino de antes.
+      const previo = ultimoMasivo?.texto === texto && Date.now() - ultimoMasivo.at < 2 * 60e3 ? ultimoMasivo.j : null;
+      ultimoMasivo = null;
+      if (previo?.consulta) {
+        const v = await operacionInterna("/api/difusion", { accion: "ver", consulta: previo.consulta, mensaje: previo.mensaje });
+        const destinatarios = v.lista.slice(0, 40).map((d) => ({ ...d, id: d.id || d.clave.slice(3), motivo: [d.modelo, d.calor === "caliente" ? "🔥" : ""].filter(Boolean).join(" ") }));
+        ordenPendiente = destinatarios.length ? { destinatarios, plantilla: previo.mensaje, difusion: true, vence: Date.now() + 15 * 60e3 } : null;
+        return { tipo: "difusion", filtros: [previo.descripcion], destinatarios, recortados: v.total - destinatarios.length, ejemplo: destinatarios[0] ? mensajePara(previo.mensaje, destinatarios[0]) : "", conFoto: false };
+      }
       const leads = (await store.get("leads:index")) ?? {};
       const prospectos = Object.entries(leads).map(([clave, l]) => ({ clave, ...l }));
       const r = interpretarOrden(texto, { prospectos, bandeja: (await store.get("inbox:index")) ?? {}, citas: (await store.get("agenda:citas")) ?? [], inventario: (await store.get("ventas:inventario")) ?? [] });
@@ -159,7 +169,15 @@ if (entorno.SOFIA_WHATSAPP_WEB === "1") {
       let ok = 0;
       const fallidos = [];
       for (const [i, d] of o.destinatarios.entries()) {
-        try { await operacionInterna("/api/enviar", { channel: "wa", to: d.id, text: mensajePara(o.plantilla, d), ...(o.fotoId ? { imageId: o.fotoId } : {}) }); ok++; }
+        try {
+          await operacionInterna("/api/enviar", { channel: "wa", to: d.id, text: mensajePara(o.plantilla, d), ...(o.fotoId ? { imageId: o.fotoId } : {}) });
+          ok++;
+          if (o.difusion && d.clave) { // como en la difusión de la app: no se le repite en 3 días
+            const rec = (await store.get("difusion:recientes")) ?? {};
+            rec[d.clave] = new Date().toISOString();
+            await store.put("difusion:recientes", rec);
+          }
+        }
         catch { fallidos.push(d.nombre || `…${String(d.id).slice(-4)}`); }
         if (i < o.destinatarios.length - 1) {
           if ((i + 1) % 10 === 0) await avance?.(`Llevo ${i + 1} de ${o.destinatarios.length}…`);
@@ -169,7 +187,11 @@ if (entorno.SOFIA_WHATSAPP_WEB === "1") {
       return { ok, total: o.destinatarios.length, fallidos };
     },
     // Modo Jarvis: recordatorios, notas, preguntas y «apágate/préndete». Lo mismo que «Dile a Sofía» en la app.
-    async jarvis(texto) { return operacionInterna("/api/jarvis", { texto }); },
+    async jarvis(texto) {
+      const j = await operacionInterna("/api/jarvis", { texto });
+      ultimoMasivo = j.tipo === "masivo" && j.consulta ? { texto, j, at: Date.now() } : null; // orden() lo usa enseguida
+      return j;
+    },
     cancelarOrden() { const habia = Boolean(ordenPendiente); ordenPendiente = null; return habia; },
     async resumen() { return operacionInterna("/api/resumen/enviar"); },
     // Nota de voz → texto con Whisper de Cloudflare (gratis), con las llaves del archivo o las guardadas en ⚙.
@@ -188,17 +210,16 @@ if (entorno.SOFIA_WHATSAPP_WEB === "1") {
     },
   };
   let ordenPendiente = null;
+  let ultimoMasivo = null;
   entorno.WA_WEB = iniciar(DATA_DIR, evento => eventoVinculado(evento, entorno, store), operaciones);
-  // Con IA conectada, Sofía lee TODOS los chats del último mes (sin contestar nada) para que la IA de fondo los
-  // ordene: cliente, postventa o personal, con su resumen. Al arrancar y cada 6 horas.
+  // Sofía lee TODOS los chats (sin contestarle a nadie y sin IA) para saber quién es cliente, qué modelo quiere y en
+  // qué quedó: así entiende «interesados en CR-V» o «clientes de octubre». Al arrancar y cada 6 horas.
   const importarTodo = async () => {
     try {
       if (!entorno.WA_WEB?.estado?.().ok) return;
-      const d = (await store.get("conexion:meta")) ?? {};
-      if (!(entorno.LOCAL_AI_URL || d.LOCAL_AI_URL || iaGratis || d.CF_API_TOKEN)) return;
-      const r = await operacionInterna("/api/buzon/sincronizar", { todos: true });
-      console.log(`Sofía leyó ${r.chats} chats (${r.mensajes} mensajes) para ordenarlos.`);
-    } catch (e) { console.warn(`Importar chats: ${e.message}`); }
+      const { lectura: e } = await operacionInterna("/api/lectura", { accion: "leer", esperar: true });
+      console.log(`Sofía leyó ${e.hechos} chats (${e.mensajes} mensajes nuevos); conoce ${e.chats} chats y ${e.clientes} clientes.`);
+    } catch (e) { console.warn(`Leer chats: ${e.message}`); }
   };
   setTimeout(importarTodo, 3 * 60_000).unref();
   setInterval(importarTodo, 6 * 60 * 60_000).unref();

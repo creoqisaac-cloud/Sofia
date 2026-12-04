@@ -179,8 +179,8 @@ describe("revivir clientes para sacar citas", () => {
     expect(await revivirUno(env, store, new Date(local(23, 11)))).toBe(1);
     expect(enviados).toHaveLength(1);
     expect(enviados[0]!.to).toBe("5218111111111");
-    expect(enviados[0]!.text).toMatch(/^¡Hola Ana! 👋 ¿Cómo vas\? Soy Mario Abarca, de Honda\. ¿Sigues buscando la CR-V\? Este mes la CR-V trae bono de 50 mil\./);
-    expect(enviados[0]!.text).toMatch(/¿Te queda .+ o .+\?$/);
+    expect(enviados[0]!.text).toMatch(/^Hola Ana, ¿sigues buscando la CR-V\? Este mes la CR-V trae bono de 50 mil\./);
+    expect(enviados[0]!.text).toMatch(/prueba de manejo .+ o .+ y revisar una corrida a tu medida\. ¿Cuál horario prefieres\?$/);
     expect((await store.get("inbox:index"))["wa:5218111111111"].venta).toMatchObject({ paso: "cita", autoId: "crv", opciones: [expect.stringMatching(/^slot:/), expect.stringMatching(/^slot:/), "otra-hora"] });
     expect((await store.get("leads:index"))?.["wa:5218111111111"]?.revividoAt ?? (await store.get("revivir:estado")).enviados).toBeTruthy();
     // Ya no quedan más clientes: se apaga sola

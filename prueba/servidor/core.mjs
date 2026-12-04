@@ -25,6 +25,8 @@ import { decidir, VENTAS_BASE, contienePalabra, primerNombre, rellenar, promptIA
 import { iaPorApi } from "./ia-cloudflare.mjs";
 import { modeloEn, mensajePara } from "../js/ordenes.js";
 import { entenderOrden, leerCuando, cuandoTexto, buscarCliente, peticionesDe, AYUDA_JARVIS } from "../js/jarvis.js";
+import { entenderConsulta, filtrosSeguros } from "../js/consulta.js";
+import { jarvisConsulta, consultar, oportunidades, audienciaConsulta, topeDifusion, fichas, fichaDe, lineaFicha, estadoLectura, leerWhatsApp, textoLectura } from "./lectura.mjs";
 
 export const VERSION = "conector-1.2";
 const MAX_MSGS = 500;
@@ -136,13 +138,19 @@ const DIA_MS = 24 * 3600 * 1000;
 /** Solo las marcas de respuestas automáticas de los últimos 30 días (esperaHoras no pasa de 720). */
 const marcasRecientes = (marcas, hasta) => Object.fromEntries(Object.entries(marcas ?? {}).filter(([, at]) => new Date(hasta) - new Date(at) < 30 * DIA_MS));
 
+/** La fecha ISO más nueva (o la más vieja) de las que haya; null si ninguna. */
+const isoMax = (...xs) => xs.filter(Boolean).sort().at(-1) ?? null;
+const isoMin = (...xs) => xs.filter(Boolean).sort()[0] ?? null;
+
 /**
  * Guarda un mensaje en su conversación. Devuelve null si ya existía (Meta reintenta: no duplicar)
  * o { prev } con lo que había de esa conversación ANTES de este mensaje (null = primer contacto).
  * autoKey: huella de la respuesta automática enviada (para no repetirla antes de esperaHoras).
  * extra: datos que se guardan junto a la conversación (p. ej. venta: lo que recuerda la vendedora).
+ * historial: el mensaje viene de leer chats viejos (no llegó en este momento). Se acomoda por fecha y el
+ *   índice solo avanza si es más nuevo; así traer mensajes viejos no desordena el chat ni su «último mensaje».
  */
-async function addMessage(store, channel, peer, name, msg, autoKey, extra) {
+async function addMessage(store, channel, peer, name, msg, autoKey, extra, { historial = false } = {}) {
   const key = `${channel}:${peer}`;
   const list = (await store.get(`inbox:c:${key}`)) ?? [];
   if (msg.id && list.some((m) => m.id === msg.id)) {
@@ -155,24 +163,49 @@ async function addMessage(store, channel, peer, name, msg, autoKey, extra) {
     }
     return null;
   }
-  list.push(msg);
-  if (list.length > MAX_MSGS) list.splice(0, list.length - MAX_MSGS);
+  const primeroVisto = isoMin(list[0]?.at, msg.at);
+  if (historial) {
+    // En su lugar por fecha (los de la misma hora quedan en el orden en que llegaron).
+    let i = list.length;
+    while (i > 0 && String(list[i - 1].at ?? "") > String(msg.at ?? "")) i--;
+    list.splice(i, 0, msg);
+  } else list.push(msg);
+  if (list.length > MAX_MSGS) list.splice(0, list.length - MAX_MSGS); // se quedan los más nuevos
   await store.put(`inbox:c:${key}`, list);
   const index = (await store.get("inbox:index")) ?? {};
   const prev = index[key] ?? null;
   const base = prev ?? { channel, id: peer, count: 0 };
-  index[key] = {
-    ...base,
-    name: name || base.name || "",
-    lastAt: msg.at,
-    lastText: msg.text || (msg.media ? `[${msg.type}]` : ""),
-    lastDir: msg.dir,
-    lastInAt: msg.dir === "in" ? msg.at : base.lastInAt ?? null,
-    count: base.count + 1,
-    ...(msg.dir === "out" && !msg.auto ? { lastManualAt: msg.at } : {}),
-    ...(autoKey ? { autoAt: marcasRecientes({ ...base.autoAt, [autoKey]: msg.at }, msg.at) } : {}),
-    ...(extra ?? {}),
-  };
+  const texto = String(msg.text || (msg.media ? `[${msg.type}]` : "")).slice(0, 200);
+  const primerAt = isoMin(base.primerAt, primeroVisto);
+  if (historial) {
+    // Solo lo más nuevo cambia el «último mensaje»; las demás fechas se quedan con la mayor (nunca retroceden).
+    const masNuevo = !base.lastAt || String(msg.at) >= String(base.lastAt);
+    index[key] = {
+      ...base,
+      name: base.name || name || "",
+      ...(masNuevo ? { lastAt: msg.at, lastText: texto, lastDir: msg.dir } : {}),
+      lastInAt: msg.dir === "in" ? isoMax(base.lastInAt, msg.at) : base.lastInAt ?? null,
+      count: (base.count ?? 0) + 1,
+      primerAt,
+      ...(msg.dir === "out" && !msg.auto ? { lastManualAt: isoMax(base.lastManualAt, msg.at) } : {}),
+      ...(extra ?? {}),
+      ...(extra?.lastAppAt ? { lastAppAt: isoMax(base.lastAppAt, extra.lastAppAt) } : {}),
+    };
+  } else {
+    index[key] = {
+      ...base,
+      name: name || base.name || "",
+      lastAt: msg.at,
+      lastText: texto,
+      lastDir: msg.dir,
+      lastInAt: msg.dir === "in" ? msg.at : base.lastInAt ?? null,
+      count: (base.count ?? 0) + 1,
+      primerAt,
+      ...(msg.dir === "out" && !msg.auto ? { lastManualAt: msg.at } : {}),
+      ...(autoKey ? { autoAt: marcasRecientes({ ...base.autoAt, [autoKey]: msg.at }, msg.at) } : {}),
+      ...(extra ?? {}),
+    };
+  }
   await store.put("inbox:index", index);
   return { prev };
 }
@@ -582,12 +615,21 @@ export async function ordenJarvis(env, store, texto, ahora = new Date(), { conIA
   const cfg = await leerConfig(store);
   const tz = cfg.zonaHoraria || "America/Monterrey";
   const t0 = ahora.getTime();
+  // «pausa la difusión» va antes que todo: «pausa» a secas apaga a Sofía; con «difusión» solo frena los envíos.
+  const control = entenderConsulta(texto, { ahora: t0, tz });
+  if (control?.intencion === "difusion") return difusionPorJarvis(store, control.control, ahora);
   let o = entenderOrden(texto, t0, tz);
   // «recuérdame marcarle a Juan» → «¿para cuándo?» → «mañana a las 10»
   const pend = await store.get("jarvis:pendiente");
   if (pend && pend.vence > t0 && (!o || o.accion === "falta-cuando" || o.accion === "citas")) {
     const c = leerCuando(texto, t0, tz);
     if (c) { o = { accion: "recordar", texto: pend.texto, at: c.at }; await borrar(store, "jarvis:pendiente"); }
+  }
+  // Lo que Sofía sabe de los chats, sin IA: «interesados en CR-V», «clientes de octubre», «¿a quién le hablo hoy?»,
+  // «mándales a los de octubre: …» (esto último solo arma la lista: nada sale sin que Mario lo vea y lo confirme).
+  if (!o || o.accion === "masivo" || o.accion === "pendientes") {
+    const r = await jarvisConsulta(env, store, cfg, texto, ahora, { soloConFiltros: o?.accion === "pendientes" });
+    if (r) return r;
   }
   // Lo que las reglas no entienden: la IA lo traduce a una de las órdenes conocidas (nunca inventa datos).
   if (!o && conIA && motoresIA(env, "chat").length) {
@@ -604,7 +646,11 @@ export async function ordenJarvis(env, store, texto, ahora = new Date(), { conIA
   }
   if (!o) return { tipo: "no-entendi", respuesta: `No te entendí 🙈. Esto es lo que puedo hacer:\n\n${AYUDA_JARVIS}` };
   const leads = (await store.get("leads:index")) ?? {};
-  const quien = (x) => buscarCliente(x, leads);
+  const index = (await store.get("inbox:index")) ?? {};
+  // Primero en los prospectos; si no, en los chats que Sofía leyó del historial (todavía sin ficha).
+  const quien = (x) => buscarCliente(x, leads) ?? buscarCliente(x, Object.fromEntries(Object.entries(index)
+    .filter(([k, c]) => k.startsWith("wa:") && !leads[k] && c?.name).map(([k, c]) => [k, { nombre: c.name, at: c.lastAt }])));
+  const fichaParaMario = (clave) => (leads[clave] ??= leadMinimo(clave, index[clave], ahora));
   switch (o.accion) {
     case "ayuda": return { tipo: "ayuda", respuesta: AYUDA_JARVIS };
     case "masivo": return { tipo: "masivo" };
@@ -640,24 +686,30 @@ export async function ordenJarvis(env, store, texto, ahora = new Date(), { conIA
         await store.put("jarvis:notas", [...notas, { texto: o.texto, at: ahora.toISOString() }].slice(-200));
         return { tipo: "nota", respuesta: `📝 Anotado: «${o.texto}». (No vi a qué cliente va; quedó en tus notas generales.)` };
       }
-      const l = leads[c.clave];
+      const l = fichaParaMario(c.clave);
       l.notas = [...(l.notas ?? []), { texto: o.texto, at: ahora.toISOString() }].slice(-30);
       await store.put("leads:index", leads);
       return { tipo: "nota", respuesta: `📝 Anotado en la ficha de ${l.nombreCliente || l.nombre || "…" + c.clave.slice(-4)}: «${o.texto}».` };
     }
     case "cliente": {
       const c = quien(o.texto);
-      if (!c) return { tipo: "cliente", respuesta: "No encontré a ese cliente. Dime su nombre como está en WhatsApp o los últimos 4 dígitos de su número." };
+      if (!c) {
+        // «dime de los interesados en CR-V»: no es un cliente, es una búsqueda.
+        const r = await jarvisConsulta(env, store, cfg, texto, ahora);
+        if (r) return r;
+        return { tipo: "cliente", respuesta: "No encontré a ese cliente. Dime su nombre como está en WhatsApp o los últimos 4 dígitos de su número." };
+      }
       const chat = (await store.get(`inbox:c:${c.clave}`)) ?? [];
       const ult = chat.filter((m) => String(m.text ?? "").trim()).slice(-3).map((m) => `${m.dir === "in" ? "Él/ella" : m.auto ? "Sofía" : "Tú"}: ${String(m.text).replace(/\s+/g, " ").slice(0, 120)}`).join("\n");
       const recs = (await recordatoriosPendientes(store)).filter((r) => r.clave === c.clave);
-      return { tipo: "cliente", respuesta: `🔎 ${fichaCorta(c.clave, leads[c.clave])}${recs.length ? `\n⏰ ${recs.map((r) => `${cuandoTexto(r.at, ahora, tz)}: ${r.texto}`).join(" · ")}` : ""}${ult ? `\n\nÚltimo:\n${ult}` : ""}${c.ambiguo ? `\n(Hay ${c.ambiguo} con ese nombre; te enseño el más reciente.)` : ""}` };
+      const leido = lineaFicha(await fichaDe(store, cfg, c.clave), t0, { tz });
+      return { tipo: "cliente", clave: c.clave, respuesta: `🔎 ${fichaCorta(c.clave, leads[c.clave] ?? { nombre: c.nombre })}${leido ? `\n${leido}` : ""}${recs.length ? `\n⏰ ${recs.map((r) => `${cuandoTexto(r.at, ahora, tz)}: ${r.texto}`).join(" · ")}` : ""}${ult ? `\n\nÚltimo:\n${ult}` : ""}${c.ambiguo ? `\n(Hay ${c.ambiguo} con ese nombre; te enseño el más reciente.)` : ""}` };
     }
     case "personal": case "cliente-si": {
       const c = quien(o.texto);
       if (!c) return { tipo: "cliente", respuesta: "¿Quién? Dime su nombre como está en WhatsApp o los últimos 4 dígitos." };
       const personal = o.accion === "personal";
-      Object.assign(leads[c.clave], { personal, tipo: personal ? "personal" : "cliente", fondoMotor: "mario", tipoManual: true, ...(personal ? {} : { postventa: false }) });
+      Object.assign(fichaParaMario(c.clave), { personal, tipo: personal ? "personal" : "cliente", fondoMotor: "mario", tipoManual: true, ...(personal ? {} : { postventa: false }) });
       await store.put("leads:index", leads);
       const n = leads[c.clave].nombreCliente || leads[c.clave].nombre || "…" + c.clave.slice(-4);
       return { tipo: "cliente", respuesta: personal ? `👥 Listo: ${n} es personal. Ya no le contesto ni le escribo.` : `💼 Listo: ${n} es cliente.` };
@@ -665,8 +717,14 @@ export async function ordenJarvis(env, store, texto, ahora = new Date(), { conIA
     case "apagar": case "prender": {
       const activo = o.accion === "prender";
       await store.put("agente:config", normalizarConfig({ ...cfg, activo }));
-      if (!activo) { const ev = (await store.get("revivir:estado")) ?? {}; if (ev.activa) await store.put("revivir:estado", { ...ev, activa: false }); }
-      return { tipo: "estado", respuesta: activo ? "▶️ Prendida: contesto solo a prospectos nuevos que tú no has tocado (modo seguro)." : "⏸️ Apagada: no le contesto a nadie ni reviso clientes. Los avisos y recordatorios te siguen llegando." };
+      let pausada = false;
+      if (!activo) {
+        const ev = (await store.get("revivir:estado")) ?? {};
+        if (ev.activa) await store.put("revivir:estado", { ...ev, activa: false });
+        const d = await store.get("difusion:actual");
+        if (d?.estado === "enviando") { d.estado = "parada"; await store.put("difusion:actual", d); pausada = true; }
+      }
+      return { tipo: "estado", respuesta: activo ? "▶️ Prendida: contesto solo a prospectos nuevos que tú no has tocado (modo seguro)." : `⏸️ Apagada: no le contesto a nadie ni reviso clientes. Los avisos y recordatorios te siguen llegando.${pausada ? "\n📣 También pausé la difusión; para seguir: «sigue la difusión»." : ""}` };
     }
     case "citas": {
       const l = relojLocal(cfg, new Date(t0 + o.dia * DIA_MS)).fecha;
@@ -949,11 +1007,35 @@ async function addLead(store, canal, id, nombre, msg) {
   leads[clave] = { canal, id, nombre: nombre || "", primerMensaje: (msg.text || (msg.media ? `[${msg.type}]` : "")).slice(0, 300), at: msg.at, importado: false };
   const claves = Object.keys(leads);
   if (claves.length > MAX_LEADS) {
-    // Si crece demasiado se olvidan primero los ya importados y, entre ellos, los más viejos.
-    const orden = claves.sort((a, b) => Number(leads[b].importado) - Number(leads[a].importado) || leads[a].at.localeCompare(leads[b].at));
-    for (const k of orden.slice(0, claves.length - MAX_LEADS)) delete leads[k];
+    // Si crece demasiado se olvidan primero los ya importados y, entre ellos, los más viejos. Nunca los que tienen
+    // algo que puso Mario (su calor, «es personal/cliente», notas, nombre o cita): eso no se vuelve a sacar del chat.
+    const sobran = claves.filter((k) => !conDatosDeMario(leads[k]))
+      .sort((a, b) => Number(Boolean(leads[b].importado)) - Number(Boolean(leads[a].importado)) || String(leads[a].at ?? "").localeCompare(String(leads[b].at ?? "")));
+    for (const k of sobran.slice(0, claves.length - MAX_LEADS)) delete leads[k];
   }
   await store.put("leads:index", leads);
+}
+
+/** La ficha tiene algo que decidió o escribió Mario (no se puede recuperar leyendo el chat). */
+export const conDatosDeMario = (l = {}) => Boolean(l.calorManual || l.tipoManual || l.notas?.length || l.nota || l.nombreCliente || l.cita);
+
+/**
+ * Ficha mínima de un chat que Sofía leyó del historial y Mario toca (nota, calor, «es amigo», difusión).
+ * Sale ya «importada»: no aparece como prospecto nuevo en la app.
+ */
+function leadMinimo(clave, c = {}, ahora = new Date()) {
+  const [canal, ...resto] = String(clave).split(":");
+  return { canal, id: resto.join(":"), nombre: c?.name || "", primerMensaje: "", at: c?.primerAt || c?.lastAt || ahora.toISOString(), importado: true, importadoAt: ahora.toISOString(), deLectura: true };
+}
+
+/** Fichas mínimas para varios chats de una vez (los de una difusión). */
+async function asegurarLeads(store, claves, ahora) {
+  const [leads, index] = await Promise.all([store.get("leads:index"), store.get("inbox:index")]);
+  const ls = leads ?? {};
+  let nuevos = 0;
+  for (const clave of claves) if (!ls[clave] && index?.[clave]) { ls[clave] = leadMinimo(clave, index[clave], ahora); nuevos++; }
+  if (nuevos) await store.put("leads:index", ls);
+  return nuevos;
 }
 
 /** Messenger no manda el nombre en el webhook: se pide una vez, en el primer contacto. */
@@ -1000,7 +1082,8 @@ async function procesarEventos(body, env, store, ahora, base, { autoResponder = 
   // Cada mensaje entrante NUEVO: se guarda, se vuelve prospecto si es el primer contacto y, si toca, se contesta.
   // propio: lo mandó nuestro mismo número (no es prospecto ni se le contesta).
   const recibido = async (canal, peer, nombre, msg, { contestable, propio = false, pruebaLocal = false }) => {
-    const r = await addMessage(store, canal, peer, nombre, msg);
+    // Sin contestar = se están trayendo chats viejos: el mensaje se acomoda por fecha y no desordena el chat.
+    const r = await addMessage(store, canal, peer, nombre, msg, undefined, undefined, { historial: !autoResponder });
     if (!r || propio) return; // reintento de Meta (ya se procesó) o mensaje de nuestro propio número
     if (!r.prev && !pruebaLocal) await addLead(store, canal, peer, nombre, msg);
     const clave = `${canal}:${peer}`;
@@ -1021,7 +1104,7 @@ async function procesarEventos(body, env, store, ahora, base, { autoResponder = 
     for (const entry of body.entry ?? []) for (const ch of entry.changes ?? []) {
       const v = ch.value ?? {};
       // Coexistencia: lo que el asesor escribe desde su WhatsApp Business, su historial y si se desconectó.
-      if (ch.field === "smb_message_echoes") { for (const m of v.message_echoes ?? []) await ecoDelAsesor(store, m, ahora); continue; }
+      if (ch.field === "smb_message_echoes") { for (const m of v.message_echoes ?? []) await ecoDelAsesor(store, m, ahora, { historial: !autoResponder }); continue; }
       if (ch.field === "history") { await historialCoexistencia(store, v, ahora); continue; }
       if (ch.field === "account_update") { await cambioCoexistencia(store, v, ahora); continue; }
       if (ch.field === "smb_app_state_sync") continue; // contactos del celular: no hacen falta
@@ -1079,10 +1162,10 @@ async function peerWa(store, numero) {
 }
 
 /** Mensaje que el asesor mandó desde su WhatsApp Business: se guarda en la plática y Sofía se calla ahí. */
-async function ecoDelAsesor(store, m, ahora) {
+async function ecoDelAsesor(store, m, ahora, { historial = false } = {}) {
   if (!m?.to || ["edit", "revoke", "reaction"].includes(m.type)) return;
   const at = fechaMeta(Number(m.timestamp) * 1000, ahora);
-  await addMessage(store, "wa", await peerWa(store, m.to), "", { id: m.id, dir: "out", type: m.type, text: waText(m), at, desdeApp: true }, undefined, { lastAppAt: at });
+  await addMessage(store, "wa", await peerWa(store, m.to), "", { id: m.id, dir: "out", type: m.type, text: waText(m), at, desdeApp: true }, undefined, { lastAppAt: at }, { historial });
 }
 
 /** Un mensaje del asesor sirve de ejemplo de cómo escribe si no trae datos de nadie (teléfonos, ligas, correos, cifras). */
@@ -1775,7 +1858,35 @@ export async function audienciaDifusion(store, cfg, filtros = {}, ahora = new Da
   return out.sort((a, b) => String(b.ultimo).localeCompare(String(a.ultimo)));
 }
 
-const resumenDifusion = (d) => d && { id: d.id, mensaje: d.mensaje, estado: d.estado, total: d.pendientes.length + d.enviados.length + d.fallidos.length, enviados: d.enviados.length, fallidos: d.fallidos.length, creada: d.creada, hoy: d.hoy ?? 0, tope: DIFUSION_TOPE_DIA };
+const resumenDifusion = (d) => d && { id: d.id, mensaje: d.mensaje, estado: d.estado, total: d.pendientes.length + d.enviados.length + d.fallidos.length + (d.saltados?.length ?? 0), enviados: d.enviados.length, fallidos: d.fallidos.length, saltados: d.saltados?.length ?? 0, creada: d.creada, hoy: d.hoy ?? 0, tope: d.tope ?? DIFUSION_TOPE_DIA, ...(d.descripcion ? { descripcion: d.descripcion } : {}) };
+
+/** parar · seguir · cancelar la difusión en marcha (desde la app o diciéndoselo a Sofía). { actual } o { error }. */
+async function controlarDifusion(store, accion, ahora) {
+  const d = await store.get("difusion:actual");
+  if (!d || !["enviando", "parada"].includes(d.estado)) return { error: "No hay una difusión en marcha." };
+  if (accion === "cancelar") {
+    Object.assign(d, { estado: "cancelada", terminada: ahora.toISOString() });
+    const hist = (await store.get("difusion:historial")) ?? [];
+    await store.put("difusion:historial", [{ id: d.id, mensaje: d.mensaje, descripcion: d.descripcion, total: d.enviados.length + d.fallidos.length, enviados: d.enviados.length, fallidos: d.fallidos.length, creada: d.creada, terminada: d.terminada, cancelada: true, faltaban: d.pendientes.length }, ...hist].slice(0, 50));
+  } else d.estado = accion === "parar" ? "parada" : "enviando";
+  await store.put("difusion:actual", d);
+  return { actual: resumenDifusion(d) };
+}
+
+const ESTADO_DIFUSION = { enviando: "mandando", parada: "en pausa", terminada: "terminada", cancelada: "cancelada" };
+const textoDifusion = (r) => `📣 Difusión ${ESTADO_DIFUSION[r.estado] ?? r.estado}${r.descripcion ? ` (${r.descripcion})` : ""}: ${r.enviados} de ${r.total} enviados${r.fallidos ? `, ${r.fallidos} no se pudieron` : ""}${r.estado === "enviando" ? ` · hoy ${r.hoy} de ${r.tope} máx. · 3 por minuto, en horario` : ""}.`;
+
+/** «pausa la difusión», «sigue con la difusión», «cancela la difusión», «cómo va la difusión». */
+async function difusionPorJarvis(store, control, ahora) {
+  if (control === "estado") {
+    const d = resumenDifusion(await store.get("difusion:actual"));
+    return { tipo: "difusion", difusion: d ?? null, respuesta: d ? textoDifusion(d) : "📣 No hay ninguna difusión. Para armar una: «mándales a los interesados en CR-V: tu mensaje»." };
+  }
+  const r = await controlarDifusion(store, control, ahora);
+  if (r.error) return { tipo: "difusion", difusion: null, respuesta: `📣 ${r.error}` };
+  const que = { parar: "⏸️ Pausé la difusión. Para seguir: «sigue con la difusión».", seguir: "▶️ Sigo con la difusión.", cancelar: "✖️ Cancelé la difusión: ya no le llega a nadie más." }[control];
+  return { tipo: "difusion", difusion: r.actual, respuesta: `${que}\n${textoDifusion(r.actual)}` };
+}
 
 /** Cada minuto: si hay una difusión en marcha, manda los siguientes (3 por minuto, en horario, con tope diario). */
 export async function difundirUnos(env, store, ahora = new Date()) {
@@ -1792,18 +1903,26 @@ export async function difundirUnos(env, store, ahora = new Date()) {
       d = await store.get("difusion:actual"); // Mario pudo pararla mientras tanto
       if (!d || d.estado !== "enviando") break;
       if (d.dia !== hoy) Object.assign(d, { dia: hoy, hoy: 0 });
-      if (d.hoy >= DIFUSION_TOPE_DIA) break;
+      if (d.hoy >= (d.tope ?? DIFUSION_TOPE_DIA)) break;
       const sig = d.pendientes.shift();
       if (!sig) {
         d.estado = "terminada"; d.terminada = ahora.toISOString();
         const hist = (await store.get("difusion:historial")) ?? [];
-        await store.put("difusion:historial", [{ id: d.id, mensaje: d.mensaje, total: d.enviados.length + d.fallidos.length, enviados: d.enviados.length, fallidos: d.fallidos.length, creada: d.creada, terminada: d.terminada }, ...hist].slice(0, 50));
+        await store.put("difusion:historial", [{ id: d.id, mensaje: d.mensaje, ...(d.descripcion ? { descripcion: d.descripcion } : {}), total: d.enviados.length + d.fallidos.length, enviados: d.enviados.length, fallidos: d.fallidos.length, saltados: d.saltados?.length ?? 0, creada: d.creada, terminada: d.terminada }, ...hist].slice(0, 50));
         await store.put("difusion:actual", d);
-        await avisarAMario(env, store, `📣 Difusión terminada: le llegó a ${d.enviados.length}${d.fallidos.length ? ` (${d.fallidos.length} no se pudieron)` : ""}.`, ahora);
+        await avisarAMario(env, store, `📣 Difusión terminada: le llegó a ${d.enviados.length}${d.fallidos.length ? ` (${d.fallidos.length} no se pudieron)` : ""}${d.saltados?.length ? `; me salté ${d.saltados.length} que te escribieron o pidieron no recibir` : ""}.`, ahora);
         break;
       }
       const l = ((await store.get("leads:index")) ?? {})[sig.clave] ?? {};
-      if (l.noPromociones || l.pideBorrar || l.personal) { await store.put("difusion:actual", d); continue; } // cambió mientras tanto
+      // Lo que cambió desde que Mario armó la lista: pidió que no le escriban, es personal o te acaba de escribir
+      // (con una plática abierta, una difusión se ve de robot: ese lo atiende Mario).
+      const f = await fichaDe(store, cfg, sig.clave);
+      const teEscribio = f?.ultimoDir === "in" && !f.ultimoAcuse && (ahora - new Date(f.ultimoAt) < DIA_MS || String(f.ultimoAt) > String(d.creada));
+      if (l.noPromociones || l.pideBorrar || l.personal || f?.noEscribir || f?.tipo === "personal" || teEscribio) {
+        d.saltados = [...(d.saltados ?? []), sig.clave];
+        await store.put("difusion:actual", d);
+        continue;
+      }
       d.hoy += 1;
       await store.put("difusion:actual", d); // se marca antes de mandar: si algo falla no se le repite
       try {
@@ -1838,12 +1957,16 @@ export async function candidatosRevivir(store, ahora = new Date()) {
   const hechos = new Set([...(estado.enviados ?? []), ...(estado.saltados ?? [])]);
   const conCita = new Set((citas ?? []).filter((x) => x.estado !== "cancelada" && Date.parse(x.id) > ahora.getTime() - 7 * 864e5).map((x) => `${x.canal || "wa"}:${x.cliente}`));
   const sa = (s) => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const leido = await fichas(store, await leerConfig(store)); // lo que Sofía sabe de cada chat (sin IA)
   const lista = [];
   for (const [clave, c] of Object.entries(index ?? {})) {
     const l = leads?.[clave] ?? {};
     if (!clave.startsWith("wa:") || hechos.has(clave) || conCita.has(clave)) continue;
     if (l.personal || ["personal", "postventa", "otro"].includes(l.tipo) || l.postventa || l.noPromociones || l.pideBorrar || ["cerrado", "perdido"].includes(l.calor)) continue;
     if (l.revividoAt && ahora - new Date(l.revividoAt) < 14 * 864e5) continue;
+    // Solo clientes: nada de amigos, negocios, postventa, quien ya compró en otro lado o pidió que no le escriban.
+    const f = leido.get(clave);
+    if (f && (f.tipo !== "cliente" || f.negocio || f.noEscribir || f.perdidoAt)) continue;
     const dias = (ahora - new Date(c.lastAt)) / 864e5;
     if (dias < 2 || dias > 90) continue; // si platicó hace poco, no se le encima
     const msgs = (await store.get(`inbox:c:${clave}`)) ?? [];
@@ -2114,31 +2237,39 @@ export async function handle(req, envBase, store, opciones = {}) {
       }
       case "POST /api/difusion": {
         // ver: cuántos y quiénes con esos filtros · iniciar: arranca (solo con la lista que Mario vio) · parar / seguir · estado
+        // Con «consulta» (lo que entendió Sofía o lo que Mario eligió en la app) la lista sale de lo que Sofía leyó de los
+        // chats; con «filtros» (apps viejas) sigue como antes. cancelar: ya no le llega a nadie más.
         const accion = body.accion ?? "estado";
         const actual = await store.get("difusion:actual");
         if (accion === "estado") return json({ ok: true, actual: resumenDifusion(actual), historial: ((await store.get("difusion:historial")) ?? []).slice(0, 10) });
-        if (accion === "parar" || accion === "seguir") {
-          if (!actual || actual.estado === "terminada") return fail("No hay una difusión en marcha.", 409);
-          actual.estado = accion === "parar" ? "parada" : "enviando";
-          await store.put("difusion:actual", actual);
-          return json({ ok: true, actual: resumenDifusion(actual) });
+        if (["parar", "seguir", "cancelar"].includes(accion)) {
+          const r = await controlarDifusion(store, accion, ahora);
+          return r.error ? fail(r.error, 409) : json({ ok: true, actual: r.actual });
         }
         const cfg = await leerConfig(store);
         const propio = String(env.WA_WEB?.estado?.()?.phone ?? "").replace(/\D/g, "");
-        const lista = await audienciaDifusion(store, cfg, body.filtros ?? {}, ahora, { propio });
+        const consulta = body.consulta && typeof body.consulta === "object" ? filtrosSeguros(body.consulta) : null;
+        const aud = consulta ? await audienciaConsulta(store, cfg, consulta, ahora, { propio }) : null;
+        const lista = aud ? aud.lista : await audienciaDifusion(store, cfg, body.filtros ?? {}, ahora, { propio });
         const mensaje = String(body.mensaje ?? "").trim().slice(0, 1500);
         if (accion === "ver") {
-          return json({ ok: true, total: lista.length, lista: lista.slice(0, DIFUSION_MAX).map(({ clave, nombre, modelo, calor, mes }) => ({ clave, nombre, modelo, calor, mes, final: clave.slice(-4) })), ejemplo: mensaje && lista[0] ? mensajePara(mensaje, lista[0]) : "", actual: resumenDifusion(actual) });
+          return json({ ok: true, total: lista.length,
+            lista: lista.slice(0, DIFUSION_MAX).map(({ clave, nombre, modelo, calor, mes, dias, motivo }) => ({ clave, nombre, modelo, calor, mes, final: clave.slice(-4), ...(aud ? { id: clave.slice(3), dias, motivo } : {}) })),
+            ejemplo: mensaje && lista[0] ? mensajePara(mensaje, lista[0]) : "", actual: resumenDifusion(actual),
+            ...(aud ? { descripcion: aud.descripcion, excluidos: aud.excluidos, tope: topeDifusion(lista), enHorario: horaDeEscribir(cfg, ahora) } : {}) });
         }
         if (accion === "iniciar") {
           if (actual && ["enviando", "parada"].includes(actual.estado)) return fail("Ya hay una difusión en marcha: párala o espera a que termine.", 409);
           if (mensaje.length < 5) return fail("Escribe el mensaje.");
           if (!env.WA_WEB?.estado?.().ok) return fail("WhatsApp no está vinculado en el servidor.", 409);
           const elegidos = Array.isArray(body.claves) ? new Set(body.claves) : null;
-          const pendientes = lista.filter((x) => !elegidos || elegidos.has(x.clave)).slice(0, DIFUSION_MAX).map(({ clave, id, nombre, modelo }) => ({ clave, id, nombre, modelo }));
+          const van = lista.filter((x) => !elegidos || elegidos.has(x.clave)).slice(0, DIFUSION_MAX);
+          const pendientes = van.map(({ clave, id, nombre, modelo }) => ({ clave, id, nombre, modelo }));
           if (!pendientes.length) return fail("No hay a quién mandarle con esos filtros.");
-          const d = { id: `d${ahora.getTime().toString(36)}`, mensaje, filtros: body.filtros ?? {}, pendientes, enviados: [], fallidos: [], estado: "enviando", creada: ahora.toISOString(), dia: relojLocal(cfg, ahora).fecha, hoy: 0 };
+          const d = { id: `d${ahora.getTime().toString(36)}`, mensaje, filtros: body.filtros ?? {}, ...(aud ? { consulta, descripcion: aud.descripcion, tope: topeDifusion(van) } : {}),
+            pendientes, enviados: [], fallidos: [], estado: "enviando", creada: ahora.toISOString(), dia: relojLocal(cfg, ahora).fecha, hoy: 0 };
           await store.put("difusion:actual", d);
+          if (aud) await asegurarLeads(store, pendientes.map((x) => x.clave), ahora); // su ficha, para anotar lo que contesten
           return json({ ok: true, actual: resumenDifusion(d), enHorario: horaDeEscribir(cfg, ahora) });
         }
         return fail("Acción desconocida.");
@@ -2147,6 +2278,25 @@ export async function handle(req, envBase, store, opciones = {}) {
         const texto = String(body.texto ?? "").trim().slice(0, 1000);
         if (!texto) return fail("Escribe qué quieres que haga Sofía.");
         return json({ ok: true, ...(await ordenJarvis(env, store, texto, ahora)) });
+      }
+      case "POST /api/lectura": {
+        // estado: cuántos chats y clientes conoce Sofía · leer: lee todo el WhatsApp sin contestarle a nadie (en segundo
+        // plano; esperar=true espera a que termine) · consultar: la lista con unos filtros · oportunidades: a quién hablarle hoy
+        const accion = String(body.accion ?? "estado");
+        const cfg = await leerConfig(store);
+        if (accion === "estado") return json({ ok: true, lectura: await estadoLectura(store) });
+        if (accion === "leer") {
+          if (!env.WA_WEB?.estado?.().ok) return fail("Para leer tus chats, WhatsApp tiene que estar vinculado en la computadora.", 409);
+          if (body.esperar === true) return json({ ok: true, lectura: await leerWhatsApp(env, store, cfg) });
+          leerWhatsApp(env, store, cfg).catch((e) => console.warn(`Lectura: ${e.message ?? e}`));
+          return json({ ok: true, lectura: { ...(await estadoLectura(store)), leyendo: true } });
+        }
+        if (accion === "consultar") {
+          const r = await consultar(store, cfg, body.consulta ?? {}, ahora, { max: Math.max(1, Math.min(500, Number(body.max) || 50)) });
+          return json({ ok: true, consulta: filtrosSeguros(body.consulta ?? {}), resultado: r, lectura: await estadoLectura(store) });
+        }
+        if (accion === "oportunidades") return json({ ok: true, resultado: { filas: await oportunidades(store, cfg, ahora) } });
+        return fail("Acción desconocida.");
       }
       case "GET /api/jarvis/recordatorios":
         return json({ ok: true, recordatorios: await recordatoriosPendientes(store) });
@@ -2330,7 +2480,12 @@ export async function handle(req, envBase, store, opciones = {}) {
         // Mario acomoda al cliente en su tablero (temperatura, nota, nombre). Lo que él decide, Sofía ya no lo cambia.
         const leads = (await store.get("leads:index")) ?? {};
         const clave = String(body.clave ?? "");
-        const l = Object.hasOwn(leads, clave) ? leads[clave] : null;
+        let l = Object.hasOwn(leads, clave) ? leads[clave] : null;
+        if (!l && /^wa:\d{6,20}$/.test(clave)) {
+          // Un chat que Sofía leyó del historial: se le hace su ficha para guardar lo que decide Mario.
+          const chat = ((await store.get("inbox:index")) ?? {})[clave];
+          if (chat) l = leads[clave] = leadMinimo(clave, chat, ahora);
+        }
         if (!l) return fail("No encontré ese cliente", 404);
         if (body.calor !== undefined) {
           if (!["caliente", "tibio", "frio", "cerrado", "perdido"].includes(body.calor)) return fail("Temperatura inválida");

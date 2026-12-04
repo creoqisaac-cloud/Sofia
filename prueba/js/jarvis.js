@@ -205,6 +205,10 @@ export const AYUDA_JARVIS = [
   "🔎 *sofia qué onda con Ana* — resumen del cliente · *sofia citas mañana*",
   "👥 *sofia Pedro es mi amigo* — no le contesta más · *sofia Pedro sí es cliente*",
   "⏸️ *sofia apágate* / ▶️ *sofia préndete* — respuestas automáticas",
-  "🗣️ *sofia háblale a los interesados en CR-V de octubre* — te enseño a quién y qué antes de mandar (*sofia sí* / *sofia no*)",
+  "🔎 *sofia interesados en CR-V* · «clientes de octubre» · «calientes que pidieron crédito» · «los que no me contestan» · luego «y de esos solo los calientes»",
+  "🎯 *sofia a quién le hablo hoy* — los 10 con más chance y por qué",
+  "🗣️ *sofia mándales a los interesados en CR-V de octubre: ya llegó la promo* — te enseño a quién y qué antes de mandar (*sofia sí* / *sofia no*)",
+  "📣 *sofia cómo va la difusión* · «pausa la difusión» · «sigue con la difusión» · «cancela la difusión»",
+  "📚 *sofia lee todos los chats* — los leo sin contestarle a nadie · «cuántos chats conoces»",
   "🔔 Te aviso solo cuando un cliente pide algo que yo no puedo dar: reembolsos, valuaciones, factura/placas, su crédito, que le marques, descuentos, su entrega, quejas o cambio de cita.",
 ].join("\n");
