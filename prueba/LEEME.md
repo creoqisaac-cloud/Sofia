@@ -32,6 +32,10 @@ Los agentes también pueden trabajar **gratis y sin IA**: correo/placas y calend
 - **Para ver un ejemplo:** Más → Ajustes → *Cargar clientes de ejemplo*.
 - **Formatos oficiales de crédito:** Más → Ajustes → *Formatos oficiales de crédito*. Sube **una vez** el PDF rellenable en blanco de BBVA y el de Banorte. Sofía revisa que sea la versión conocida (cuántos campos reconoce).
 
+### WhatsApp Web en Windows
+
+La ventana **Sofia Nueva** sirve para mantener un único vínculo con WhatsApp y mostrar el QR. Su botón **Abrir Sofia Web** abre el tablero y enlaza ese equipo automáticamente. El alcance de respuestas, el teléfono de prueba y la pausa se controlan en **WhatsApp → Automático** dentro de Sofía Web. Mantén abierta la ventana del conector mientras Sofía atiende; al moverla a otro equipo, vincula de nuevo desde el QR de ese equipo.
+
 ## IA: opcional y bajo tu control
 
 La IA para borradores de la app y la IA que escribe respuestas automáticas en el backend son conexiones separadas. Workers AI se configura en **Más → Conexiones → IA gratis de Cloudflare**; para que la vendedora lo use también activa **Con IA** en **WhatsApp → Automático**. Para entender qué ve cada conexión, consulta [el mapa de Sofía](../SOFIA_MAPA_Y_PLAN.md).
