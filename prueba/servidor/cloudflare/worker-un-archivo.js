@@ -7338,7 +7338,7 @@ function chatsDeEventos(body) {
 var leyendo = false;
 async function estadoLectura(store) {
   const e = await store.get("lectura:estado") ?? {};
-  return { leyendo, chats: e.chats ?? 0, clientes: e.clientes ?? 0, hechos: e.hechos ?? 0, total: e.total ?? 0, mensajes: e.mensajes ?? 0, at: e.at ?? null, error: e.error ?? null, fichasAt: e.fichasAt ?? null, fase: e.fase ?? null };
+  return { leyendo, chats: e.chats ?? 0, clientes: e.clientes ?? 0, hechos: e.hechos ?? 0, total: e.total ?? 0, mensajes: e.mensajes ?? 0, at: e.at ?? null, error: e.error ?? null, aviso: e.aviso ?? null, fichasAt: e.fichasAt ?? null, fase: e.fase ?? null };
 }
 async function leerWhatsApp(env, store, cfg = {}, { lote = 25, pausaMs = 1500 } = {}) {
   if (leyendo) return estadoLectura(store);
@@ -7350,7 +7350,7 @@ async function leerWhatsApp(env, store, cfg = {}, { lote = 25, pausaMs = 1500 } 
     await store.put("lectura:estado", { ...e, ...cambios });
   };
   try {
-    await guardar({ inicio: (/* @__PURE__ */ new Date()).toISOString(), error: null, hechos: 0, total: 0, mensajes: 0 });
+    await guardar({ inicio: (/* @__PURE__ */ new Date()).toISOString(), error: null, aviso: null, hechos: 0, total: 0, mensajes: 0 });
     let hechos = 0, mensajes = 0;
     if (env.WA_WEB.leerHistorial) {
       let cursor = await store.get("lectura:cursor") ?? {};
@@ -7359,10 +7359,14 @@ async function leerWhatsApp(env, store, cfg = {}, { lote = 25, pausaMs = 1500 } 
         const imp = await importarHistorial(store, r.chats ?? []);
         cursor = r.cursor ?? cursor;
         await store.put("lectura:cursor", cursor);
-        hechos += r.revisados ?? (r.chats ?? []).length;
+        hechos = r.hechos ?? hechos + (r.revisados ?? (r.chats ?? []).length);
         mensajes += imp.mensajes;
         await guardar({ hechos, total: r.total ?? hechos, mensajes, fase: "historial" });
         if (!r.faltan) break;
+        if (r.pesado) {
+          await guardar({ aviso: `Le\xED ${numero(hechos)} de ${numero(r.total ?? hechos)} chats; sigo en la pr\xF3xima lectura para no llenar la memoria.` });
+          break;
+        }
         if (pausaMs) await new Promise((ok) => setTimeout(ok, pausaMs));
       }
       if (env.WA_WEB.etiquetasPorChat) {
@@ -7409,7 +7413,8 @@ function textoLectura(e) {
   if (e.leyendo) return `\u{1F4DA} Leyendo tu WhatsApp${e.total ? `: ${numero(e.hechos)} de ${numero(e.total)} chats` : "\u2026"} (sin contestarle a nadie).`;
   if (!e.chats) return "\u{1F4DA} Todav\xEDa no he le\xEDdo tus chats. Dime \xABlee todos los chats\xBB y lo hago sin contestarle a nadie.";
   return `\u{1F4DA} Conozco ${numero(e.chats)} chats \xB7 ${numero(e.clientes)} clientes${e.at ? ` (\xFAltima lectura ${haceTexto(e.at)})` : ""}.${e.error ? `
-\u26A0\uFE0F La \xFAltima lectura fall\xF3: ${e.error}` : ""}`;
+\u26A0\uFE0F La \xFAltima lectura fall\xF3: ${e.error}` : ""}${e.aviso ? `
+\u23F8\uFE0F ${e.aviso}` : ""}`;
 }
 async function jarvisConsulta(env, store, cfg, texto, ahora = /* @__PURE__ */ new Date(), { leerEnFondo = true, soloConFiltros = false } = {}) {
   const tz = cfg.zonaHoraria || TZ;
@@ -9110,25 +9115,24 @@ var ALIAS_ETIQUETAS = {
   ...Object.fromEntries(MESES_ES.map((m) => [m.toLowerCase(), [m.slice(0, 3).toLowerCase(), `${m.toLowerCase()} 2026`, `leads ${m.toLowerCase()}`, `clientes ${m.toLowerCase()}`]]))
 };
 async function planDeEtiquetas(store, cfg, ahora = /* @__PURE__ */ new Date()) {
-  const [leads, index, citas] = await Promise.all([store.get("leads:index"), store.get("inbox:index"), store.get("agenda:citas")]);
+  const [leads, citas, todas] = await Promise.all([store.get("leads:index"), store.get("agenda:citas"), fichas(store, cfg)]);
   const conCita = new Set((citas ?? []).filter((x) => x.estado !== "cancelada" && Date.parse(x.id) > ahora.getTime() - 864e5).map((x) => `${x.canal || "wa"}:${x.cliente}`));
   const mesDe2 = (iso2) => {
     const n = Number(new Intl.DateTimeFormat("en-US", { timeZone: cfg.zonaHoraria || "America/Monterrey", month: "numeric" }).format(new Date(iso2)));
     return MESES_ES[n - 1];
   };
   const plan = [];
-  for (const [clave, c] of Object.entries(index ?? {})) {
-    if (!clave.startsWith("wa:")) continue;
+  for (const [clave, f] of todas) {
     const l2 = leads?.[clave] ?? {};
     if (l2.personal || l2.tipo === "personal" || l2.tipo === "otro") continue;
-    const msgs = await store.get(`inbox:c:${clave}`) ?? [];
-    const primero = [l2.at, msgs[0]?.at].filter(Boolean).sort()[0];
-    const modelo = modeloEn(l2.interes || "") || modeloEn(msgs.filter((m) => m.dir === "in").map((m) => m.text).join(" "));
+    const enVivo = Boolean(leads?.[clave]) && !l2.importado;
+    if (!enVivo && (!["cliente", "postventa"].includes(f.tipo) || f.negocio)) continue;
+    const postventa = f.tipo === "postventa" || l2.postventa || l2.tipo === "postventa";
     const etiquetas = [
-      primero && mesDe2(primero),
-      modelo,
-      (l2.postventa || l2.tipo === "postventa") && "Postventa",
-      !l2.postventa && l2.calor === "caliente" && "Caliente",
+      f.primerAt && mesDe2(f.primerAt),
+      f.modelo || modeloEn(l2.interes || ""),
+      postventa && "Postventa",
+      !postventa && l2.calor === "caliente" && "Caliente",
       conCita.has(clave) && "Cita"
     ].filter(Boolean);
     if (etiquetas.length) plan.push({ to: clave.slice(3), etiquetas });
@@ -9485,8 +9489,13 @@ async function handle(req, envBase, store, opciones = {}) {
         await store.put("datos:main", { updatedAt, backup: body.backup });
         return json({ ok: true, updatedAt });
       }
-      case "GET /api/buzon":
-        return json({ ok: true, conversations: await store.get("inbox:index") ?? {} });
+      case "GET /api/buzon": {
+        const conv = await store.get("inbox:index") ?? {};
+        const dias = Number(url.searchParams.get("dias"));
+        if (!(dias > 0)) return json({ ok: true, conversations: conv });
+        const desde = new Date(new Date(ahora).getTime() - dias * DIA_MS).toISOString();
+        return json({ ok: true, conversations: Object.fromEntries(Object.entries(conv).filter(([, c]) => String(c?.lastAt ?? "") >= desde)) });
+      }
       case "GET /api/buzon/conversacion": {
         const key = url.searchParams.get("c") ?? "";
         if (!/^(wa|fb):[\w.-]+$/.test(key)) return fail("Conversaci\xF3n inv\xE1lida");
